@@ -14,7 +14,7 @@
 const AVISAR = 'agnos.techs@gmail.com';
 const PLANILHA_ID = '1Laj2WIuGrVZXbg8qMU80cNOS0WUJ0DzlIuuougRegbM'; // procuromusicos - cadastros
 const CAMPOS = ['quando', 'tipo', 'nome', 'cidade', 'contato', 'instrumentos', 'estilos',
-  'formacao', 'link', 'evento', 'data', 'orcamento', 'mensagem'];
+  'formacao', 'link', 'evento', 'data', 'orcamento', 'mensagem', 'exp']; // exp = variantes de teste A/B que a pessoa viu (EXPERIMENTOS.md)
 
 // ---------- Blog: curtidas, compartilhamentos, comentários e respostas ----------
 // Abas criadas sozinhas na mesma planilha: "blog-comentarios" e "blog-contadores".

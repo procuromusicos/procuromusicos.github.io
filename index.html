@@ -265,8 +265,9 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
       <h1><span>Mais palco para quem toca.</span> <span>Mais música, mais vida.</span></h1>
       <p class="lead"><span>A gente junta os músicos e contratantes daqui pra tocar mais e se apoiar.</span> <span>Você está procurando levar música ao vivo?</span> <span>Tem gente certa pra ajudar por aqui!</span></p>
       <div class="ctas">
-        <a class="btn" href="#musico"><span>Sou músico</span></a>
-        <a class="btn sec" href="#procura"><span>Procuro música</span></a>
+        <!-- Experimento home-cta: textos de cada variante em EXPERIMENTOS (script no fim) e em EXPERIMENTOS.md -->
+        <a class="btn" href="#musico" data-exp="home-cta" data-exp-i="0"><span>Quero tocar</span></a>
+        <a class="btn sec" href="#procura" data-exp="home-cta" data-exp-i="1"><span>Quero contratar</span></a>
       </div>
     </div>
     <a class="scrolldown" href="#musico" aria-label="Rolar para ver mais"><span>veja mais</span><span aria-hidden="true">↓</span></a>
@@ -459,6 +460,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
             <label>Quanto pretende investir (opcional) <input name="orcamento" placeholder="ex.: R$ 800"></label>
           </fieldset>
           <label class="larga">Mensagem <textarea name="mensagem" rows="3" placeholder="Conta um pouco mais"></textarea></label>
+          <input type="hidden" name="exp" value="">
           <label class="armadilha" aria-hidden="true">Não preencha <input name="site_url" tabindex="-1" autocomplete="off"></label>
           <label class="larga check"><input type="checkbox" name="ok18" required> Tenho 18 anos ou mais e aceito que a cooperativa use esses dados só para falar comigo.</label>
         </div>
@@ -524,6 +526,39 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
   },{threshold:.14,rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){io.observe(e)});
 })();
+/* Experimentos de UX (testes A/B). Mapa completo, histórico e regras: EXPERIMENTOS.md.
+   ativa: variante que todo mundo vê hoje. divisao: quando ligar o teste, ex. {A:50,B:50};
+   cada visitante sorteia uma vez e fica nela (localStorage). Prévia de uma variante: ?exp=home-cta:A
+   A variante vista vai junto no cadastro (campo "exp"), para contar conversão por variante na planilha. */
+var EXPERIMENTOS={
+  'home-cta':{ativa:'B',divisao:null,variantes:{
+    A:['Sou músico','Procuro música'],
+    B:['Quero tocar','Quero contratar']
+  }}
+};
+(function(){
+  var forcar={}; (new URLSearchParams(location.search).getAll('exp')).forEach(function(v){var p=v.split(':');forcar[p[0]]=p[1];});
+  var vistas=[];
+  Object.keys(EXPERIMENTOS).forEach(function(id){
+    var x=EXPERIMENTOS[id], v=x.ativa, k='exp:'+id;
+    if(forcar[id]&&x.variantes[forcar[id]]) v=forcar[id];
+    else if(x.divisao){
+      try{ v=localStorage.getItem(k); }catch(e){ v=null; }
+      if(!v||!x.divisao[v]){
+        var tot=0,r,nomes=Object.keys(x.divisao); nomes.forEach(function(n){tot+=x.divisao[n]});
+        r=Math.random()*tot; v=nomes[nomes.length-1];
+        for(var i=0;i<nomes.length;i++){ if((r-=x.divisao[nomes[i]])<0){v=nomes[i];break;} }
+        try{ localStorage.setItem(k,v); }catch(e){}
+      }
+    }
+    document.querySelectorAll('[data-exp="'+id+'"]').forEach(function(el){
+      var t=x.variantes[v][+el.dataset.expI]; if(t!=null) (el.querySelector('span')||el).textContent=t;
+    });
+    vistas.push(id+'='+v);
+  });
+  var campo=document.querySelector('#form input[name=exp]'); if(campo) campo.value=vistas.join(';');
+  window.EXP_VISTAS=vistas;
+})();
 /* Formulário: grava na planilha via Google Apps Script (forms/apps-script.gs). Cole a URL /exec da implantação abaixo. */
 var FORM_URL='';
 (function(){
@@ -559,7 +594,7 @@ var FORM_URL='';
     if(!FORM_URL){ aviso.textContent='O envio ainda está sendo ligado. Volte em breve!'; return; }
     aviso.textContent='Enviando...';
     fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){
-      aviso.textContent='Recebido! A gente responde logo.'; f.reset(); modo('musico');
+      aviso.textContent='Recebido! A gente responde logo.'; f.reset(); f.elements.exp.value=window.EXP_VISTAS.join(';'); modo('musico');
     }).catch(function(){ aviso.textContent='Não deu para enviar agora. Tenta de novo daqui a pouco.'; });
   });
 })();

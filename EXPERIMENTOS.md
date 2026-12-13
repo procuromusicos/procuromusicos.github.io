@@ -1,0 +1,69 @@
+# Experimentos de UX (testes A/B)
+
+Cada mudança de UX que é **escolha de gosto, e não certeza**, entra aqui como experimento. Assim dá para:
+
+- ver a árvore de decisões (o que era, o que virou, por quê);
+- voltar a uma versão antiga ou combinar com coisa nova;
+- um dia ligar o teste meio a meio e medir qual converte mais.
+
+## De onde vem a ideia: *A startup enxuta* (Eric Ries, 2011)
+
+Ries conta o caso da **IMVU**, a startup de avatares 3D que ele cofundou em 2004. Lá, quase toda mudança no produto ia ao ar como **teste dividido** (*split test*): metade dos visitantes via a versão nova e metade a antiga. A decisão saía do número, não da opinião de quem desenhou. O que o livro ensina, aplicado aqui:
+
+- **Construir → medir → aprender.** Cada variante é uma hipótese ("'Quero contratar' faz mais gente se cadastrar do que 'Procuro música'"). Ela só vale depois de medida.
+- **Métricas acionáveis, não de vaidade.** Visita e clique bonito não decidem nada. A métrica que decide é a **conversão**: cadastro enviado, por variante.
+- **Os três As da métrica:**
+  - acionável (diz o que fazer);
+  - acessível (todo mundo entende);
+  - auditável (dá para conferir linha por linha na planilha).
+- **Coorte.** Comparar quem chegou no mesmo período vendo A contra quem viu B, e não "antes" contra "depois". O antes/depois mistura o efeito do botão com época, divulgação e feriado.
+- **Pivotar ou perseverar.** Com o resultado na mão, fica a vencedora, a perdedora vira galho morto (registrado aqui) e a próxima hipótese nasce dela.
+
+## Como está montado no site
+
+- **Textos de cada variante:** no objeto `EXPERIMENTOS`, no fim do `index.html`. Cada elemento do teste tem `data-exp="<id>"` e `data-exp-i="<posição>"`.
+- **`ativa`:** a variante que todo mundo vê hoje. O HTML já vem escrito com ela, para não piscar.
+- **`divisao`:**
+  - `null` significa que não há teste rodando.
+  - Para testar, coloque `{A:50,B:50}`. Cada visitante sorteia uma variante na primeira visita e fica nela (`localStorage`, chave `exp:<id>`).
+- **Prévia de uma variante:** `https://procuromusicos.org/?exp=home-cta:A`.
+- **Medição:**
+  - A variante vista vai no campo escondido `exp` do cadastro (ex.: `home-cta=B`).
+  - O Apps Script grava `exp` como última coluna da planilha "procuromusicos - cadastros".
+  - Conversão por variante = cadastros com `home-cta=A` contra cadastros com `home-cta=B`, no mesmo período.
+- **Ainda falta (para o teste valer):** contar **visitantes** por variante, que é o denominador.
+  - Só com cadastros dá para comparar volume em período igual com 50/50, mas não a taxa.
+  - Opções: um contador sem rastreador pessoal (Plausible/GoatCounter com evento por variante) ou uma rota `acao=visita` no Apps Script.
+  - O README promete "sem rastreador": escolher algo que respeite isso.
+
+## Regras do git (para a árvore ficar legível)
+
+1. **Um commit por variante**, só com a mudança daquele experimento (nada de misturar caneca, texto e botão no mesmo commit).
+2. **Mensagem** começa com `exp(<id>): <variante> ...`, ex.: `exp(home-cta): B "Quero tocar / Quero contratar"`.
+3. **Tags anotadas** marcam cada ponto da árvore: `exp/<id>/<variante>`.
+   - Ex.: `exp/home-cta/A` = último commit em que a home tinha "Sou músico / Procuro música".
+   - Ver a árvore: `git log --oneline --decorate --tags='exp/*'`.
+   - Abrir uma versão antiga: `git checkout exp/home-cta/A`.
+4. **Variante antiga continua viva** no objeto `EXPERIMENTOS`. Voltar ou testar contra ela é trocar `ativa` ou `divisao`, sem reverter commit.
+5. **Ao encerrar um teste**, registrar o resultado na tabela abaixo (período, cadastros por variante, decisão) e marcar a vencedora com a tag `exp/<id>/vencedora`.
+
+## Mapa dos experimentos
+
+| id | variante | o que muda | desde | commit / tag | estado |
+|---|---|---|---|---|---|
+| home-cta | A | botões da home: **Sou músico** / **Procuro música** | 01/12/2026 | `exp/home-cta/A` | guardada, pronta para teste |
+| home-cta | B | botões da home: **Quero tocar** / **Quero contratar** (escolha do Gustavo, 13/12/2026) | 13/12/2026 | `exp/home-cta/B` | **ativa (100%)** |
+
+### Hipóteses por experimento
+
+- **home-cta.** Verbo de vontade ("quero") puxa mais ação do que identidade ("sou", "procuro"). "Contratar" deixa claro para o contratante o que ele faz aqui. Hoje o hover segue igual nas duas: tocar deixa a foto esverdeada, contratar mostra a cor original.
+
+### Candidatos (próximos galhos, ainda não feitos)
+
+- As abas do cadastro ("Sou músico ou banda" / "Procuro música ou professor") alinhadas ao texto da variante ativa.
+- Os textos do hero (título e subtítulo).
+- A ordem das seções (contratante primeiro contra músico primeiro).
+
+## Resultados
+
+Nenhum teste rodado ainda.
