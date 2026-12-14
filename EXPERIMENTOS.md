@@ -52,11 +52,12 @@ Ries conta o caso da **IMVU**, a startup de avatares 3D que ele cofundou em 2004
 | id | variante | o que muda | desde | commit / tag | estado |
 |---|---|---|---|---|---|
 | home-cta | A | botões da home: **Sou músico** / **Procuro música** | 01/12/2026 | `exp/home-cta/A` | guardada, pronta para teste |
-| home-cta | B | botões da home: **Quero tocar** / **Quero contratar** (escolha do Gustavo, 13/12/2026) | 13/12/2026 | `exp/home-cta/B` | **ativa (100%)** |
+| home-cta | B | botões da home: **Quero tocar** / **Quero contratar** (escolha do Gustavo, 13/12/2026) | 13/12/2026 | `exp/home-cta/B` | guardada |
+| home-cta | C | botões da home: **Quero tocar** / **Procuro contratar** (Gustavo trocou o "Quero" do contratante, 14/12/2026) | 14/12/2026 | `exp/home-cta/C` | **ativa (100%)** |
 
 ### Hipóteses por experimento
 
-- **home-cta.** Verbo de vontade ("quero") puxa mais ação do que identidade ("sou", "procuro"). "Contratar" deixa claro para o contratante o que ele faz aqui. Hoje o hover segue igual nas duas: tocar deixa a foto esverdeada, contratar mostra a cor original.
+- **home-cta.** Verbo de vontade ("quero") puxa mais ação do que identidade ("sou", "procuro"). "Contratar" deixa claro para o contratante o que ele faz aqui. C testa "procuro" (busca) contra "quero" (vontade) só do lado de quem contrata. Hoje o hover segue igual nas duas: tocar deixa a foto esverdeada, contratar mostra a cor original.
 
 ### Candidatos (próximos galhos, ainda não feitos)
 

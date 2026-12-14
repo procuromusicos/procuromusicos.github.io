@@ -267,7 +267,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
       <div class="ctas">
         <!-- Experimento home-cta: textos de cada variante em EXPERIMENTOS (script no fim) e em EXPERIMENTOS.md -->
         <a class="btn" href="#musico" data-exp="home-cta" data-exp-i="0"><span>Quero tocar</span></a>
-        <a class="btn sec" href="#procura" data-exp="home-cta" data-exp-i="1"><span>Quero contratar</span></a>
+        <a class="btn sec" href="#procura" data-exp="home-cta" data-exp-i="1"><span>Procuro contratar</span></a>
       </div>
     </div>
     <a class="scrolldown" href="#musico" aria-label="Rolar para ver mais"><span>veja mais</span><span aria-hidden="true">↓</span></a>
@@ -531,9 +531,10 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
    cada visitante sorteia uma vez e fica nela (localStorage). Prévia de uma variante: ?exp=home-cta:A
    A variante vista vai junto no cadastro (campo "exp"), para contar conversão por variante na planilha. */
 var EXPERIMENTOS={
-  'home-cta':{ativa:'B',divisao:null,variantes:{
+  'home-cta':{ativa:'C',divisao:null,variantes:{
     A:['Sou músico','Procuro música'],
-    B:['Quero tocar','Quero contratar']
+    B:['Quero tocar','Quero contratar'],
+    C:['Quero tocar','Procuro contratar']
   }}
 };
 (function(){
