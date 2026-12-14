@@ -69,6 +69,7 @@ Ries conta o caso da **IMVU**, a startup de avatares 3D que ele cofundou em 2004
 - **home-onde.** Mostrar logo de cara que existe música perto da pessoa (e quanto custa) puxa mais cadastro de contratante do que dizer as cidades no selo. De quebra mede de onde vêm as buscas.
   - Cidade: estimada pela conexão (get.geojs.io, sem chave); botão para compartilhar a localização exata aparece sempre que a pessoa ainda não compartilhou; o nome da cidade no título é um seletor.
   - Dados: `dados/espacos.json`, gerado de `mapa-artistas-espacos.csv` por `dados/geocodificar.py` (Nominatim). Espaço sem endereço fica espalhado perto do centro da cidade, marcado "posição aproximada".
+  - Visual (v2, 14/12): mapa vetorial MapLibre + OpenFreeMap recolorido em preto e branco como fundo da seção inteira, notebook em CSS 3D que abre a tampa, voo inclinado até a cidade e pinos com etiqueta. Escolhido entre duas propostas (Codex e Claude), em `../propostas/`.
   - Valor no mapa: referência da cooperativa (R$ 100–200/h por músico), não o que cada lugar paga.
   - Medição: campo `local` no cadastro e rota `acao=local` do Apps Script (aba "locais": quando, fonte ip/gps/escolha, cidade, lat/lon com 2 casas, variantes vistas).
 
