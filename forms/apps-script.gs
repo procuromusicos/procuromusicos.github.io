@@ -14,7 +14,7 @@
 const AVISAR = 'agnos.techs@gmail.com';
 const PLANILHA_ID = '1Laj2WIuGrVZXbg8qMU80cNOS0WUJ0DzlIuuougRegbM'; // procuromusicos - cadastros
 const CAMPOS = ['quando', 'tipo', 'nome', 'cidade', 'contato', 'instrumentos', 'estilos',
-  'formacao', 'link', 'evento', 'data', 'orcamento', 'mensagem', 'exp']; // exp = variantes de teste A/B que a pessoa viu (EXPERIMENTOS.md)
+  'formacao', 'link', 'evento', 'data', 'orcamento', 'mensagem', 'exp', 'local']; // exp = variantes de teste A/B que a pessoa viu (EXPERIMENTOS.md)
 
 // ---------- Blog: curtidas, compartilhamentos, comentários e respostas ----------
 // Abas criadas sozinhas na mesma planilha: "blog-comentarios" e "blog-contadores".
@@ -69,11 +69,22 @@ function blog(p) {
   return json({ ok: true });
 }
 
+// ---------- Onde tem? Cidade aproximada de quem procura (site, seção "onde tem?") ----------
+// fonte: ip (estimada pela conexão), gps (a pessoa compartilhou) ou escolha (trocou a cidade no título).
+// Grava só cidade e um ponto arredondado (2 casas, uns 1 km). Aba "locais" criada sozinha.
+function local(p) {
+  aba('locais', ['quando', 'fonte', 'cidade', 'lat', 'lon', 'exp'])
+    .appendRow([new Date(), limpar(p.fonte).slice(0, 10), limpar(p.cidade).slice(0, 80),
+      Number(p.lat) || '', Number(p.lon) || '', limpar(p.exp).slice(0, 200)]);
+  return resposta();
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.tryLock(10000);
   try {
     const p = (e && e.parameter) || {};
+    if (p.acao === 'local') return local(p);
     if (p.acao) return blog(p);
     if (p.site_url) return resposta(); // campo-armadilha contra robô: humano não preenche
 
