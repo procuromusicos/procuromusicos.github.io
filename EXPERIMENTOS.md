@@ -55,15 +55,19 @@ Ries conta o caso da **IMVU**, a startup de avatares 3D que ele cofundou em 2004
 | home-cta | B | botões da home: **Quero tocar** / **Quero contratar** (escolha do Gustavo, 13/12/2026) | 13/12/2026 | `exp/home-cta/B` | guardada |
 | home-cta | C | botões da home: **Quero tocar** / **Procuro contratar** (Gustavo trocou o "Quero" do contratante, 14/12/2026) | 14/12/2026 | `exp/home-cta/C` | guardada (durou minutos; corrigida para D) |
 | home-cta | D | botões da home: **Quero tocar** / **Preciso contratar** (correção do Gustavo, 14/12/2026) | 14/12/2026 | `exp/home-cta/D` | **ativa (100%)** |
+| home-lead | A | subtítulo da home: "A gente junta os músicos e contratantes **daqui** pra **tocar mais** e se apoiar. Você **está procurando levar** música ao vivo?" | 01/12/2026 | `exp/home-lead/A` | guardada |
+| home-lead | B | subtítulo: "A gente junta os músicos e contratantes **aqui** pra **juntos fazer mais** e se apoiar. Você **também quer mais** música ao vivo?" (Gustavo, 14/12/2026) | 14/12/2026 | `exp/home-lead/B` | **ativa (100%)** |
 
 ### Hipóteses por experimento
 
 - **home-cta.** Verbo de vontade ("quero") puxa mais ação do que identidade ("sou", "procuro"). "Contratar" deixa claro para o contratante o que ele faz aqui. C e D testam outros verbos só do lado de quem contrata: "procuro" (busca) e "preciso" (necessidade) contra "quero" (vontade). Hoje o hover segue igual nas duas: tocar deixa a foto esverdeada, contratar mostra a cor original.
 
+- **home-lead.** "Juntos fazer mais" fala da cooperativa inteira (músico e contratante), não só de tocar; "também quer mais música ao vivo?" convida quem já gosta, em vez de supor que a pessoa está procurando.
+
 ### Candidatos (próximos galhos, ainda não feitos)
 
 - As abas do cadastro ("Sou músico ou banda" / "Procuro música ou professor") alinhadas ao texto da variante ativa.
-- Os textos do hero (título e subtítulo).
+- O título do hero (o subtítulo já virou o experimento home-lead).
 - A ordem das seções (contratante primeiro contra músico primeiro).
 
 ## Resultados

@@ -263,7 +263,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     <div class="wrap">
       <span class="selo">♪ Cooperativa de músicos · Ourinhos, São Carlos e região</span>
       <h1><span>Mais palco para quem toca.</span> <span>Mais música, mais vida.</span></h1>
-      <p class="lead"><span>A gente junta os músicos e contratantes daqui pra tocar mais e se apoiar.</span> <span>Você está procurando levar música ao vivo?</span> <span>Tem gente certa pra ajudar por aqui!</span></p>
+      <p class="lead"><span data-exp="home-lead" data-exp-i="0">A gente junta os músicos e contratantes aqui pra juntos fazer mais e se apoiar.</span> <span data-exp="home-lead" data-exp-i="1">Você também quer mais música ao vivo?</span> <span>Tem gente certa pra ajudar por aqui!</span></p>
       <div class="ctas">
         <!-- Experimento home-cta: textos de cada variante em EXPERIMENTOS (script no fim) e em EXPERIMENTOS.md -->
         <a class="btn" href="#musico" data-exp="home-cta" data-exp-i="0"><span>Quero tocar</span></a>
@@ -536,6 +536,10 @@ var EXPERIMENTOS={
     B:['Quero tocar','Quero contratar'],
     C:['Quero tocar','Procuro contratar'],
     D:['Quero tocar','Preciso contratar']
+  }},
+  'home-lead':{ativa:'B',divisao:null,variantes:{
+    A:['A gente junta os músicos e contratantes daqui pra tocar mais e se apoiar.','Você está procurando levar música ao vivo?'],
+    B:['A gente junta os músicos e contratantes aqui pra juntos fazer mais e se apoiar.','Você também quer mais música ao vivo?']
   }}
 };
 (function(){
