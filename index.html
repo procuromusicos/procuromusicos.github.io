@@ -169,6 +169,27 @@ ul.pontos{margin:0;padding-left:1.2rem}ul.pontos li{margin:.4rem 0}
 @media (prefers-reduced-motion:reduce){.sorteio .gira,.sorteio .nomes li{animation:none}}
 .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);box-shadow:var(--sombra);background:#000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Dias vagos: calendário estilo GitHub (colunas = semanas, linhas = dias da semana) */
+.vagas{padding:3.2rem 0}
+.vg-filtro{margin:-.8rem 0 1rem}.vg-filtro label{font-size:.9rem;font-weight:600;display:inline-flex;gap:.5rem;align-items:center}
+.vg-filtro select{font:inherit;font-weight:400;color:var(--texto);background:var(--bg);border:1px solid var(--linha);border-radius:10px;padding:.4rem .6rem}
+.vg-cal{display:grid;grid-template-columns:auto repeat(var(--sem,13),1fr);grid-template-rows:auto repeat(7,1fr);gap:4px;max-width:46rem;overflow-x:auto}
+.vg-cal .mes,.vg-cal .dsem{font-size:.72rem;color:var(--suave);white-space:nowrap}
+.vg-cal .dsem{padding-right:.4rem;align-self:center}
+.vg-cal button{aspect-ratio:1;min-width:14px;border:0;border-radius:4px;padding:0;cursor:pointer;background:var(--vg0);outline-offset:2px;transition:transform .15s}
+.vg-cal button:hover{transform:scale(1.25)}
+.vg-cal button[aria-pressed=true]{outline:2px solid var(--texto)}
+.vg-cal button:disabled{opacity:.25;cursor:default;transform:none}
+:root{--vg0:#ebedf0;--vg1:#9be9a8;--vg2:#40c463;--vg3:#30a14e;--vg4:#216e39}
+@media (prefers-color-scheme:dark){:root{--vg0:#161b22;--vg1:#0e4429;--vg2:#006d32;--vg3:#26a641;--vg4:#39d353}}
+.vg-cal .n1,.vg-legenda .n1{background:var(--vg1)}.vg-cal .n2,.vg-legenda .n2{background:var(--vg2)}.vg-cal .n3,.vg-legenda .n3{background:var(--vg3)}.vg-cal .n4,.vg-legenda .n4{background:var(--vg4)}
+.vg-legenda{display:flex;gap:4px;align-items:center;font-size:.75rem;color:var(--suave);margin:.6rem 0 1rem}
+.vg-legenda i{width:12px;height:12px;border-radius:3px;background:var(--vg0)}
+.vg-dia{min-height:2rem}
+.vg-dia h3{margin:0 0 .5rem;font-size:1.05rem}
+.vg-dia ul{list-style:none;padding:0;margin:0 0 .8rem;display:flex;flex-wrap:wrap;gap:.45rem}
+.vg-dia li{border:1px solid var(--linha);border-radius:999px;padding:.3rem .8rem;font-size:.9rem;background:var(--surface)}
+.vg-dia .acoes{display:flex;flex-wrap:wrap;gap:.6rem}
 .onde .cid{white-space:nowrap}
 .onde .bandeira{display:inline-block;width:.95em;height:.95em;border-radius:50%;object-fit:cover;vertical-align:-.1em;margin-right:.28em;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--linha);background:var(--destaque)}
 .onde .bandeira[hidden]{display:none}
@@ -401,9 +422,19 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
 .mk.livre .mk-in{position:relative}
 .mk.livre .mk-haste{display:none}
 .mk.livre .mk-et{position:absolute;left:calc(50% + var(--dx,0px));top:calc(100% - 7px + var(--dy,0px));opacity:1;transform:none;pointer-events:auto;transition:left .35s,top .35s,opacity .25s}
-.mk.livre .mk-linha{position:absolute;left:50%;top:calc(100% - 7px);height:1.5px;width:var(--len,0px);background:var(--mk-bg);opacity:.75;transform:rotate(var(--ang,0deg));transform-origin:0 50%;pointer-events:none}
+.mk-linhas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mk-linhas line{stroke-width:1.5;opacity:.75}
+.mk.livre .mk-linha{display:none;position:absolute;left:50%;top:calc(100% - 7px);height:1.5px;width:var(--len,0px);background:var(--mk-bg);opacity:.75;transform:rotate(var(--ang,0deg));transform-origin:0 50%;pointer-events:none}
 .mk.voce.livre .mk-linha{background:#16a34a}
 .mk:focus-visible .mk-dot{outline:3px solid var(--texto);outline-offset:2px}
+.mk.t-restaurante{--mk-bg:#9a3412}.mk.t-teatro{--mk-bg:#6d28d9}.mk.t-cultural{--mk-bg:#0e7490}.mk.t-casa-de-show{--mk-bg:#be185d}.mk.t-outro{--mk-bg:#475569}
+.mk:is(.t-restaurante,.t-teatro,.t-cultural,.t-casa-de-show,.t-outro){--mk-tx:#fff;--mk-preco:#fde68a;--mk-borda:#fff}
+.leg-tipos,.leg-urg{display:flex!important;flex-wrap:wrap;gap:.15rem .45rem;align-items:center;font-size:.72rem;margin-top:.2rem}
+.leg-tipos i{display:inline-block;width:.7rem;height:.7rem;border-radius:3px;margin-right:-.2rem;background:var(--mk-bg)}
+.leg-tipos .lt-restaurante{background:#9a3412}.leg-tipos .lt-teatro{background:#6d28d9}.leg-tipos .lt-cultural{background:#0e7490}.leg-tipos .lt-casa-de-show{background:#be185d}
+.leg-urg b{font-weight:700;border-radius:5px;padding:0 .35rem}.leg-urg .u1{background:#dc2626;color:#fff}.leg-urg .u2{background:#f59e0b;color:#1a1a1a}.leg-urg .u3{background:#16a34a;color:#fff}
+.mk-vaga{display:block;margin-top:.15rem;font-size:.68rem;font-weight:700;border-radius:6px;padding:.05rem .4rem;width:max-content}
+.mk-vaga.u1{background:#dc2626;color:#fff}.mk-vaga.u2{background:#f59e0b;color:#1a1a1a}.mk-vaga.u3{background:#16a34a;color:#fff}
 .mk.voce .mk-dot{background:#16a34a;width:18px;height:18px;animation:pulsa 2s ease-out infinite}
 .mk.voce .mk-et{background:#16a34a;color:#fff}
 .mk.voce .mk-haste{background:#16a34a}
@@ -515,17 +546,30 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
         <p class="loc-aviso" aria-live="polite"><span class="loc-txt">Procurando a sua região…</span> <button type="button" class="btn pulsa" id="usar-loc"><span>📍 Compartilhar minha localização</span></button></p>
       </div>
       <div class="onde-janela">
-        <p class="onde-legenda"><strong class="leg-total"><span class="ponto" aria-hidden="true"></span>Procurando lugares…</strong><span>Valor de referência: R$ 100–200/h por músico</span></p>
+        <p class="onde-legenda"><strong class="leg-total"><span class="ponto" aria-hidden="true"></span>Procurando lugares…</strong><span>Valor de referência: R$ 100–200/h·músico (por hora, por músico)</span><span class="leg-tipos"><i class="lt-bar"></i>bar <i class="lt-restaurante"></i>restaurante <i class="lt-teatro"></i>teatro <i class="lt-cultural"></i>cultural <i class="lt-casa-de-show"></i>casa de show</span><span class="leg-urg"><b class="u1">urgente</b> <b class="u2">em breve</b> <b class="u3">dá tempo de ensaiar</b></span></p>
         <p class="carregando" role="status">carregando o mapa…</p>
         <h3 class="sr" id="t-onde-lista">Lugares encontrados</h3>
         <ul class="sr onde-lista" aria-labelledby="t-onde-lista"></ul>
       </div>
-      <p class="nota">Valor no mapa: referência da cooperativa, de R$ 100 a R$ 200 por hora por músico, não o que cada lugar paga hoje. Lugares tirados de agendas públicas (TocaOnde, Instagram); alguns estão no centro da cidade porque ainda não temos o endereço. A sua localização só serve para mostrar o que tem perto e para a cooperativa saber de onde vêm as buscas; guardamos só a cidade e um ponto aproximado.</p>
+      <p class="nota">Valor no mapa: referência da cooperativa, de R$ 100 a R$ 200 por h·músico (cada hora de cada músico), não o que cada lugar paga hoje. As datas vagas ainda são simuladas, até cada lugar marcar a agenda. Lugares tirados de agendas públicas (TocaOnde, Instagram); alguns estão no centro da cidade porque ainda não temos o endereço. A sua localização só serve para mostrar o que tem perto e para a cooperativa saber de onde vêm as buscas; guardamos só a cidade e um ponto aproximado.</p>
     </div>
     <div class="onde-mapa" role="region" aria-label="Mapa de lugares com música ao vivo">
       <div id="mapa"></div>
     </div>
     <div class="onde-veu" aria-hidden="true"></div>
+  </section>
+
+  <section id="vagas" class="vagas" aria-labelledby="t-vagas" data-exp="onde-vagas" data-exp-mostra="B">
+    <div class="wrap">
+      <span class="eyebrow">Dias vagos</span>
+      <h2 id="t-vagas">Quando tem palco livre <span class="vg-cidade">na região</span>?</h2>
+      <p class="sub">Cada quadradinho é um dia. Quanto mais verde, mais lugares com a data aberta para música ao vivo. Toque num dia para ver quais são e se oferecer para tocar, ou, se você é do lugar, abrir a data.</p>
+      <div class="vg-filtro" role="group" aria-label="Filtrar por lugar"><label>Lugar <select class="vg-lugar"><option value="">Todos os lugares</option></select></label></div>
+      <div class="vg-cal" role="grid" aria-label="Calendário de dias vagos das próximas semanas"></div>
+      <div class="vg-legenda" aria-hidden="true"><span>menos</span><i class="n0"></i><i class="n1"></i><i class="n2"></i><i class="n3"></i><i class="n4"></i><span>mais vagas</span></div>
+      <div class="vg-dia" aria-live="polite"></div>
+      <p class="nota">Exemplo para mostrar a ideia: as datas ainda são simuladas. As reais entram quando cada lugar marcar a própria agenda aqui.</p>
+    </div>
   </section>
 
   <section id="musico" aria-labelledby="t-musico">
@@ -828,6 +872,7 @@ var EXPERIMENTOS={
     A:['Sou músico ou banda','Procuro música ou professor','Conta pra gente quem você é','Leva um minuto. A gente lê tudo e responde.'],
     B:['Quero tocar','Preciso contratar','Entre na lista de espera','Leva um minuto. A gente lê tudo e avisa quando abrir na sua cidade.']
   }},
+  'onde-vagas':{ativa:'B',divisao:null,variantes:{A:[],B:[]}},
   'banda-cor':{ativa:'B',divisao:null,variantes:{A:[],B:[]}},
   'home-lead':{ativa:'C',divisao:null,variantes:{
     A:['A gente junta os músicos e contratantes daqui pra tocar mais e se apoiar.','Você está procurando levar música ao vivo?','Tem gente certa pra ajudar por aqui!'],
@@ -918,6 +963,11 @@ var FORM_URL='';
   }
   contagem();
 })();
+/* Dias vagos (SIMULADOS até os lugares marcarem a agenda): mesma regra no mapa e no calendário. */
+function pmHash(t){ var x=2166136261; for(var i=0;i<t.length;i++){ x^=t.charCodeAt(i); x=Math.imul(x,16777619); } return (x>>>0)/4294967296; }
+function pmVago(nome,d){ var base=[.08,.03,.05,.12,.38,.5,.45][d.getDay()]; return pmHash(nome+'|'+d.toISOString().slice(0,10))<base; }
+function pmProxVaga(nome){ var d=new Date(); d.setHours(12,0,0,0); for(var i=0;i<90;i++){ if(pmVago(nome,d)) return {d:new Date(d),dias:i}; d.setDate(d.getDate()+1); } return null; }
+var PM_DS=['dom','seg','ter','qua','qui','sex','sáb'], PM_MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 /* Onde tem? Estima a região pela conexão (get.geojs.io), pede a localização exata sempre que não tiver,
    abre o notebook, mostra a "consulta" na tela e voa pelo mapa até os lugares (MapLibre GL + OpenFreeMap,
    carregados só quando a seção chega perto da tela). */
@@ -1090,7 +1140,10 @@ var FORM_URL='';
         m.addControl(new maplibregl.AttributionControl({compact:false}),'bottom-right');
         if(!toque) m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
         m.on('error',function(){ /* tile que falha não derruba a seção */ });
-        m.on('moveend',rotulos); m.on('resize',rotulos);
+        m.on('moveend',rotulos); m.on('resize',rotulos); m.on('move',linhasDesenha);
+        /* Camada única das linhas ponto→rótulo, logo acima do mapa e abaixo de todos os marcadores: assim nenhuma linha passa por cima de um rótulo */
+        svgL=document.createElementNS('http://www.w3.org/2000/svg','svg'); svgL.setAttribute('class','mk-linhas'); svgL.setAttribute('aria-hidden','true');
+        var cc=m.getCanvasContainer(); cc.insertBefore(svgL,cc.firstChild?cc.firstChild.nextSibling:null);
         var feito=false; function pronto(){ if(feito) return; feito=true; mapa=m; sec.classList.remove('sem-mapa'); listaSr.classList.remove('visivel'); sec.classList.add('mapa-ok'); ok(); }
         m.once('load',pronto); setTimeout(function(){ if(!feito){ if(m.isStyleLoaded()) pronto(); else { try{ m.remove(); }catch(e){} falha(0); } } },12000);
         escuroMq.addEventListener&&escuroMq.addEventListener('change',function(ev){ if(mapa) mapa.setStyle(estilo(ev.matches)); });
@@ -1130,45 +1183,61 @@ var FORM_URL='';
     }
     function custo(r,k,pt,ex,ey){
       var c=0;
-      postos.forEach(function(o){ if(corta(pt.x,pt.y,ex,ey,o)) c+=120; });
-      linhas.forEach(function(l){ if(corta(l[0],l[1],l[2],l[3],r)) c+=120; });
+      postos.forEach(function(o){ if(corta(pt.x,pt.y,ex,ey,o)) c+=40; });
+      linhas.forEach(function(l){ if(corta(l[0],l[1],l[2],l[3],r)) c+=40; });
       if(r.x1<minX||r.x2>maxX||r.y1<minY||r.y2>maxY) c+=1000;
-      obst.forEach(function(o){ if(bate(r,o)) c+=400; });
+      obst.forEach(function(o){ if(bate(r,o)) c+=3000; });
       postos.forEach(function(o){ if(bate(r,o)) c+=3000; });
       pontos.forEach(function(o,q){ if(bate(r,o)) c+=(q===k?4000:800); });
       return c;
     }
     /* Ordem: o "você" primeiro, depois do mais perto ao mais longe; para cada um, testa 12 direções em raios crescentes e fica com a primeira livre. */
+    setTimeout(linhasDesenha,0);
     var ordem=marcadores.map(function(m,k){ return k; }).sort(function(a,b){ return (marcadores[b].voce?1:0)-(marcadores[a].voce?1:0)||a-b; });
     var ANG=[-90,-60,-120,-30,-150,0,180,30,150,60,120,90,-75,-105,-45,-135,-15,-165,15,165,45,135,75,105];
     ordem.forEach(function(k){
       var m=marcadores[k], el=m.getElement(), et=el.querySelector('.mk-et'), pt=pts[k];
       el.classList.add('livre','mostra'); el.classList.remove('p-cima','p-dir','p-esq');
       var w=et.offsetWidth, h=et.offsetHeight, melhor=null;
-      for(var ri=0;ri<10&&!(melhor&&melhor.c===0);ri++){
-        var r=[16,30,48,70,96,128,165,210,260,320][ri];
+      for(var ri=0;ri<13&&!(melhor&&melhor.c===0);ri++){
+        var r=[5,10,16,24,34,46,62,82,106,135,170,215,270][ri];
         for(var ai=0;ai<ANG.length;ai++){
           var a=ANG[ai]*Math.PI/180, cx=pt.x+Math.cos(a)*(r+w/2), cy=pt.y+Math.sin(a)*(r+h/2);
           var box={x1:cx-w/2,x2:cx+w/2,y1:cy-h/2,y2:cy+h/2};
-          var bx=Math.max(box.x1,Math.min(pt.x,box.x2)), by=Math.max(box.y1,Math.min(pt.y,box.y2)), c=custo(box,k,pt,bx,by)+r*.6;
+          var bx=Math.max(box.x1,Math.min(pt.x,box.x2)), by=Math.max(box.y1,Math.min(pt.y,box.y2)), c=custo(box,k,pt,bx,by)+r*2;
           if(!melhor||c<melhor.c){ melhor={c:c,box:box,cx:cx,cy:cy}; }
-          if(c-r*.6===0){ melhor.c=0; break; }
+          if(c-r*2===0){ melhor.c=0; break; }
         }
       }
       postos.push(melhor.box);
       /* posição do rótulo em relação ao centro do ponto, e a linha do ponto até a borda do rótulo */
+      el.style.setProperty('--len','0px');
       el.style.setProperty('--dx',Math.round(melhor.box.x1-pt.x)+'px'); el.style.setProperty('--dy',Math.round(melhor.box.y1-pt.y)+'px');
       var ex=Math.max(melhor.box.x1,Math.min(pt.x,melhor.box.x2)), ey=Math.max(melhor.box.y1,Math.min(pt.y,melhor.box.y2));
       var len=Math.hypot(ex-pt.x,ey-pt.y); if(len>12) linhas.push([pt.x,pt.y,ex,ey]);
-      el.style.setProperty('--len',(len>12?Math.round(len):0)+'px'); el.style.setProperty('--ang',Math.atan2(ey-pt.y,ex-pt.x)*180/Math.PI+'deg');
+      m._lin=len>12?{ox:ex-pt.x,oy:ey-pt.y,cor:getComputedStyle(el).getPropertyValue('--mk-bg').trim()||'#0a0a0a'}:null;
+      if(m.voce&&m._lin) m._lin.cor='#16a34a';
     });
   }
-  function limpaMarcadores(){ marcadores.forEach(function(m){ m.remove(); }); marcadores=[]; }
+  function limpaMarcadores(){ marcadores.forEach(function(m){ m.remove(); }); marcadores=[]; linhasDesenha(); }
+  var svgL=null;
+  function linhasDesenha(){
+    if(!svgL) return;
+    if(!mapa){ svgL.innerHTML=''; return; }
+    svgL.innerHTML=marcadores.filter(function(m){ return m._lin; }).map(function(m){
+      var pt=mapa.project(m.getLngLat());
+      return '<line x1="'+pt.x.toFixed(1)+'" y1="'+pt.y.toFixed(1)+'" x2="'+(pt.x+m._lin.ox).toFixed(1)+'" y2="'+(pt.y+m._lin.oy).toFixed(1)+'" stroke="'+m._lin.cor+'"/>';
+    }).join('');
+  }
   function pino(e,d,i){
     var aprox=e.precisao==='cidade', dist=d<1?'menos de 1 km':Math.round(d)+' km';
-    var el=document.createElement('button'); el.type='button'; el.className='mk';
-    el.setAttribute('aria-label',e.nome+', '+nomeUF(e)+', a '+dist+'. Valor de referência da cooperativa: R$ 100 a R$ 200 por hora por músico.');
-    el.innerHTML='<span class="mk-in"><span class="mk-linha"></span><span class="mk-et"><b>'+esc(e.nome)+'</b><span class="mk-preco">R$ 100–200/h</span> por músico</span><span class="mk-haste"></span><span class="mk-dot"></span></span>';
+    var el=document.createElement('button'); el.type='button'; el.className='mk t-'+String(e.tipo||'bar').replace(/\s+/g,'-');
+    var pv=pmProxVaga(e.nome), vq='';
+    if(pv){ var quando=pv.dias===0?'hoje':pv.dias===1?'amanhã':PM_DS[pv.d.getDay()]+', '+pv.d.getDate()+' '+PM_MES[pv.d.getMonth()];
+      var urg=pv.dias<=3?['u1','urgente']:pv.dias<=14?['u2','em '+pv.dias+' dias']:['u3','dá tempo de ensaiar'];
+      vq='<span class="mk-vaga '+urg[0]+'">vaga '+quando+' · '+urg[1]+'</span>'; }
+    el.setAttribute('aria-label',e.nome+', '+nomeUF(e)+', a '+dist+'. Valor de referência da cooperativa: R$ 100 a R$ 200 por hora por músico.'+(pv?' Próxima data vaga (simulada): '+(pv.dias===0?'hoje':pv.d.toLocaleDateString('pt-BR'))+'.':''));
+    el.innerHTML='<span class="mk-in"><span class="mk-linha"></span><span class="mk-et"><b>'+esc(e.nome)+'</b><span class="mk-preco">R$ 100–200/h·músico</span>'+vq+'</span><span class="mk-haste"></span><span class="mk-dot"></span></span>';
     el.addEventListener('click',function(){ var f=!el.classList.contains('fixo'); marcadores.forEach(function(m){ m.getElement().classList.remove('fixo'); }); el.classList.toggle('fixo',f); });
     var m=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,7]}).setLngLat([e.lon,e.lat]).addTo(mapa);
     marcadores.push(m); return m;
@@ -1233,13 +1302,14 @@ var FORM_URL='';
         pausa=pausa.then(function(){
           if(vez!==rodando) return;
           if(mapa){ pino(p.e,p.d,i); rotulos(); }
-          if(i<4) linha('<span class="n">'+esc(p.e.nome)+'</span><span class="d">'+(p.d<1?'&lt;1':Math.round(p.d))+' km</span><span class="r">R$ 100–200/h</span>','res');
+          if(i<4) linha('<span class="n">'+esc(p.e.nome)+'</span><span class="d">'+(p.d<1?'&lt;1':Math.round(p.d))+' km</span><span class="r">R$ 100–200/h·músico</span>','res');
           return espera(300);
         });
       });
       return pausa;
     }).then(function(){
       if(vez!==rodando) return;
+      document.dispatchEvent(new CustomEvent('pm:lugares',{detail:{cidade:nomeUF(loc),lugares:achados.map(function(p){ return p.e; })}}));
       var ate=achados.length?Math.max(1,Math.round(achados[achados.length-1].d)):0;
       if(raio>1e8){ linha('Ainda não mapeamos lugares perto de '+esc(nomeUF(loc))+'. Conhece algum? Conta pra gente.','ok'); legendaTexto('Ainda nada perto de '+esc(nomeUF(loc))+' · mostrando os mais próximos'); }
       else { linha('Achamos '+achados.length+' lugares a até '+ate+' km.','ok'); legendaTexto(achados.length+' lugares a até '+ate+' km de '+esc(nomeUF(loc))); }
@@ -1284,6 +1354,56 @@ var FORM_URL='';
     var io2=new IntersectionObserver(function(en){ if(en.some(function(x){return x.isIntersecting;})){ io2.disconnect(); chegou(); } },{threshold:.28});
     io2.observe(nb);
   } else { comeca(); chegou(); }
+})();
+/* Dias vagos: recebe os lugares da consulta do mapa (evento pm:lugares) e desenha 13 semanas.
+   Enquanto os lugares não marcam a agenda, a disponibilidade é SIMULADA (determinística por lugar e dia), e a página diz isso. */
+(function(){
+  var sec=document.getElementById('vagas'); if(!sec||sec.hidden) return;
+  var cal=sec.querySelector('.vg-cal'), dia=sec.querySelector('.vg-dia'), selL=sec.querySelector('.vg-lugar'), tit=sec.querySelector('.vg-cidade');
+  var SEM=13, lugares=[], cidade='', marcado=null;
+  var DS=['dom','seg','ter','qua','qui','sex','sáb'], MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  /* chance de a data estar vaga: mais alta de qui a sáb, quando bares costumam ter música (pmVago, no script do mapa) */
+  function vago(l,d){ return pmVago(l.nome,d); }
+  function fmt(d){ return DS[d.getDay()]+', '+d.getDate()+' '+MES[d.getMonth()]; }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function desenha(){
+    var hoje=new Date(); hoje.setHours(12,0,0,0);
+    var ini=new Date(hoje); ini.setDate(ini.getDate()-ini.getDay());
+    var lista=selL.value?lugares.filter(function(l){ return l.nome===selL.value; }):lugares;
+    var html=['<span></span>'], mesAnt=-1;
+    for(var c=0;c<SEM;c++){ var d0=new Date(ini); d0.setDate(d0.getDate()+c*7); html.push('<span class="mes">'+(d0.getMonth()!==mesAnt?MES[d0.getMonth()]:'')+'</span>'); mesAnt=d0.getMonth(); }
+    for(var r=0;r<7;r++){
+      html.push('<span class="dsem">'+(r%2?DS[r]:'')+'</span>');
+      for(c=0;c<SEM;c++){
+        var d=new Date(ini); d.setDate(d.getDate()+c*7+r);
+        var passado=d<hoje&&d.toDateString()!==hoje.toDateString();
+        var n=passado?0:lista.filter(function(l){ return vago(l,d); }).length;
+        var niv=n===0?0:selL.value?4:Math.min(4,Math.ceil(n/Math.max(1,lista.length)*8));
+        var iso=d.toISOString().slice(0,10);
+        html.push('<button type="button" role="gridcell" class="n'+niv+'" data-dia="'+iso+'" aria-pressed="'+(marcado===iso)+'" aria-label="'+fmt(d)+': '+(passado?'já passou':n+(n===1?' lugar vago':' lugares vagos'))+'"'+(passado?' disabled':'')+' style="grid-column:'+(c+2)+';grid-row:'+(r+2)+'"></button>');
+      }
+    }
+    cal.style.setProperty('--sem',SEM); cal.innerHTML=html.join('');
+    if(marcado) mostra(marcado);
+  }
+  function mostra(iso){
+    marcado=iso; cal.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.dia===iso); });
+    var d=new Date(iso+'T12:00:00'), lista=(selL.value?lugares.filter(function(l){ return l.nome===selL.value; }):lugares).filter(function(l){ return vago(l,d); });
+    var quando=fmt(d);
+    if(!lista.length){ dia.innerHTML='<h3>'+quando+'</h3><p>Nenhum lugar com a data aberta. É do lugar e quer música nesse dia? <a href="#cadastro" data-tipo="contratante" data-msg="Quero abrir o dia '+quando+' para música ao vivo.">Abrir a data</a>.</p>'; return; }
+    var nomes=lista.map(function(l){ return l.nome; }).join(', ');
+    dia.innerHTML='<h3>'+quando+': '+lista.length+(lista.length===1?' lugar vago':' lugares vagos')+'</h3><ul>'+lista.map(function(l){ return '<li>'+esc(l.nome)+'</li>'; }).join('')+'</ul>'+
+      '<div class="acoes"><a class="btn" href="#cadastro" data-tipo="musico" data-msg="Quero me oferecer para tocar em '+quando+' ('+esc(nomes)+').">Me oferecer pra tocar</a>'+
+      '<a class="btn sec" href="#cadastro" data-tipo="contratante" data-msg="Sou do lugar e quero abrir a data '+quando+' para música ao vivo.">Sou do lugar: abrir esta data</a></div>';
+  }
+  cal.addEventListener('click',function(e){ var b=e.target.closest('button[data-dia]'); if(b&&!b.disabled) mostra(b.dataset.dia); });
+  selL.addEventListener('change',desenha);
+  document.addEventListener('pm:lugares',function(e){
+    lugares=e.detail.lugares; cidade=e.detail.cidade; tit.textContent='perto de '+cidade;
+    selL.innerHTML='<option value="">Todos os lugares ('+lugares.length+')</option>'+lugares.map(function(l){ return '<option>'+esc(l.nome)+'</option>'; }).join('');
+    marcado=null; dia.innerHTML=''; desenha();
+  });
+  desenha();
 })();
 /* Faixa da citação do Wooten: acende (classe viva) quando boa parte dela está na tela */
 (function(){ var b=document.querySelector('.banda'); if(!b||!('IntersectionObserver' in window)) return;
