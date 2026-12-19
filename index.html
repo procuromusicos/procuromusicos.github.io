@@ -8,13 +8,24 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
-<meta property="og:title" content="procuromusicos.org">
-<meta property="og:description" content="Uma cooperativa de músicos: mais palco para quem toca, mais música, mais vida.">
+<meta property="og:site_name" content="procuromusicos.org">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="procuro MÚSICOS · procuromusicos.org">
+<meta property="og:description" content="A gente junta os músicos e os contratantes pra fazer mais som e se apoiar. Quero tocar! Preciso contratar!!">
 <meta property="og:url" content="https://procuromusicos.org/">
-<meta property="og:image" content="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1200&q=70&auto=format&fit=crop">
+<meta property="og:image" content="https://procuromusicos.org/img/og.jpg">
+<meta property="og:image:secure_url" content="https://procuromusicos.org/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="procuro MÚSICOS: a gente junta os músicos e os contratantes pra fazer mais som e se apoiar.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="procuro MÚSICOS · procuromusicos.org">
+<meta name="twitter:description" content="A gente junta os músicos e os contratantes pra fazer mais som e se apoiar.">
+<meta name="twitter:image" content="https://procuromusicos.org/img/og.jpg">
+<link rel="canonical" href="https://procuromusicos.org/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' fill='%23000'/><g fill='%23fff' transform='translate(12 12) scale(.78) translate(-11 -11.9)'><path d='M8.6 3.2L19 5v3L8.6 6.2z'/><rect x='7.4' y='4' width='1.3' height='13'/><rect x='17.7' y='6' width='1.3' height='11.5'/><ellipse cx='5.7' cy='17.4' rx='2.7' ry='2.1'/><ellipse cx='16' cy='18.5' rx='2.7' ry='2.1'/></g></svg>">
-<!-- Fotos: Unsplash (uso livre). Citação curta com atribuição ao autor e livro (Victor Wooten, The Music Lesson). Vídeo: canal FoolishFrankie / YouTube. -->
+<!-- Fotos: Unsplash (uso livre). Citação curta com atribuição ao autor e livro (Victor Wooten, The Music Lesson). Vídeos: canal FoolishFrankie e BBC News Brasil / YouTube. -->
 <style>
 :root{
   --nome:"procuromusicos.org";
@@ -151,6 +162,9 @@ ul.pontos{margin:0;padding-left:1.2rem}ul.pontos li{margin:.4rem 0}
 @media (prefers-reduced-motion:reduce){.sorteio .gira,.sorteio .nomes li{animation:none}}
 .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);box-shadow:var(--sombra);background:#000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.onde .cid{white-space:nowrap}
+.onde .bandeira{display:inline-block;width:.95em;height:.95em;border-radius:50%;object-fit:cover;vertical-align:-.1em;margin-right:.28em;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--linha);background:var(--destaque)}
+.onde .bandeira[hidden]{display:none}
 
 ol.passos{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr))}
 ol.passos li{counter-increment:p;background:var(--surface);border:1px solid var(--linha);border-radius:var(--raio);padding:1.3rem;box-shadow:var(--sombra)}
@@ -390,6 +404,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
         <li><a href="#musico">Músico</a></li>
         <li><a href="#procura">Contratante</a></li>
         <li><a href="#proposito">Propósito</a></li>
+        <li><a href="#cuida">Asilos e hospitais</a></li>
         <li><a href="#cadastro">Cadastro</a></li>
         <li><a href="https://procuromusicos.github.io/blog/">Blog</a></li>
       </ul>
@@ -403,11 +418,11 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     <div class="wrap">
       <span class="selo" data-exp="home-onde" data-exp-i="0">♪ Cooperativa de músicos</span>
       <h1><span>Mais palco para quem toca.</span> <span>Mais música, mais vida.</span></h1>
-      <p class="lead"><span data-exp="home-lead" data-exp-i="0">A gente junta os músicos e contratantes aqui pra juntos fazer mais e se apoiar.</span> <span data-exp="home-lead" data-exp-i="1">Você também quer mais música ao vivo?</span> <span>Tem gente certa pra ajudar por aqui!</span></p>
+      <p class="lead"><span data-exp="home-lead" data-exp-i="0">A gente junta os músicos e os contratantes pra fazer mais som e se apoiar.</span> <span data-exp="home-lead" data-exp-i="1"></span> <span data-exp="home-lead" data-exp-i="2"></span></p>
       <div class="ctas">
         <!-- Experimento home-cta: textos de cada variante em EXPERIMENTOS (script no fim) e em EXPERIMENTOS.md -->
-        <a class="btn" href="#musico" data-exp="home-cta" data-exp-i="0"><span>Quero tocar</span></a>
-        <a class="btn sec" href="#procura" data-exp="home-cta" data-exp-i="1"><span>Preciso contratar</span></a>
+        <a class="btn" href="#musico" data-exp="home-cta" data-exp-i="0"><span>Quero tocar!</span></a>
+        <a class="btn sec" href="#procura" data-exp="home-cta" data-exp-i="1"><span>Preciso contratar!!</span></a>
       </div>
     </div>
     <a class="scrolldown" href="#onde" aria-label="Ver onde tem música ao vivo" data-exp="home-onde" data-exp-i="1"><span>onde tem?</span><span aria-hidden="true">↓</span></a>
@@ -417,7 +432,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     <div class="wrap onde-conteudo">
       <div class="onde-col">
         <span class="eyebrow">Onde tem?</span>
-        <h2 id="t-onde">Música ao vivo perto de <label class="troca"><span class="sr">Trocar a cidade</span><select class="cidade-sel" aria-label="Cidade"><option>você</option></select></label></h2>
+        <h2 id="t-onde">Música ao vivo perto de <span class="cid"><img class="bandeira" alt="" width="40" height="40" hidden><label class="troca"><span class="sr">Trocar a cidade</span><select class="cidade-sel" aria-label="Cidade"><option>você</option></select></label></span></h2>
         <p class="dica">↑ Toque no nome da cidade para trocar.</p>
         <p class="sub">Bares, teatros e espaços que já recebem música ao vivo na região, com o valor de referência da cooperativa.</p>
         <div class="nb" aria-hidden="true">
@@ -579,6 +594,18 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     </div>
   </section>
 
+  <section id="cuida" aria-labelledby="t-cuida">
+    <div class="wrap">
+      <a class="eyebrow reveal" href="#cuida">Música que cuida:</a>
+      <h2 id="t-cuida" class="reveal d1">A música chega onde a memória já não chega</h2>
+      <p class="sub reveal d1">Uma bailarina com Alzheimer ouve O Lago dos Cisnes e o corpo lembra os movimentos. Queremos levar música ao vivo também a asilos, casas de repouso e hospitais da região, com músicos que topem tocar para quem não pode ir ao show.</p>
+      <div class="video reveal d1">
+        <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/sXNOloPxIH0?cc_load_policy=1&cc_lang_pref=pt-BR&hl=pt-BR" title="O momento em que bailarina com Alzheimer lembra seus movimentos em 'Lago dos Cisnes' (BBC News Brasil)" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="nota reveal d1" style="margin-top:.9rem">Vídeo: <a href="https://www.youtube.com/watch?v=sXNOloPxIH0" target="_blank" rel="noopener">BBC News Brasil</a> no YouTube. Quer tocar num asilo ou hospital? <a href="#cadastro" data-tipo="musico" data-msg="Quero tocar em asilos e hospitais.">Conta pra gente</a>.</p>
+    </div>
+  </section>
+
   <section id="apoie" aria-labelledby="t-apoie">
     <div class="wrap">
       <span class="eyebrow reveal">Apoie</span>
@@ -712,19 +739,21 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
    cada visitante sorteia uma vez e fica nela (localStorage). Prévia de uma variante: ?exp=home-cta:A
    A variante vista vai junto no cadastro (campo "exp"), para contar conversão por variante na planilha. */
 var EXPERIMENTOS={
-  'home-cta':{ativa:'D',divisao:null,variantes:{
+  'home-cta':{ativa:'E',divisao:null,variantes:{
     A:['Sou músico','Procuro música'],
     B:['Quero tocar','Quero contratar'],
     C:['Quero tocar','Procuro contratar'],
-    D:['Quero tocar','Preciso contratar']
+    D:['Quero tocar','Preciso contratar'],
+    E:['Quero tocar!','Preciso contratar!!']
   }},
   'home-onde':{ativa:'B',divisao:null,variantes:{
     A:['♪ Cooperativa de músicos · Ourinhos, São Carlos e região',{t:'veja mais',href:'#musico'}],
     B:['♪ Cooperativa de músicos',{t:'onde tem?',href:'#onde'}]
   }},
-  'home-lead':{ativa:'B',divisao:null,variantes:{
-    A:['A gente junta os músicos e contratantes daqui pra tocar mais e se apoiar.','Você está procurando levar música ao vivo?'],
-    B:['A gente junta os músicos e contratantes aqui pra juntos fazer mais e se apoiar.','Você também quer mais música ao vivo?']
+  'home-lead':{ativa:'C',divisao:null,variantes:{
+    A:['A gente junta os músicos e contratantes daqui pra tocar mais e se apoiar.','Você está procurando levar música ao vivo?','Tem gente certa pra ajudar por aqui!'],
+    B:['A gente junta os músicos e contratantes aqui pra juntos fazer mais e se apoiar.','Você também quer mais música ao vivo?','Tem gente certa pra ajudar por aqui!'],
+    C:['A gente junta os músicos e os contratantes pra fazer mais som e se apoiar.','','']
   }}
 };
 (function(){
@@ -801,7 +830,31 @@ var FORM_URL='';
   var txt=sec.querySelector('.loc-txt'), botao=document.getElementById('usar-loc');
   var nb=sec.querySelector('.nb'), janela=sec.querySelector('.onde-janela'), legenda=sec.querySelector('.leg-total'), listaSr=sec.querySelector('.onde-lista');
   var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var PADRAO={lat:-22.979,lon:-49.871,cidade:'Ourinhos',fonte:'padrao'};
+  var PADRAO={lat:-22.979,lon:-49.871,cidade:'Ourinhos',uf:'SP',fonte:'padrao'};
+  /* Cidade sempre com a UF ("Ourinhos-SP") e a bandeira dela num círculo antes do nome.
+     Bandeiras das cidades do mapa: img/bandeiras/ (Wikimedia Commons, via Wikidata P41; fontes em img/bandeiras/fontes.json).
+     Outra cidade: busca a bandeira no Wikidata na hora e guarda no navegador. */
+  var BANDEIRAS={'Ourinhos|SP':'ourinhos-sp','São Carlos|SP':'sao-carlos-sp','Assis|SP':'assis-sp','Santa Cruz do Rio Pardo|SP':'santa-cruz-do-rio-pardo-sp','Jacarezinho|PR':'jacarezinho-pr','Uberaba|MG':'uberaba-mg'};
+  var UFS={'acre':'AC','alagoas':'AL','amapa':'AP','amazonas':'AM','bahia':'BA','ceara':'CE','distrito federal':'DF','federal district':'DF','espirito santo':'ES','goias':'GO','maranhao':'MA','mato grosso':'MT','mato grosso do sul':'MS','minas gerais':'MG','para':'PA','paraiba':'PB','parana':'PR','pernambuco':'PE','piaui':'PI','rio de janeiro':'RJ','rio grande do norte':'RN','rio grande do sul':'RS','rondonia':'RO','roraima':'RR','santa catarina':'SC','sao paulo':'SP','sergipe':'SE','tocantins':'TO'};
+  function semAcento(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+  function daLista(c){ return (espacos||[]).filter(function(x){ return semAcento(x.cidade)===semAcento(c); })[0]; }
+  function ufDe(l){ if(l.uf) return l.uf; var e=daLista(l.cidade); return e?e.uf:''; }
+  function generica(c){ return /^sua região$/.test(c)||!c; }
+  function nomeUF(l){ var uf=ufDe(l); return uf&&!generica(l.cidade) ? l.cidade+'-'+uf : l.cidade; }
+  var imgB=sec.querySelector('.bandeira'), bandAtual='';
+  function bandeira(l){
+    var uf=ufDe(l), k=l.cidade+'|'+uf; bandAtual=k;
+    function mostra(u){ if(bandAtual!==k) return; imgB.onerror=function(){ imgB.hidden=true; }; imgB.src=u; imgB.alt='Bandeira de '+l.cidade; imgB.hidden=false; }
+    if(generica(l.cidade)||!uf||uf.length!==2){ imgB.hidden=true; return; }
+    if(BANDEIRAS[k]) return mostra('img/bandeiras/'+BANDEIRAS[k]+'.png');
+    var ck='pm:band:'+k, c=null; try{ c=localStorage.getItem(ck); }catch(e){}
+    if(c!==null){ if(c) mostra(c); else imgB.hidden=true; return; }
+    imgB.hidden=true;
+    var q='SELECT ?f WHERE { ?m wdt:P31 wd:Q3184121; rdfs:label "'+l.cidade.replace(/["\\]/g,'')+'"@pt; wdt:P131 ?e; wdt:P41 ?f. ?e wdt:P300 "BR-'+uf+'". } LIMIT 1';
+    fetch('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q)).then(function(r){ return r.json(); }).then(function(j){
+      var b=j.results.bindings[0], u=b?b.f.value.replace(/^http:/,'https:')+'?width=96':''; try{ localStorage.setItem(ck,u); }catch(e){} if(u) mostra(u);
+    }).catch(function(){});
+  }
   var loc=null; try{ loc=JSON.parse(localStorage.getItem('pm:loc')||'null'); }catch(e){}
   var espacos=null, mapa=null, marcadores=[], rodando=0, consultouSemMapa=false;
 
@@ -816,39 +869,40 @@ var FORM_URL='';
   }
   function textoLoc(){
     montaSeletor();
-    if(loc.fonte==='gps'){ txt.textContent='Mostrando o que tem perto de você ('+loc.cidade+').'; botao.hidden=true; }
-    else if(loc.fonte==='escolha'){ txt.textContent='Mostrando '+loc.cidade+'. Para ver perto de você, troque a cidade ou compartilhe a localização.'; botao.hidden=false; }
-    else if(loc.fonte==='ip'){ txt.textContent='Pela sua conexão, você parece estar perto de '+loc.cidade+' (estimativa).'; botao.hidden=false; }
-    else { txt.textContent='Não deu para estimar a sua região; mostrando Ourinhos.'; botao.hidden=false; }
+    bandeira(loc);
+    if(loc.fonte==='gps'){ txt.textContent='Mostrando o que tem perto de você ('+nomeUF(loc)+').'; botao.hidden=true; }
+    else if(loc.fonte==='escolha'){ txt.textContent='Mostrando '+nomeUF(loc)+'. Para ver perto de você, troque a cidade ou compartilhe a localização.'; botao.hidden=false; }
+    else if(loc.fonte==='ip'){ txt.textContent='Pela sua conexão, você parece estar perto de '+nomeUF(loc)+' (estimativa).'; botao.hidden=false; }
+    else { txt.textContent='Não deu para estimar a sua região; mostrando Ourinhos-SP.'; botao.hidden=false; }
   }
   var sel=sec.querySelector('.cidade-sel'), real=null;
   function cidades(){
-    var c={}; (espacos||[]).forEach(function(e){ var k=e.cidade; c[k]=c[k]||{n:0,lat:0,lon:0}; c[k].n++; c[k].lat+=e.lat; c[k].lon+=e.lon; });
-    return Object.keys(c).sort(function(a,b){return c[b].n-c[a].n;}).map(function(k){return {cidade:k,lat:c[k].lat/c[k].n,lon:c[k].lon/c[k].n};});
+    var c={}; (espacos||[]).forEach(function(e){ var k=e.cidade; c[k]=c[k]||{n:0,lat:0,lon:0,uf:e.uf}; c[k].n++; c[k].lat+=e.lat; c[k].lon+=e.lon; });
+    return Object.keys(c).sort(function(a,b){return c[b].n-c[a].n;}).map(function(k){return {cidade:k,uf:c[k].uf,lat:c[k].lat/c[k].n,lon:c[k].lon/c[k].n};});
   }
   function montaSeletor(){
     var lista=cidades(), op=['<option value="__gps">📍 Minha localização</option>'];
-    if(real&&real.fonte!=='padrao'&&!lista.some(function(c){return c.cidade===real.cidade;})) op.unshift('<option value="__real">'+real.cidade+'</option>');
-    lista.forEach(function(c){ op.push('<option>'+c.cidade+'</option>'); });
+    if(real&&real.fonte!=='padrao'&&!lista.some(function(c){return c.cidade===real.cidade;})) op.unshift('<option value="__real">'+esc(nomeUF(real))+'</option>');
+    lista.forEach(function(c){ op.push('<option value="'+esc(c.cidade)+'">'+esc(nomeUF(c))+'</option>'); });
     sel.innerHTML=op.join('');
     var atual=loc.cidade; sel.value=lista.some(function(c){return c.cidade===atual;})?atual:(real&&real.cidade===atual?'__real':'__gps');
-    if(sel.value==='__gps'&&loc.fonte!=='gps'){ sel.insertAdjacentHTML('afterbegin','<option value="__real">'+atual+'</option>'); sel.value='__real'; }
+    if(sel.value==='__gps'&&loc.fonte!=='gps'){ sel.insertAdjacentHTML('afterbegin','<option value="__real">'+esc(nomeUF(loc))+'</option>'); sel.value='__real'; }
     var m=document.createElement('span'); m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:inherit'; m.textContent=sel.options[sel.selectedIndex].text; sel.parentNode.appendChild(m); sel.style.width=(m.offsetWidth+14)+'px'; m.remove(); sel.style.paddingRight='1.1em'; sel.style.boxSizing='content-box';
   }
   sel.addEventListener('change',function(){
     var v=sel.value;
     if(v==='__gps'){ botao.click(); return; }
     if(v==='__real'&&real){ loc=real; }
-    else { var c=cidades().filter(function(x){return x.cidade===v;})[0]; if(!c) return; loc={lat:c.lat,lon:c.lon,cidade:c.cidade,fonte:'escolha'}; envia(loc); }
+    else { var c=cidades().filter(function(x){return x.cidade===v;})[0]; if(!c) return; loc={lat:c.lat,lon:c.lon,cidade:c.cidade,uf:c.uf,fonte:'escolha'}; envia(loc); }
     textoLoc(); consulta();
   });
   function cidadeMaisPerto(p){
     var melhor=null,d=1e9; (espacos||[]).forEach(function(e){var x=km(p,e); if(x<d){d=x;melhor=e;}});
-    return melhor&&d<40 ? melhor.cidade : null;
+    return melhor&&d<40 ? melhor : null;
   }
   function estimaPorConexao(){
     return fetch('https://get.geojs.io/v1/ip/geo.json').then(function(r){return r.json();}).then(function(g){
-      var l={lat:+g.latitude,lon:+g.longitude,cidade:g.city||g.region||'sua região',fonte:'ip'};
+      var l={lat:+g.latitude,lon:+g.longitude,cidade:g.city||g.region||'sua região',uf:g.country_code==='BR'?(UFS[semAcento(g.region)]||''):(g.country_code||''),fonte:'ip'};
       if(!isFinite(l.lat)||!isFinite(l.lon)) throw 0; return l;
     }).catch(function(){ return PADRAO; });
   }
@@ -857,7 +911,8 @@ var FORM_URL='';
     txt.textContent='Esperando você permitir no navegador…';
     navigator.geolocation.getCurrentPosition(function(p){
       var l={lat:p.coords.latitude,lon:p.coords.longitude,fonte:'gps'};
-      l.cidade=cidadeMaisPerto(l)||(loc&&loc.fonte==='ip'?loc.cidade:'sua região');
+      var mp=cidadeMaisPerto(l);
+      l.cidade=mp?mp.cidade:(loc&&loc.fonte==='ip'?loc.cidade:'sua região'); l.uf=mp?mp.uf:(loc&&loc.fonte==='ip'?loc.uf:'');
       real=l; salva(l); textoLoc(); consulta();
     },function(){ txt.textContent='Sem permissão de localização. Se mudar de ideia, é só clicar de novo.'; botao.hidden=false; },{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
   });
@@ -873,11 +928,15 @@ var FORM_URL='';
     'FullscreenControl.Enter':'Tela cheia','FullscreenControl.Exit':'Sair da tela cheia','GeolocateControl.FindMyLocation':'Achar minha localização','GeolocateControl.LocationNotAvailable':'Localização indisponível'};
   var escuroMq=matchMedia('(prefers-color-scheme: dark)');
 
-  function carregaMapLibre(){
+  /* Duas CDNs com o mesmo arquivo (mesmo hash SRI): se uma falhar, a próxima tentativa usa a outra. */
+  var MLS=[ML,'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl'];
+  function carregaMapLibre(n){
     return new Promise(function(ok,falha){
       if(window.maplibregl) return ok();
-      var css=document.createElement('link'); css.rel='stylesheet'; css.href=ML+'.css'; css.integrity='sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK'; css.crossOrigin='anonymous'; document.head.appendChild(css);
-      var s=document.createElement('script'); s.src=ML+'.js'; s.integrity='sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL'; s.crossOrigin='anonymous'; s.onload=ok; s.onerror=falha; document.head.appendChild(s);
+      var ML=MLS[(n||0)%MLS.length];
+      document.querySelectorAll('[data-ml]').forEach(function(x){ x.remove(); });
+      var css=document.createElement('link'); css.dataset.ml=1; css.rel='stylesheet'; css.href=ML+'.css'; css.integrity='sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK'; css.crossOrigin='anonymous'; document.head.appendChild(css);
+      var s=document.createElement('script'); s.dataset.ml=1; s.src=ML+'.js'; s.integrity='sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL'; s.crossOrigin='anonymous'; s.onload=ok; s.onerror=falha; document.head.appendChild(s);
     });
   }
   /* Recolore o positron (já quase cinza) para o preto e branco do site; no modo escuro, uma versão escura coerente. */
@@ -935,7 +994,7 @@ var FORM_URL='';
         if(!toque) m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
         m.on('error',function(){ /* tile que falha não derruba a seção */ });
         m.on('moveend',rotulos); m.on('resize',rotulos);
-        var feito=false; function pronto(){ if(feito) return; feito=true; mapa=m; sec.classList.add('mapa-ok'); ok(); }
+        var feito=false; function pronto(){ if(feito) return; feito=true; mapa=m; sec.classList.remove('sem-mapa'); listaSr.classList.remove('visivel'); sec.classList.add('mapa-ok'); ok(); }
         m.once('load',pronto); setTimeout(function(){ if(!feito){ if(m.isStyleLoaded()) pronto(); else { try{ m.remove(); }catch(e){} falha(0); } } },12000);
         escuroMq.addEventListener&&escuroMq.addEventListener('change',function(ev){ if(mapa) mapa.setStyle(estilo(ev.matches)); });
       });
@@ -943,7 +1002,7 @@ var FORM_URL='';
   }
   function semMapa(){
     if(mapa){ try{ mapa.remove(); }catch(e){} } mapa=null; marcadores=[];
-    sec.classList.remove('mapa-ok'); sec.classList.add('sem-mapa'); sec.querySelector('.carregando').textContent='Não deu para carregar o mapa agora.';
+    sec.classList.remove('mapa-ok'); sec.classList.add('sem-mapa'); sec.querySelector('.carregando').textContent='O mapa ainda não carregou; tentando de novo…';
     if(listaSr.children.length) listaSr.classList.add('visivel');
   }
   /* Área livre do mapa (fora do notebook): vira o padding da câmera, para a cidade cair à direita (ou embaixo, no celular). */
@@ -980,14 +1039,14 @@ var FORM_URL='';
   function pino(e,d,i){
     var aprox=e.precisao==='cidade', dist=d<1?'menos de 1 km':Math.round(d)+' km';
     var el=document.createElement('button'); el.type='button'; el.className='mk';
-    el.setAttribute('aria-label',e.nome+', '+e.cidade+', a '+dist+'. Valor de referência da cooperativa: R$ 100 a R$ 200 por hora por músico.'+(aprox?' Posição aproximada.':''));
+    el.setAttribute('aria-label',e.nome+', '+nomeUF(e)+', a '+dist+'. Valor de referência da cooperativa: R$ 100 a R$ 200 por hora por músico.'+(aprox?' Posição aproximada.':''));
     el.innerHTML='<span class="mk-in"><span class="mk-et"><b>'+esc(e.nome)+'</b><span class="mk-preco">R$ 100–200/h</span> por músico'+(aprox?'<small>posição aproximada</small>':'')+'</span><span class="mk-haste"></span><span class="mk-dot"></span></span>';
     el.addEventListener('click',function(){ var f=!el.classList.contains('fixo'); marcadores.forEach(function(m){ m.getElement().classList.remove('fixo'); }); el.classList.toggle('fixo',f); });
     var m=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,7]}).setLngLat([e.lon,e.lat]).addTo(mapa);
     marcadores.push(m); return m;
   }
   function pinoVoce(){
-    var rot=loc.fonte==='gps'?'Você':loc.fonte==='ip'?'Sua região (estimativa)':loc.cidade;
+    var rot=loc.fonte==='gps'?'Você':loc.fonte==='ip'?'Sua região (estimativa)':nomeUF(loc);
     var el=document.createElement('div'); el.className='mk voce mostra'; el.setAttribute('aria-hidden','true');
     el.innerHTML='<span class="mk-in"><span class="mk-et"><b>'+esc(rot)+'</b></span><span class="mk-haste"></span><span class="mk-dot"></span></span>';
     var m=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,9]}).setLngLat([loc.lon,loc.lat]).addTo(mapa);
@@ -1029,7 +1088,7 @@ var FORM_URL='';
     var raio=perto.length&&perto[0].d<60 ? 60 : 1e9, achados=perto.filter(function(p){return p.d<=raio;}).slice(0,14);
     if(raio>1e8) achados=perto.slice(0,10);
     var voo;
-    return digitar('música ao vivo perto de '+loc.cidade).then(function(){ return espera(350); }).then(function(){
+    return digitar('música ao vivo perto de '+nomeUF(loc)).then(function(){ return espera(350); }).then(function(){
       if(vez!==rodando) return;
       linha('Consultando 213 artistas e espaços da região…','st');
       voo=voa({center:[loc.lon,loc.lat],zoom:raio>1e8?7.2:13.4,pitch:raio>1e8?25:58,bearing:raio>1e8?0:-24,duration:3600,curve:1.55,speed:.9,essential:true});
@@ -1054,10 +1113,10 @@ var FORM_URL='';
     }).then(function(){
       if(vez!==rodando) return;
       var ate=achados.length?Math.max(1,Math.round(achados[achados.length-1].d)):0;
-      if(raio>1e8){ linha('Ainda não mapeamos lugares perto de '+esc(loc.cidade)+'. Conhece algum? Conta pra gente.','ok'); legendaTexto('Ainda nada perto de '+esc(loc.cidade)+' · mostrando os mais próximos'); }
-      else { linha('Achamos '+achados.length+' lugares a até '+ate+' km.','ok'); legendaTexto(achados.length+' lugares a até '+ate+' km de '+esc(loc.cidade)); }
+      if(raio>1e8){ linha('Ainda não mapeamos lugares perto de '+esc(nomeUF(loc))+'. Conhece algum? Conta pra gente.','ok'); legendaTexto('Ainda nada perto de '+esc(nomeUF(loc))+' · mostrando os mais próximos'); }
+      else { linha('Achamos '+achados.length+' lugares a até '+ate+' km.','ok'); legendaTexto(achados.length+' lugares a até '+ate+' km de '+esc(nomeUF(loc))); }
       listaSr.classList.toggle('visivel',!mapa);
-      listaSr.innerHTML=achados.map(function(p){ return '<li>'+esc(p.e.nome)+', '+esc(p.e.cidade)+', a '+(p.d<1?'menos de 1':Math.round(p.d))+' km'+(p.e.precisao==='cidade'?' (posição aproximada)':'')+'. Valor de referência: R$ 100 a R$ 200 por hora por músico.</li>'; }).join('');
+      listaSr.innerHTML=achados.map(function(p){ return '<li>'+esc(p.e.nome)+', '+esc(nomeUF(p.e))+', a '+(p.d<1?'menos de 1':Math.round(p.d))+' km'+(p.e.precisao==='cidade'?' (posição aproximada)':'')+'. Valor de referência: R$ 100 a R$ 200 por hora por músico.</li>'; }).join('');
       if(mapa&&achados.length){
         var b=new maplibregl.LngLatBounds([loc.lon,loc.lat],[loc.lon,loc.lat]); achados.forEach(function(p){ b.extend([p.e.lon,p.e.lat]); });
         /* A câmera já está com o padding da janela livre (do voo); aqui vai só uma folga extra, senão o padding conta duas vezes. */
@@ -1072,10 +1131,19 @@ var FORM_URL='';
     if(comecou) return; comecou=true;
     var dados=fetch('dados/espacos.json').then(function(r){return r.json();}).then(function(l){ espacos=espalha(l); });
     var onde=(loc&&loc.fonte==='gps') ? Promise.resolve(loc) : estimaPorConexao();
-    var mapaPronto=carregaMapLibre().then(criaMapa).catch(semMapa);
+    /* Tenta sempre: a cada falha espera um pouco mais (até 30 s) e tenta de novo, alternando a CDN; volta na hora se a internet voltar.
+       Depois da 3ª falha mostra a lista de lugares em texto enquanto continua tentando. */
+    var acordar=null; window.addEventListener('online',function(){ if(acordar) acordar(); });
+    function tentaMapa(n){
+      return carregaMapLibre(n).then(criaMapa).catch(function(){
+        if(n>=2) semMapa(); else sec.querySelector('.carregando').textContent='carregando o mapa… (tentando de novo)';
+        return new Promise(function(r){ var t=setTimeout(r,Math.min(30000,1500*Math.pow(2,n))); acordar=function(){ clearTimeout(t); acordar=null; r(); }; }).then(function(){ return tentaMapa(n+1); });
+      });
+    }
+    var mapaPronto=tentaMapa(0);
     var aberto=visivel.then(abre);
     var local=Promise.all([dados,onde]).then(function(r){
-      var l=r[1]; real=l; loc=l; if(l.fonte!=='gps') salva(l); else campoLocal(); textoLoc();
+      var l=r[1], e=daLista(l.cidade); if(e&&(!l.uf||l.uf===e.uf)){ l.cidade=e.cidade; l.uf=e.uf; } real=l; loc=l; if(l.fonte!=='gps') salva(l); else campoLocal(); textoLoc();
     });
     /* O notebook não espera o mapa: se o mapa demorar mais de 6 s, a consulta roda na tela e o mapa entra depois. */
     var limite=new Promise(function(r){ setTimeout(r,6000); });

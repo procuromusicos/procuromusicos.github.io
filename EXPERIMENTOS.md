@@ -54,17 +54,19 @@ Ries conta o caso da **IMVU**, a startup de avatares 3D que ele cofundou em 2004
 | home-cta | A | botões da home: **Sou músico** / **Procuro música** | 01/12/2026 | `exp/home-cta/A` | guardada, pronta para teste |
 | home-cta | B | botões da home: **Quero tocar** / **Quero contratar** (escolha do Gustavo, 13/12/2026) | 13/12/2026 | `exp/home-cta/B` | guardada |
 | home-cta | C | botões da home: **Quero tocar** / **Procuro contratar** (Gustavo trocou o "Quero" do contratante, 14/12/2026) | 14/12/2026 | `exp/home-cta/C` | guardada (durou minutos; corrigida para D) |
-| home-cta | D | botões da home: **Quero tocar** / **Preciso contratar** (correção do Gustavo, 14/12/2026) | 14/12/2026 | `exp/home-cta/D` | **ativa (100%)** |
+| home-cta | D | botões da home: **Quero tocar** / **Preciso contratar** (correção do Gustavo, 14/12/2026) | 14/12/2026 | `exp/home-cta/D` | guardada |
+| home-cta | E | botões da home: **Quero tocar!** / **Preciso contratar!!** (mesmos verbos de D, com exclamação; Gustavo, 19/12/2026) | 19/12/2026 | `exp/home-cta/E` | **ativa (100%)** |
 | home-lead | A | subtítulo da home: "A gente junta os músicos e contratantes **daqui** pra **tocar mais** e se apoiar. Você **está procurando levar** música ao vivo?" | 01/12/2026 | `exp/home-lead/A` | guardada |
-| home-lead | B | subtítulo: "A gente junta os músicos e contratantes **aqui** pra **juntos fazer mais** e se apoiar. Você **também quer mais** música ao vivo?" (Gustavo, 14/12/2026) | 14/12/2026 | `exp/home-lead/B` | **ativa (100%)** |
+| home-lead | B | subtítulo: "A gente junta os músicos e contratantes **aqui** pra **juntos fazer mais** e se apoiar. Você **também quer mais** música ao vivo?" (Gustavo, 14/12/2026) | 14/12/2026 | `exp/home-lead/B` | guardada |
+| home-lead | C | subtítulo só: "A gente junta os músicos e **os** contratantes pra **fazer mais som** e se apoiar." Sem a pergunta e sem "Tem gente certa pra ajudar por aqui!" (o terceiro trecho virou parte do experimento) (Gustavo, 19/12/2026) | 19/12/2026 | `exp/home-lead/C` | **ativa (100%)** |
 | home-onde | A | selo "♪ Cooperativa de músicos · Ourinhos, São Carlos e região", seta "veja mais" para a seção do músico, sem mapa | 01/12/2026 | `exp/home-onde/A` | guardada |
 | home-onde | B | selo só "♪ Cooperativa de músicos"; seta "onde tem?"; seção nova logo depois do hero: tela de computador "consultando" + mapa com os lugares e o valor de referência, na cidade estimada da pessoa (trocável no título), pedindo para compartilhar a localização (Gustavo, 14/12/2026) | 14/12/2026 | `exp/home-onde/B` | **ativa (100%)** |
 
 ### Hipóteses por experimento
 
-- **home-cta.** Verbo de vontade ("quero") puxa mais ação do que identidade ("sou", "procuro"). "Contratar" deixa claro para o contratante o que ele faz aqui. C e D testam outros verbos só do lado de quem contrata: "procuro" (busca) e "preciso" (necessidade) contra "quero" (vontade). Hoje o hover segue igual nas duas: tocar deixa a foto esverdeada, contratar mostra a cor original.
+- **home-cta.** Verbo de vontade ("quero") puxa mais ação do que identidade ("sou", "procuro"). "Contratar" deixa claro para o contratante o que ele faz aqui. E testa só a energia (exclamação) sobre D. C e D testam outros verbos só do lado de quem contrata: "procuro" (busca) e "preciso" (necessidade) contra "quero" (vontade). Hoje o hover segue igual nas duas: tocar deixa a foto esverdeada, contratar mostra a cor original.
 
-- **home-lead.** "Juntos fazer mais" fala da cooperativa inteira (músico e contratante), não só de tocar; "também quer mais música ao vivo?" convida quem já gosta, em vez de supor que a pessoa está procurando.
+- **home-lead.** C: uma frase só, mais curta e concreta ("fazer mais som"), sem pergunta. "Juntos fazer mais" fala da cooperativa inteira (músico e contratante), não só de tocar; "também quer mais música ao vivo?" convida quem já gosta, em vez de supor que a pessoa está procurando.
 
 - **home-onde.** Mostrar logo de cara que existe música perto da pessoa (e quanto custa) puxa mais cadastro de contratante do que dizer as cidades no selo. De quebra mede de onde vêm as buscas.
   - Cidade: estimada pela conexão (get.geojs.io, sem chave); botão para compartilhar a localização exata aparece sempre que a pessoa ainda não compartilhou; o nome da cidade no título é um seletor.

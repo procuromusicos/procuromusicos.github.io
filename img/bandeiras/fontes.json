@@ -1,0 +1,32 @@
+{
+ "Ourinhos|SP": {
+  "arquivo": "img/bandeiras/ourinhos-sp.png",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Flag_of_Ourinhos_SP.png",
+  "wikidata": "http://www.wikidata.org/entity/Q985605"
+ },
+ "São Carlos|SP": {
+  "arquivo": "img/bandeiras/sao-carlos-sp.png",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Bandeira_de_S%C3%A3o_Carlos.svg",
+  "wikidata": "http://www.wikidata.org/entity/Q194338"
+ },
+ "Assis|SP": {
+  "arquivo": "img/bandeiras/assis-sp.png",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Assis.Bandeira.jpg",
+  "wikidata": "http://www.wikidata.org/entity/Q742227"
+ },
+ "Santa Cruz do Rio Pardo|SP": {
+  "arquivo": "img/bandeiras/santa-cruz-do-rio-pardo-sp.png",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Bandeira_de_Santa_Cruz_do_Rio_Pardo_%28SP%29.jpg",
+  "wikidata": "http://www.wikidata.org/entity/Q1646321"
+ },
+ "Jacarezinho|PR": {
+  "arquivo": "img/bandeiras/jacarezinho-pr.png",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Bandeirajacarezinho.png",
+  "wikidata": "http://www.wikidata.org/entity/Q1814491"
+ },
+ "Uberaba|MG": {
+  "arquivo": "img/bandeiras/uberaba-mg.png",
+  "fonte": "https://commons.wikimedia.org/wiki/File:BandeiraUberaba.jpg",
+  "wikidata": "http://www.wikidata.org/entity/Q381733"
+ }
+}
