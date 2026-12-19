@@ -436,6 +436,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
 .leg-tipos i{display:inline-block;width:.7rem;height:.7rem;border-radius:3px;margin-right:-.2rem;background:var(--mk-bg)}
 .leg-tipos .lt-restaurante{background:#9a3412}.leg-tipos .lt-teatro{background:#6d28d9}.leg-tipos .lt-cultural{background:#0e7490}.leg-tipos .lt-casa-de-show{background:#be185d}
 .leg-urg b{font-weight:700;border-radius:5px;padding:0 .35rem}.leg-urg .u1{background:#dc2626;color:#fff}.leg-urg .u2{background:#f59e0b;color:#1a1a1a}.leg-urg .u3{background:#16a34a;color:#fff}
+.mk.compacto .mk-preco{display:none}.mk.compacto .mk-et{padding:.18rem .45rem;font-size:.7rem}.mk.compacto .mk-vaga{font-size:.62rem}
 .mk-vaga{display:block;margin-top:.15rem;font-size:.68rem;font-weight:700;border-radius:6px;padding:.05rem .4rem;width:max-content}
 .mk-vaga.u1{background:#dc2626;color:#fff}.mk-vaga.u2{background:#f59e0b;color:#1a1a1a}.mk-vaga.u3{background:#16a34a;color:#fff}
 .mk.voce .mk-dot{background:#16a34a;width:18px;height:18px;animation:pulsa 2s ease-out infinite}
@@ -1200,17 +1201,24 @@ var PM_DS=['dom','seg','ter','qua','qui','sex','sáb'], PM_MES=['jan','fev','mar
     ordem.forEach(function(k){
       var m=marcadores[k], el=m.getElement(), et=el.querySelector('.mk-et'), pt=pts[k];
       el.classList.add('livre','mostra'); el.classList.remove('p-cima','p-dir','p-esq');
-      var w=et.offsetWidth, h=et.offsetHeight, melhor=null;
-      for(var ri=0;ri<13&&!(melhor&&melhor.c===0);ri++){
-        var r=[5,10,16,24,34,46,62,82,106,135,170,215,270][ri];
-        for(var ai=0;ai<ANG.length;ai++){
-          var a=ANG[ai]*Math.PI/180, cx=pt.x+Math.cos(a)*(r+w/2), cy=pt.y+Math.sin(a)*(r+h/2);
-          var box={x1:cx-w/2,x2:cx+w/2,y1:cy-h/2,y2:cy+h/2};
-          var bx=Math.max(box.x1,Math.min(pt.x,box.x2)), by=Math.max(box.y1,Math.min(pt.y,box.y2)), c=custo(box,k,pt,bx,by)+r*2;
-          if(!melhor||c<melhor.c){ melhor={c:c,box:box,cx:cx,cy:cy}; }
-          if(c-r*2===0){ melhor.c=0; break; }
+      el.classList.remove('compacto');
+      function procura(){
+        var w=et.offsetWidth, h=et.offsetHeight, melhor=null;
+        for(var ri=0;ri<13&&!(melhor&&melhor.c===0);ri++){
+          var r=[5,10,16,24,34,46,62,82,106,135,170,215,270][ri];
+          for(var ai=0;ai<ANG.length;ai++){
+            var a=ANG[ai]*Math.PI/180, cx=pt.x+Math.cos(a)*(r+w/2), cy=pt.y+Math.sin(a)*(r+h/2);
+            var box={x1:cx-w/2,x2:cx+w/2,y1:cy-h/2,y2:cy+h/2};
+            var bx=Math.max(box.x1,Math.min(pt.x,box.x2)), by=Math.max(box.y1,Math.min(pt.y,box.y2)), c=custo(box,k,pt,bx,by)+r*2;
+            if(!melhor||c<melhor.c){ melhor={c:c,box:box,cx:cx,cy:cy}; }
+            if(c-r*2===0){ melhor.c=0; break; }
+          }
         }
+        return melhor;
       }
+      var melhor=procura();
+      /* sem lugar livre: encolhe o rótulo (só nome e data; o preço está na legenda) e procura de novo */
+      if(melhor.c>=3000){ el.classList.add('compacto'); var m2=procura(); if(m2.c<melhor.c) melhor=m2; else el.classList.remove('compacto'); }
       postos.push(melhor.box);
       /* posição do rótulo em relação ao centro do ponto, e a linha do ponto até a borda do rótulo */
       el.style.setProperty('--len','0px');

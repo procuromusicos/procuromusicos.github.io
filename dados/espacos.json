@@ -7,7 +7,8 @@
   "lon": -49.8682,
   "precisao": "cidade",
   "endereco": "R. Arlindo Luz, 151, Centro",
-  "instagram": "@barsetecordas"
+  "instagram": "@barsetecordas",
+  "tipo": "bar"
  },
  {
   "nome": "Sarau",
@@ -17,7 +18,8 @@
   "lon": -49.86534,
   "precisao": "nome",
   "endereco": "R. Euclides da Cunha, 231, Jardim Nazareth",
-  "instagram": "@sarauespetaria"
+  "instagram": "@sarauespetaria",
+  "tipo": "bar"
  },
  {
   "nome": "Juntaí Gastrobar",
@@ -27,7 +29,8 @@
   "lon": -49.88673,
   "precisao": "endereço",
   "endereco": "Av. Luiz Saldanha Rodrigues, 1716, Nova Ourinhos",
-  "instagram": "@juntaigastrobar"
+  "instagram": "@juntaigastrobar",
+  "tipo": "bar"
  },
  {
   "nome": "Arena Kbeça",
@@ -37,7 +40,8 @@
   "lon": -49.8682,
   "precisao": "cidade",
   "endereco": "Av. Comendador José Zilo, 641, Distrito Industrial I",
-  "instagram": "@arenakbeca"
+  "instagram": "@arenakbeca",
+  "tipo": "bar"
  },
  {
   "nome": "Hangar Lounge Pub",
@@ -47,7 +51,8 @@
   "lon": -49.8682,
   "precisao": "cidade",
   "endereco": "Vila Santos Dumont (post de 2026 cita Av. Luiz Saldanha Rodrigues, 3250)",
-  "instagram": "@hangarloungepub"
+  "instagram": "@hangarloungepub",
+  "tipo": "bar"
  },
  {
   "nome": "Daniel's Lounge Bar",
@@ -57,7 +62,8 @@
   "lon": -49.86548,
   "precisao": "endereço",
   "endereco": "R. Euclides da Cunha, 201, Centro",
-  "instagram": "@danielsloungebar"
+  "instagram": "@danielsloungebar",
+  "tipo": "bar"
  },
  {
   "nome": "Chopp Time Ourinhos",
@@ -67,7 +73,8 @@
   "lon": -49.86629,
   "precisao": "endereço",
   "endereco": "R. do Expedicionário, 962, Centro",
-  "instagram": "@chopptimeourinhos"
+  "instagram": "@chopptimeourinhos",
+  "tipo": "bar"
  },
  {
   "nome": "Água Doce Cachaçaria Ourinhos",
@@ -77,7 +84,8 @@
   "lon": -49.86301,
   "precisao": "endereço",
   "endereco": "R. Silva Jardim, 634, Vila Moraes",
-  "instagram": "@cachacariaourinhos"
+  "instagram": "@cachacariaourinhos",
+  "tipo": "bar"
  },
  {
   "nome": "Beco da Bola",
@@ -87,7 +95,8 @@
   "lon": -49.8682,
   "precisao": "cidade",
   "endereco": "R. Prof. Jacy Aparecido Mathias Negrão",
-  "instagram": "@becodabolaeventos"
+  "instagram": "@becodabolaeventos",
+  "tipo": "casa de show"
  },
  {
   "nome": "O Palco",
@@ -97,7 +106,8 @@
   "lon": -49.8894,
   "precisao": "endereço",
   "endereco": "Av. Luiz Saldanha Rodrigues, 2870, Vila Santos Dumont",
-  "instagram": "@opalco07"
+  "instagram": "@opalco07",
+  "tipo": "casa de show"
  },
  {
   "nome": "Brava",
@@ -107,7 +117,8 @@
   "lon": -49.87043,
   "precisao": "endereço",
   "endereco": "R. Antônio Carlos Mori, 744, Centro",
-  "instagram": "@bravasertaneja"
+  "instagram": "@bravasertaneja",
+  "tipo": "bar"
  },
  {
   "nome": "Xatô American Sport Music",
@@ -117,7 +128,8 @@
   "lon": -49.8682,
   "precisao": "cidade",
   "endereco": "Av. Luiz Saldanha Rodrigues, 2024 (Pier do Lago)",
-  "instagram": "@xato.ourinhos"
+  "instagram": "@xato.ourinhos",
+  "tipo": "bar"
  },
  {
   "nome": "Villa do Campo Ourinhos",
@@ -127,7 +139,8 @@
   "lon": -49.86884,
   "precisao": "endereço",
   "endereco": "Av. Gastão Vidigal, 1018, Jardim Matilde",
-  "instagram": "@villadocampoourinhos2026"
+  "instagram": "@villadocampoourinhos2026",
+  "tipo": "restaurante"
  },
  {
   "nome": "Arena Choperia e Restaurante",
@@ -137,7 +150,8 @@
   "lon": -49.8682,
   "precisao": "cidade",
   "endereco": "",
-  "instagram": "@arenachoperiarestaurante"
+  "instagram": "@arenachoperiarestaurante",
+  "tipo": "restaurante"
  },
  {
   "nome": "Estação Baguete",
@@ -147,7 +161,8 @@
   "lon": -49.8682,
   "precisao": "cidade",
   "endereco": "Av. Conselheiro Rodrigues Alves, 122, Vila Sá",
-  "instagram": "@estacaobaguete"
+  "instagram": "@estacaobaguete",
+  "tipo": "outro"
  },
  {
   "nome": "Ourinhos Plaza Shopping",
@@ -157,7 +172,8 @@
   "lon": -49.86302,
   "precisao": "nome",
   "endereco": "",
-  "instagram": ""
+  "instagram": "",
+  "tipo": "outro"
  },
  {
   "nome": "Conveniência do Lago",
@@ -167,7 +183,8 @@
   "lon": -49.8682,
   "precisao": "cidade",
   "endereco": "",
-  "instagram": ""
+  "instagram": "",
+  "tipo": "outro"
  },
  {
   "nome": "Bom Bar / Bombar Petiscaria",
@@ -177,7 +194,8 @@
   "lon": -49.8682,
   "precisao": "cidade",
   "endereco": "Post do bar cita Rua Paulo Sá, 590",
-  "instagram": ""
+  "instagram": "",
+  "tipo": "bar"
  },
  {
   "nome": "Bar do Cersão",
@@ -187,7 +205,8 @@
   "lon": -49.62774,
   "precisao": "cidade",
   "endereco": "",
-  "instagram": ""
+  "instagram": "",
+  "tipo": "bar"
  },
  {
   "nome": "Copacabana Choperia",
@@ -197,7 +216,8 @@
   "lon": -49.62774,
   "precisao": "cidade",
   "endereco": "",
-  "instagram": "@copacabana.chop"
+  "instagram": "@copacabana.chop",
+  "tipo": "bar"
  },
  {
   "nome": "Cervejaria Barrica",
@@ -207,7 +227,8 @@
   "lon": -49.63003,
   "precisao": "endereço",
   "endereco": "Rua Farmacêutico Alziro Souza Santos, 457",
-  "instagram": ""
+  "instagram": "",
+  "tipo": "bar"
  },
  {
   "nome": "Beleléu Bar",
@@ -217,7 +238,8 @@
   "lon": -50.41114,
   "precisao": "endereço",
   "endereco": "Rua Regente Feijó, 48",
-  "instagram": "@beleleubarassis"
+  "instagram": "@beleleubarassis",
+  "tipo": "bar"
  },
  {
   "nome": "Madame Guedes",
@@ -226,8 +248,9 @@
   "lat": -22.66209,
   "lon": -50.42062,
   "precisao": "cidade",
-  "endereco": "",
-  "instagram": ""
+  "endereco": "Travessa Sorocabana, 79",
+  "instagram": "",
+  "tipo": "bar"
  },
  {
   "nome": "Agrobar Assis",
@@ -237,7 +260,8 @@
   "lon": -50.3831,
   "precisao": "endereço",
   "endereco": "Av. Rui Barbosa, 1161",
-  "instagram": ""
+  "instagram": "",
+  "tipo": "bar"
  },
  {
   "nome": "Vixe Mais Um Bar",
@@ -247,7 +271,8 @@
   "lon": -50.40788,
   "precisao": "nome",
   "endereco": "",
-  "instagram": ""
+  "instagram": "",
+  "tipo": "bar"
  },
  {
   "nome": "Barbarril",
@@ -257,107 +282,118 @@
   "lon": -49.97397,
   "precisao": "cidade",
   "endereco": "Rua Dr. Heráclio Gomes, 907",
-  "instagram": "@lojabarbarril"
+  "instagram": "@lojabarbarril",
+  "tipo": "bar"
  },
  {
   "nome": "Liberty Music Hall",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -21.8788,
-  "lon": -47.85676,
-  "precisao": "cidade",
-  "endereco": "",
-  "instagram": ""
+  "lat": -22.01755,
+  "lon": -47.88167,
+  "precisao": "endereço",
+  "endereco": "R. Conde do Pinhal, 2919, Jardim São Carlos",
+  "instagram": "",
+  "tipo": "casa de show"
  },
  {
   "nome": "Bombar",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -21.8788,
-  "lon": -47.85676,
-  "precisao": "cidade",
-  "endereco": "",
-  "instagram": "@bombarsc"
+  "lat": -22.00454,
+  "lon": -47.89123,
+  "precisao": "endereço",
+  "endereco": "Av. Trabalhador São-Carlense, 1140, Parque Arnold Schimidt",
+  "instagram": "@bombarsc",
+  "tipo": "casa de show"
  },
  {
   "nome": "Komb's Bar",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -22.02661,
-  "lon": -47.8746,
+  "lat": -22.02658,
+  "lon": -47.87456,
   "precisao": "nome",
-  "endereco": "",
-  "instagram": "@kombsbaroficial"
+  "endereco": "Av. Com. Alfredo Maffei, 4320",
+  "instagram": "@kombsbaroficial",
+  "tipo": "bar"
  },
  {
   "nome": "Lua Cheia Bar",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -21.8788,
-  "lon": -47.85676,
-  "precisao": "cidade",
-  "endereco": "",
-  "instagram": ""
+  "lat": -22.01697,
+  "lon": -47.8859,
+  "precisao": "endereço",
+  "endereco": "R. Major José Inácio, 2518, Centro",
+  "instagram": "",
+  "tipo": "bar"
  },
  {
   "nome": "Carmélia Bar e Petiscaria",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -21.8788,
-  "lon": -47.85676,
-  "precisao": "cidade",
-  "endereco": "",
-  "instagram": "@carmeliabarepetiscaria"
+  "lat": -21.98632,
+  "lon": -47.92536,
+  "precisao": "endereço",
+  "endereco": "Av. Romualdo Villani, 850, Jardim Ipanema",
+  "instagram": "@carmeliabarepetiscaria",
+  "tipo": "bar"
  },
  {
   "nome": "The George's Pub",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -21.8788,
-  "lon": -47.85676,
-  "precisao": "cidade",
-  "endereco": "",
-  "instagram": "@thegeorgespub"
+  "lat": -22.01581,
+  "lon": -47.88837,
+  "precisao": "endereço",
+  "endereco": "R. Sete de Setembro, 2263, Centro",
+  "instagram": "@thegeorgespub",
+  "tipo": "bar"
  },
  {
   "nome": "Benedito",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -22.02211,
-  "lon": -47.89306,
-  "precisao": "nome",
+  "lat": -22.01803,
+  "lon": -47.89115,
+  "precisao": "cidade",
   "endereco": "",
-  "instagram": "@benedito.sc"
+  "instagram": "@benedito.sc",
+  "tipo": "bar"
  },
  {
   "nome": "Backstage São Carlos",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -21.8788,
-  "lon": -47.85676,
+  "lat": -22.01803,
+  "lon": -47.89115,
   "precisao": "cidade",
   "endereco": "",
-  "instagram": "@backstagepubsc"
+  "instagram": "@backstagepubsc",
+  "tipo": "bar"
  },
  {
   "nome": "Gabrielle Cultural Lounge",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -21.8788,
-  "lon": -47.85676,
-  "precisao": "cidade",
-  "endereco": "",
-  "instagram": ""
+  "lat": -22.00911,
+  "lon": -47.85364,
+  "precisao": "endereço",
+  "endereco": "R. Victório Bonucci, 920, Jardim Tangará",
+  "instagram": "",
+  "tipo": "bar"
  },
  {
   "nome": "Sesc São Carlos",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -22.01693,
-  "lon": -47.90561,
+  "lat": -22.01692,
+  "lon": -47.9056,
   "precisao": "nome",
-  "endereco": "",
-  "instagram": "@sescsaocarlos"
+  "endereco": "Av. Com. Alfredo Maffei, 700, Jardim São Carlos",
+  "instagram": "@sescsaocarlos",
+  "tipo": "cultural"
  },
  {
   "nome": "Teatro Municipal Miguel Cury",
@@ -366,67 +402,74 @@
   "lat": -22.97809,
   "lon": -49.86741,
   "precisao": "nome",
-  "endereco": "",
-  "instagram": ""
+  "endereco": "R. Nove de Julho, 496, Centro",
+  "instagram": "",
+  "tipo": "teatro"
  },
  {
   "nome": "Centro Cultural Tom Jobim",
   "cidade": "Ourinhos",
   "uf": "SP",
-  "lat": -22.97779,
-  "lon": -49.8682,
-  "precisao": "cidade",
-  "endereco": "",
-  "instagram": ""
+  "lat": -22.9704,
+  "lon": -49.86771,
+  "precisao": "nome",
+  "endereco": "R. Treze de Maio, 300, Centro",
+  "instagram": "",
+  "tipo": "cultural"
  },
  {
   "nome": "Teatro Roque Quagliato",
   "cidade": "Ourinhos",
   "uf": "SP",
-  "lat": -22.97779,
-  "lon": -49.8682,
-  "precisao": "cidade",
-  "endereco": "",
-  "instagram": ""
+  "lat": -22.98347,
+  "lon": -49.86991,
+  "precisao": "endereço",
+  "endereco": "R. Arlindo Luz, 800, Centro (Colégio Santo Antônio)",
+  "instagram": "",
+  "tipo": "teatro"
  },
  {
   "nome": "Casa do Blues / Jardim do Éden Cervejaria",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -21.8788,
-  "lon": -47.85676,
-  "precisao": "cidade",
-  "endereco": "",
-  "instagram": "@jardimdoedencervejaria"
+  "lat": -22.01594,
+  "lon": -47.89634,
+  "precisao": "endereço",
+  "endereco": "R. Sete de Setembro, 1447, Centro",
+  "instagram": "@jardimdoedencervejaria",
+  "tipo": "bar"
  },
  {
   "nome": "Casa Catarino",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -21.8788,
-  "lon": -47.85676,
-  "precisao": "cidade",
-  "endereco": "",
-  "instagram": ""
+  "lat": -22.02338,
+  "lon": -47.89474,
+  "precisao": "endereço",
+  "endereco": "Praça Antônio Prado, 36, Centro",
+  "instagram": "",
+  "tipo": "bar"
  },
  {
   "nome": "Teatro de Arena José Saffioti Filho",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -21.8788,
-  "lon": -47.85676,
-  "precisao": "cidade",
-  "endereco": "",
-  "instagram": ""
+  "lat": -22.01581,
+  "lon": -47.89347,
+  "precisao": "nome",
+  "endereco": "R. Sete de Setembro, 1735, Centro (anexo ao Teatro Municipal)",
+  "instagram": "",
+  "tipo": "teatro"
  },
  {
   "nome": "Teatro Municipal Dr. Alderico Vieira Perdigão",
   "cidade": "São Carlos",
   "uf": "SP",
-  "lat": -21.8788,
-  "lon": -47.85676,
-  "precisao": "cidade",
-  "endereco": "",
-  "instagram": ""
+  "lat": -22.01564,
+  "lon": -47.89347,
+  "precisao": "nome",
+  "endereco": "R. Sete de Setembro, 1735, Centro",
+  "instagram": "",
+  "tipo": "teatro"
  }
 ]
