@@ -58,15 +58,19 @@ Ries conta o caso da **IMVU**, a startup de avatares 3D que ele cofundou em 2004
 | home-cta | E | botões da home: **Quero tocar!** / **Preciso contratar!!** (mesmos verbos de D, com exclamação; Gustavo, 19/12/2026) | 19/12/2026 | `exp/home-cta/E` | **ativa (100%)** |
 | home-lead | A | subtítulo da home: "A gente junta os músicos e contratantes **daqui** pra **tocar mais** e se apoiar. Você **está procurando levar** música ao vivo?" | 01/12/2026 | `exp/home-lead/A` | guardada |
 | home-lead | B | subtítulo: "A gente junta os músicos e contratantes **aqui** pra **juntos fazer mais** e se apoiar. Você **também quer mais** música ao vivo?" (Gustavo, 14/12/2026) | 14/12/2026 | `exp/home-lead/B` | guardada |
-| home-lead | C | subtítulo só: "A gente junta os músicos e **os** contratantes pra **fazer mais som** e se apoiar." Sem a pergunta e sem "Tem gente certa pra ajudar por aqui!" (o terceiro trecho virou parte do experimento) (Gustavo, 19/12/2026) | 19/12/2026 | `exp/home-lead/C` | **ativa (100%)** |
+| home-lead | C | subtítulo: troca só a primeira frase por "A gente junta os músicos e **os** contratantes pra **fazer mais som** e se apoiar."; continua "Você também quer mais música ao vivo? Tem gente certa pra ajudar por aqui!" (Gustavo, 19/12/2026) | 19/12/2026 | `exp/home-lead/C` | **ativa (100%)** |
 | home-onde | A | selo "♪ Cooperativa de músicos · Ourinhos, São Carlos e região", seta "veja mais" para a seção do músico, sem mapa | 01/12/2026 | `exp/home-onde/A` | guardada |
 | home-onde | B | selo só "♪ Cooperativa de músicos"; seta "onde tem?"; seção nova logo depois do hero: tela de computador "consultando" + mapa com os lugares e o valor de referência, na cidade estimada da pessoa (trocável no título), pedindo para compartilhar a localização (Gustavo, 14/12/2026) | 14/12/2026 | `exp/home-onde/B` | **ativa (100%)** |
+| banda-cor | A | faixa da citação do Wooten em preto e branco | 01/12/2026 | `exp/banda-cor/A` | guardada |
+| banda-cor | B | a faixa ganha tom roxo-rosa ao chegar na tela ou com o mouse em cima, e a palavra *groove* acende em rosa (Gustavo, 19/12/2026) | 19/12/2026 | `exp/banda-cor/B` | **ativa (100%)** |
+| cadastro | A | formulário em cartão branco no fundo da página, abas em pílula "Sou músico ou banda / Procuro música ou professor", título "Conta pra gente quem você é" | 01/12/2026 | `exp/cadastro/A` | guardada (o HTML mudou um pouco: campos opcionais agora ficam em "Contar mais") |
+| cadastro | B | "Entre na lista de espera": fundo igual ao da capa, seção do tamanho da tela (cabe em 100vh no notebook), cartão em destaque com cantos redondos, abas de verdade "Quero tocar / Preciso contratar", campos opcionais escondidos em "Contar mais", botão Enviar com avião de papel que voa ao enviar e vira um ✓, contador real da lista (lido da planilha; escondido enquanto o Apps Script não estiver implantado) (Gustavo, 19/12/2026) | 19/12/2026 | `exp/cadastro/B` | **ativa (100%)** |
 
 ### Hipóteses por experimento
 
 - **home-cta.** Verbo de vontade ("quero") puxa mais ação do que identidade ("sou", "procuro"). "Contratar" deixa claro para o contratante o que ele faz aqui. E testa só a energia (exclamação) sobre D. C e D testam outros verbos só do lado de quem contrata: "procuro" (busca) e "preciso" (necessidade) contra "quero" (vontade). Hoje o hover segue igual nas duas: tocar deixa a foto esverdeada, contratar mostra a cor original.
 
-- **home-lead.** C: uma frase só, mais curta e concreta ("fazer mais som"), sem pergunta. "Juntos fazer mais" fala da cooperativa inteira (músico e contratante), não só de tocar; "também quer mais música ao vivo?" convida quem já gosta, em vez de supor que a pessoa está procurando.
+- **home-lead.** C: primeira frase mais concreta ("fazer mais som"). "Juntos fazer mais" fala da cooperativa inteira (músico e contratante), não só de tocar; "também quer mais música ao vivo?" convida quem já gosta, em vez de supor que a pessoa está procurando.
 
 - **home-onde.** Mostrar logo de cara que existe música perto da pessoa (e quanto custa) puxa mais cadastro de contratante do que dizer as cidades no selo. De quebra mede de onde vêm as buscas.
   - Cidade: estimada pela conexão (get.geojs.io, sem chave); botão para compartilhar a localização exata aparece sempre que a pessoa ainda não compartilhou; o nome da cidade no título é um seletor.
@@ -80,6 +84,10 @@ Ries conta o caso da **IMVU**, a startup de avatares 3D que ele cofundou em 2004
 - As abas do cadastro ("Sou músico ou banda" / "Procuro música ou professor") alinhadas ao texto da variante ativa.
 - O título do hero (o subtítulo já virou o experimento home-lead).
 - A ordem das seções (contratante primeiro contra músico primeiro).
+
+- **banda-cor.** Uma cor que só aparece ali (roxo-rosa, num site todo preto e branco) segura o olho na citação e faz a pessoa parar para ler.
+
+- **cadastro.** Um formulário que parece curto (5 campos à vista, o resto opcional) e que ocupa a tela inteira, com o mesmo clima da capa, converte mais do que um cartão comprido no fim da página. "Lista de espera" com número real de pessoas dá prova social sem inventar nada.
 
 ## Resultados
 

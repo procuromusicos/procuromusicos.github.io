@@ -145,6 +145,13 @@ ul.pontos{margin:0;padding-left:1.2rem}ul.pontos li{margin:.4rem 0}
 .banda .pt{color:rgba(255,255,255,.86);font-weight:600;font-size:1.02rem;margin:0 0 .7rem}
 .banda .pt span{font-weight:400;opacity:.65;font-size:.9rem}
 .banda cite{font-style:normal;color:rgba(255,255,255,.82);font-size:.95rem;line-height:1.5;display:block}
+/* Experimento banda-cor B: ao chegar na tela (ou passar o mouse) a foto ganha um tom roxo-rosa e o "groove" acende */
+.banda::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#5b21b6 0%,#a21caf 48%,#ec4899 100%);mix-blend-mode:color;opacity:0;transition:opacity 1.2s ease}
+.banda .frase{z-index:1}
+.banda .g{transition:color 1s ease,text-shadow 1s ease}
+.banda[data-exp-var="B"].viva::after,.banda[data-exp-var="B"]:hover::after{opacity:.9}
+.banda[data-exp-var="B"].viva .g,.banda[data-exp-var="B"]:hover .g{color:#f9a8d4;text-shadow:0 0 28px rgba(236,72,153,.55)}
+@media (prefers-reduced-motion:reduce){.banda::after,.banda .g{transition:none}}
 .booklink{display:inline-flex;vertical-align:middle;margin-left:.2rem;color:inherit}
 
 /* Vídeo */
@@ -233,6 +240,53 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
 .campos input:focus,.campos select:focus,.campos textarea:focus{outline:2px solid var(--texto);outline-offset:1px}
 .campos .check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
 .campos .check input{width:auto;margin-top:.25rem}
+.abas-fundo{display:none}
+.extra{border-top:1px dashed var(--linha);padding-top:.6rem}
+.extra summary{cursor:pointer;font-weight:700;font-size:.92rem;list-style:none;display:inline-flex;gap:.35rem;align-items:center}
+.extra summary::-webkit-details-marker{display:none}
+.extra summary::before{content:"+";display:inline-grid;place-items:center;width:1.3em;height:1.3em;line-height:1;border-radius:50%;border:1px solid var(--linha);font-weight:800;transition:transform .25s}
+.extra[open] summary::before{transform:rotate(45deg)}
+.extra summary span{color:var(--suave);font-weight:400}
+.extra-campos{display:grid;gap:.9rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));margin-top:.8rem}
+.extra-campos [hidden]{display:none}
+.enviar{display:inline-flex;align-items:center;gap:.6rem}
+.enviar svg{position:relative;z-index:2;transition:transform .5s cubic-bezier(.5,-.4,.3,1.4),opacity .35s}
+.enviar .certo{position:absolute;right:1.15rem;opacity:0;transform:scale(.3)}
+.enviar:hover .aviao{transform:translate(3px,-3px) rotate(-8deg)}
+.enviar.voando .aviao{transform:translate(160px,-90px) rotate(-18deg) scale(.6);opacity:0;transition:transform .9s cubic-bezier(.5,0,.75,0),opacity .9s ease-in}
+.enviar.enviado .aviao{opacity:0;transform:none;transition:none}
+.enviar.enviado .certo{opacity:1;transform:scale(1)}
+.contador{display:inline-flex;align-items:center;gap:.55rem;font-weight:700;margin:.2rem 0 0}
+.contador[hidden]{display:none}
+.pulso{width:.6rem;height:.6rem;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulso 1.8s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 .55rem rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+/* Experimento cadastro B: fundo igual ao da capa, tela cheia, cartão em destaque, abas de verdade, botão com avião */
+#cadastro[data-exp-var="B"]{position:relative;min-height:calc(100svh - 61px);display:flex;align-items:center;padding:1.6rem 0;scroll-margin-top:61px;color:#fff;overflow:hidden;isolation:isolate}
+#cadastro[data-exp-var="B"] .cad-bg{position:absolute;inset:0;z-index:-1;background:#000 url("https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=2000&q=72&auto=format&fit=crop") center/cover;filter:grayscale(1) brightness(.42)}
+#cadastro[data-exp-var="B"] .cad-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 0%,rgba(0,0,0,.55) 75%)}
+#cadastro[data-exp-var="B"] .wrap{width:100%;display:grid;justify-items:center;gap:.9rem}
+#cadastro[data-exp-var="B"] .cad-topo{text-align:center;display:grid;justify-items:center;gap:.25rem}
+#cadastro[data-exp-var="B"] .cad-topo h2{margin:0;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.1}
+#cadastro[data-exp-var="B"] .cad-topo .eyebrow{margin:0}
+#cadastro[data-exp-var="B"] .cad-topo .sub{margin:0;color:rgba(255,255,255,.85)}
+#cadastro[data-exp-var="B"] .eyebrow{color:#d4d4d4}
+#cadastro[data-exp-var="B"] .form{width:100%;max-width:40rem;border-radius:26px;padding:0 1.4rem 1.4rem;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 6px rgba(255,255,255,.05);color:var(--texto);overflow:hidden}
+#cadastro[data-exp-var="B"] .abas{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 -1.4rem 1.2rem;background:var(--destaque);border-bottom:1px solid var(--linha)}
+#cadastro[data-exp-var="B"] .abas label{position:relative;z-index:1;text-align:center}
+#cadastro[data-exp-var="B"] .abas span{display:block;border:0;border-radius:0;padding:.85rem .5rem;font-size:1.05rem;color:var(--suave);transition:color .3s}
+#cadastro[data-exp-var="B"] .abas input:checked+span{background:none;color:var(--texto)}
+#cadastro[data-exp-var="B"] .abas input:focus-visible+span{outline-offset:-4px}
+#cadastro[data-exp-var="B"] .abas-fundo{display:block;position:absolute;top:0;bottom:-1px;left:0;width:50%;background:var(--surface);border-radius:0 0 0 0;transition:transform .35s cubic-bezier(.3,1.3,.5,1);box-shadow:inset 0 3px 0 var(--texto)}
+#cadastro[data-exp-var="B"] .abas:has(input[value=contratante]:checked) .abas-fundo{transform:translateX(100%)}
+#cadastro[data-exp-var="B"] .campos,#cadastro[data-exp-var="B"] .campos fieldset{gap:.6rem 1rem}
+#cadastro[data-exp-var="B"] .campos label{gap:.2rem;font-size:.86rem}
+#cadastro[data-exp-var="B"] .campos input,#cadastro[data-exp-var="B"] .campos select,#cadastro[data-exp-var="B"] .campos textarea{border-radius:14px;padding:.58rem .85rem}
+#cadastro[data-exp-var="B"] .campos .check{font-size:.84rem;line-height:1.4}
+#cadastro[data-exp-var="B"] .extra{padding-top:.45rem}
+#cadastro[data-exp-var="B"] .enviar{width:100%;justify-content:center;margin-top:.8rem;padding-block:.85rem;font-size:1.08rem;border-radius:16px}
+#cadastro[data-exp-var="B"] .aviso{text-align:center}
+@media (max-width:640px){#cadastro[data-exp-var="B"]{padding:3rem 0;min-height:auto}#cadastro[data-exp-var="B"] .form{padding:0 1rem 1.1rem}#cadastro[data-exp-var="B"] .abas{margin:0 -1rem 1rem}}
+@media (prefers-reduced-motion:reduce){.enviar svg,.abas-fundo{transition:none!important}.pulso{animation:none}}
 .armadilha{position:absolute;left:-9999px}
 .form .btn{margin-top:1.1rem;border:0;cursor:pointer;font:inherit;font-weight:700}
 .aviso{margin:.8rem 0 0;font-weight:600}
@@ -418,7 +472,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     <div class="wrap">
       <span class="selo" data-exp="home-onde" data-exp-i="0">♪ Cooperativa de músicos</span>
       <h1><span>Mais palco para quem toca.</span> <span>Mais música, mais vida.</span></h1>
-      <p class="lead"><span data-exp="home-lead" data-exp-i="0">A gente junta os músicos e os contratantes pra fazer mais som e se apoiar.</span> <span data-exp="home-lead" data-exp-i="1"></span> <span data-exp="home-lead" data-exp-i="2"></span></p>
+      <p class="lead"><span data-exp="home-lead" data-exp-i="0">A gente junta os músicos e os contratantes pra fazer mais som e se apoiar.</span> <span data-exp="home-lead" data-exp-i="1">Você também quer mais música ao vivo?</span> <span data-exp="home-lead" data-exp-i="2">Tem gente certa pra ajudar por aqui!</span></p>
       <div class="ctas">
         <!-- Experimento home-cta: textos de cada variante em EXPERIMENTOS (script no fim) e em EXPERIMENTOS.md -->
         <a class="btn" href="#musico" data-exp="home-cta" data-exp-i="0"><span>Quero tocar!</span></a>
@@ -505,10 +559,10 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     </div>
   </section>
 
-  <div class="banda">
+  <div class="banda" data-exp="banda-cor" data-exp-var="B">
     <img loading="lazy" src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=2000&q=70&auto=format&fit=crop" alt="Banda tocando ao vivo">
     <div class="frase"><div class="wrap"><blockquote>
-      <p lang="en">“Never lose the groove in order to find a note.”</p>
+      <p lang="en">“Never lose the <span class="g">groove</span> in order to find a note.”</p>
       <p class="pt">Nunca perca o <em lang="en">groove</em>/levada pra achar uma nota. <span>(tradução livre)</span></p>
       <cite>— Victor Wooten. <em lang="en">The Music Lesson: A Spiritual Search for Growing Through Music</em> (A lição de música: uma busca espiritual para crescer pela música), 2008 <a class="booklink" href="https://www.amazon.com.br/s?k=The+Music+Lesson+Victor+Wooten" target="_blank" rel="noopener" aria-label="Ver o livro na Amazon (link externo)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></cite>
     </blockquote></div></div>
@@ -641,15 +695,20 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
       </div>
     </div>
   </section>
-  <section id="cadastro" aria-labelledby="t-cad">
+  <section id="cadastro" aria-labelledby="t-cad" data-exp="cadastro" data-exp-var="B">
+    <div class="cad-bg" aria-hidden="true"></div>
     <div class="wrap">
-      <span class="eyebrow reveal">Cadastro</span>
-      <h2 id="t-cad" class="reveal d1">Conta pra gente quem você é</h2>
-      <p class="sub reveal d1">Leva um minuto. A gente lê tudo e responde.</p>
+      <div class="cad-topo">
+        <span class="eyebrow reveal">Cadastro</span>
+        <h2 id="t-cad" class="reveal d1" data-exp="cadastro" data-exp-i="2">Entre na lista de espera</h2>
+        <p class="sub reveal d1"><span data-exp="cadastro" data-exp-i="3">Leva um minuto. A gente lê tudo e avisa quando abrir na sua cidade.</span></p>
+        <p class="contador reveal d1" hidden><span class="pulso" aria-hidden="true"></span><span class="contador-txt"></span></p>
+      </div>
       <form id="form" class="form reveal d1" novalidate>
-        <div class="abas" role="radiogroup" aria-label="Eu sou">
-          <label><input type="radio" name="tipo" value="musico" checked> <span>Sou músico ou banda</span></label>
-          <label><input type="radio" name="tipo" value="contratante"> <span>Procuro música ou professor</span></label>
+        <div class="abas" role="radiogroup" aria-label="Eu">
+          <label><input type="radio" name="tipo" value="musico" checked> <span data-exp="cadastro" data-exp-i="0">Quero tocar</span></label>
+          <label><input type="radio" name="tipo" value="contratante"> <span data-exp="cadastro" data-exp-i="1">Preciso contratar</span></label>
+          <i class="abas-fundo" aria-hidden="true"></i>
         </div>
         <div class="campos">
           <label>Nome <input name="nome" required autocomplete="name"></label>
@@ -658,21 +717,26 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
           <fieldset class="so-musico">
             <label>Instrumento(s) <input name="instrumentos" placeholder="voz, violão, sax..."></label>
             <label>Estilo(s) <input name="estilos" placeholder="MPB, jazz, sertanejo, rock..."></label>
-            <label>Formação <select name="formacao"><option value="">Escolha</option><option>Solo</option><option>Duo</option><option>Trio</option><option>Banda</option><option>Dou aula</option></select></label>
-            <label>Link de vídeo ou áudio <input name="link" type="url" placeholder="YouTube, Instagram, Spotify..."></label>
           </fieldset>
           <fieldset class="so-contratante" hidden>
             <label>O que você procura <select name="evento"><option value="">Escolha</option><option>Bar e restaurante</option><option>Casamento, festa e aniversário</option><option>Empresa e evento</option><option>Teatro e cultura</option><option>Praça, rua e feira</option><option>Aula / professor</option><option>Camiseta</option><option>Outro</option></select></label>
             <label>Data (se tiver) <input name="data" type="date"></label>
-            <label>Quanto pretende investir (opcional) <input name="orcamento" placeholder="ex.: R$ 800"></label>
           </fieldset>
-          <label class="larga">Mensagem <textarea name="mensagem" rows="3" placeholder="Conta um pouco mais"></textarea></label>
+          <details class="extra larga">
+            <summary>Contar mais <span>(opcional)</span></summary>
+            <div class="extra-campos">
+              <label class="so-musico">Formação <select name="formacao"><option value="">Escolha</option><option>Solo</option><option>Duo</option><option>Trio</option><option>Banda</option><option>Dou aula</option></select></label>
+              <label class="so-musico">Link de vídeo ou áudio <input name="link" type="url" placeholder="YouTube, Instagram, Spotify..."></label>
+              <label class="so-contratante" hidden>Quanto pretende investir <input name="orcamento" placeholder="ex.: R$ 800"></label>
+              <label class="larga">Mensagem <textarea name="mensagem" rows="2" placeholder="Conta um pouco mais"></textarea></label>
+            </div>
+          </details>
           <input type="hidden" name="exp" value="">
           <input type="hidden" name="local" value="">
           <label class="armadilha" aria-hidden="true">Não preencha <input name="site_url" tabindex="-1" autocomplete="off"></label>
           <label class="larga check"><input type="checkbox" name="ok18" required> Tenho 18 anos ou mais e aceito que a cooperativa use esses dados só para falar comigo.</label>
         </div>
-        <button class="btn" type="submit"><span>Enviar</span></button>
+        <button class="btn enviar" type="submit"><span class="env-txt">Enviar</span><svg class="aviao" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M2.6 10.9 20.3 3.6c.9-.4 1.8.4 1.5 1.3l-4.6 15.6c-.3.9-1.4 1.2-2.1.6l-4.4-3.6-2.4 2.3c-.4.4-1.1.1-1.1-.5v-3.4l8.4-8-10.4 6.7-3.9-1.4c-.9-.3-.9-1.6-.1-2Z"/></svg><svg class="certo" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5 10 17 19 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <p class="aviso" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -718,8 +782,7 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
     </div>
   </div>
   <div class="wrap footbar">
-    <span><strong>procuromusicos.org</strong> · cooperativa de músicos · CNPJ: 00.000.000/0000-00</span>
-    <span>Fotos: Unsplash (uso livre).</span>
+    <span><strong>procuromusicos.org</strong> · cooperativa de músicos · CNPJ em andamento</span>
   </div>
 </footer>
 
@@ -750,10 +813,15 @@ var EXPERIMENTOS={
     A:['♪ Cooperativa de músicos · Ourinhos, São Carlos e região',{t:'veja mais',href:'#musico'}],
     B:['♪ Cooperativa de músicos',{t:'onde tem?',href:'#onde'}]
   }},
+  'cadastro':{ativa:'B',divisao:null,variantes:{
+    A:['Sou músico ou banda','Procuro música ou professor','Conta pra gente quem você é','Leva um minuto. A gente lê tudo e responde.'],
+    B:['Quero tocar','Preciso contratar','Entre na lista de espera','Leva um minuto. A gente lê tudo e avisa quando abrir na sua cidade.']
+  }},
+  'banda-cor':{ativa:'B',divisao:null,variantes:{A:[],B:[]}},
   'home-lead':{ativa:'C',divisao:null,variantes:{
     A:['A gente junta os músicos e contratantes daqui pra tocar mais e se apoiar.','Você está procurando levar música ao vivo?','Tem gente certa pra ajudar por aqui!'],
     B:['A gente junta os músicos e contratantes aqui pra juntos fazer mais e se apoiar.','Você também quer mais música ao vivo?','Tem gente certa pra ajudar por aqui!'],
-    C:['A gente junta os músicos e os contratantes pra fazer mais som e se apoiar.','','']
+    C:['A gente junta os músicos e os contratantes pra fazer mais som e se apoiar.','Você também quer mais música ao vivo?','Tem gente certa pra ajudar por aqui!']
   }}
 };
 (function(){
@@ -773,6 +841,7 @@ var EXPERIMENTOS={
     }
     document.querySelectorAll('[data-exp="'+id+'"]').forEach(function(el){
       if(el.dataset.expMostra){ el.hidden=el.dataset.expMostra.split(',').indexOf(v)<0; return; }
+      if(el.hasAttribute('data-exp-var')){ el.dataset.expVar=v; return; }
       var t=x.variantes[v][+el.dataset.expI]; if(t==null) return;
       if(typeof t==='object'){ if(t.href) el.setAttribute('href',t.href); t=t.t; }
       (el.querySelector('span')||el).textContent=t;
@@ -789,15 +858,15 @@ var FORM_URL='';
   var aviso=f.querySelector('.aviso');
   function modo(t){
     f.querySelectorAll('input[name=tipo]').forEach(function(r){r.checked=(r.value===t)});
-    f.querySelector('.so-musico').hidden=(t!=='musico');
-    f.querySelector('.so-contratante').hidden=(t!=='contratante');
+    f.querySelectorAll('.so-musico').forEach(function(x){ x.hidden=(t!=='musico'); });
+    f.querySelectorAll('.so-contratante').forEach(function(x){ x.hidden=(t!=='contratante'); });
   }
   f.addEventListener('change',function(e){ if(e.target.name==='tipo') modo(e.target.value); });
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[data-tipo]'); if(!a) return;
     modo(a.dataset.tipo);
     if(a.dataset.evento){ f.elements.evento.value=a.dataset.evento; }
-    if(a.dataset.msg){ f.elements.mensagem.value=a.dataset.msg; }
+    if(a.dataset.msg){ f.elements.mensagem.value=a.dataset.msg; f.querySelector('.extra').open=true; }
   });
   var loja=document.querySelector('.loja');
   if(loja){
@@ -814,12 +883,29 @@ var FORM_URL='';
       if(!f.elements[obrig[i]].value.trim()){ aviso.textContent='Preencha nome, cidade e contato.'; f.elements[obrig[i]].focus(); return; }
     }
     if(!f.elements.ok18.checked){ aviso.textContent='Marque a caixa dos 18 anos para enviar.'; return; }
-    if(!FORM_URL){ aviso.textContent='O envio ainda está sendo ligado. Volte em breve!'; return; }
-    aviso.textContent='Enviando...';
+    var bt=f.querySelector('.enviar'), txtBt=bt.querySelector('.env-txt');
+    bt.classList.remove('enviado'); void bt.offsetWidth; bt.classList.add('voando'); bt.disabled=true; txtBt.textContent='Enviando…';
+    function volta(){ bt.classList.remove('voando'); bt.disabled=false; txtBt.textContent='Enviar'; }
+    if(!FORM_URL){ setTimeout(function(){ volta(); aviso.textContent='O envio ainda está sendo ligado. Volte em breve!'; },900); return; }
+    aviso.textContent='';
     fetch(FORM_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){
-      aviso.textContent='Recebido! A gente responde logo.'; f.reset(); f.elements.exp.value=window.EXP_VISTAS.join(';'); var lc=localStorage.getItem('pm:loc'); if(lc){ try{ var o=JSON.parse(lc); f.elements.local.value=o.cidade+' ('+o.fonte+') '+o.lat.toFixed(2)+','+o.lon.toFixed(2); }catch(e){} } modo('musico');
-    }).catch(function(){ aviso.textContent='Não deu para enviar agora. Tenta de novo daqui a pouco.'; });
+      bt.classList.remove('voando'); bt.classList.add('enviado'); bt.disabled=false; txtBt.textContent='Enviado!';
+      setTimeout(function(){ bt.classList.remove('enviado'); txtBt.textContent='Enviar'; },4000);
+      contagem();
+      aviso.textContent='Recebido! Você está na lista. A gente responde logo.'; f.reset(); f.elements.exp.value=window.EXP_VISTAS.join(';'); var lc=localStorage.getItem('pm:loc'); if(lc){ try{ var o=JSON.parse(lc); f.elements.local.value=o.cidade+' ('+o.fonte+') '+o.lat.toFixed(2)+','+o.lon.toFixed(2); }catch(e){} } modo('musico');
+    }).catch(function(){ volta(); aviso.textContent='Não deu para enviar agora. Tenta de novo daqui a pouco.'; });
   });
+  /* Contador da lista de espera: número real, lido da planilha (acao=contagem no Apps Script). Sem a URL, fica escondido. */
+  var cont=document.querySelector('#cadastro .contador');
+  function contagem(){
+    if(!FORM_URL||!cont) return;
+    fetch(FORM_URL+'?acao=contagem').then(function(r){ return r.json(); }).then(function(j){
+      if(!j||!j.ok||!(j.total>0)) return;
+      cont.querySelector('.contador-txt').textContent=j.total===1?'1 pessoa já está na lista':j.total.toLocaleString('pt-BR')+' pessoas já estão na lista ('+j.musicos+' para tocar, '+j.contratantes+' para contratar)';
+      cont.hidden=false;
+    }).catch(function(){});
+  }
+  contagem();
 })();
 /* Onde tem? Estima a região pela conexão (get.geojs.io), pede a localização exata sempre que não tiver,
    abre o notebook, mostra a "consulta" na tela e voa pelo mapa até os lugares (MapLibre GL + OpenFreeMap,
@@ -1157,6 +1243,9 @@ var FORM_URL='';
     io2.observe(nb);
   } else { comeca(); chegou(); }
 })();
+/* Faixa da citação do Wooten: acende (classe viva) quando boa parte dela está na tela */
+(function(){ var b=document.querySelector('.banda'); if(!b||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(en){ en.forEach(function(x){ b.classList.toggle('viva',x.intersectionRatio>=.5); }); },{threshold:[0,.5,1]}).observe(b); })();
 /* Spotlight que segue o mouse nos botões e painéis */
 document.addEventListener('pointermove',function(e){
   var t=e.target.closest('.btn,.escolha,.cat'); if(!t) return;

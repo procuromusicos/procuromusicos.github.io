@@ -34,6 +34,7 @@ function postValido(s) { return /^[a-z0-9-]{1,120}$/.test(String(s || '')); }
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.acao === 'contagem') return contagem();
   if (p.acao !== 'ler' || !postValido(p.post)) return json({ ok: false });
   const cont = aba(ABA_CONT, ['post', 'curtidas', 'compart']).getDataRange().getValues()
     .find(function (r) { return r[0] === p.post; }) || [p.post, 0, 0];
@@ -42,6 +43,14 @@ function doGet(e) {
     .filter(function (r) { return r[1] === p.post && String(r[6]).toUpperCase() !== 'NAO'; })
     .map(function (r) { return { quando: r[0], id: String(r[2]), pai: String(r[3] || ''), nome: String(r[4]), texto: String(r[5]) }; });
   return json({ ok: true, curtidas: Number(cont[1]) || 0, compart: Number(cont[2]) || 0, coments: coments });
+}
+
+// Contador da lista de espera no site: só números (total e por tipo), nunca nomes ou contatos.
+function contagem() {
+  const linhas = SpreadsheetApp.openById(PLANILHA_ID).getSheets()[0].getDataRange().getValues().slice(1)
+    .filter(function (r) { return r[2] || r[4]; });
+  const musicos = linhas.filter(function (r) { return r[1] === 'musico'; }).length;
+  return json({ ok: true, total: linhas.length, musicos: musicos, contratantes: linhas.length - musicos });
 }
 
 function blog(p) {
