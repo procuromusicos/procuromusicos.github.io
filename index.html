@@ -397,6 +397,12 @@ footer{border-top:1px solid var(--linha);background:var(--destaque)}
 .mk.p-esq .mk-et{position:absolute;right:calc(100% + 8px);bottom:-10px}
 .mk:is(:hover,:focus-visible) .mk-dot{transform:scale(1.2)}
 .mk:focus-visible{outline:none}
+/* Todos os rótulos abertos: cada um vai para um lugar livre perto do ponto, ligado por uma linha fina, sem cobrir outros pontos */
+.mk.livre .mk-in{position:relative}
+.mk.livre .mk-haste{display:none}
+.mk.livre .mk-et{position:absolute;left:calc(50% + var(--dx,0px));top:calc(100% - 7px + var(--dy,0px));opacity:1;transform:none;pointer-events:auto;transition:left .35s,top .35s,opacity .25s}
+.mk.livre .mk-linha{position:absolute;left:50%;top:calc(100% - 7px);height:1.5px;width:var(--len,0px);background:var(--mk-bg);opacity:.75;transform:rotate(var(--ang,0deg));transform-origin:0 50%;pointer-events:none}
+.mk.voce.livre .mk-linha{background:#16a34a}
 .mk:focus-visible .mk-dot{outline:3px solid var(--texto);outline-offset:2px}
 .mk.voce .mk-dot{background:#16a34a;width:18px;height:18px;animation:pulsa 2s ease-out infinite}
 .mk.voce .mk-et{background:#16a34a;color:#fff}
@@ -1106,27 +1112,58 @@ var FORM_URL='';
     function rel(r){ return {x1:r.left-s.left,x2:r.right-s.left,y1:r.top-s.top,y2:r.bottom-s.top}; }
     var obst=[nb,sec.querySelector('.onde-legenda'),sec.querySelector('.loc-aviso'),sec.querySelector('.onde-col h2')].map(function(e){ return rel(e.getBoundingClientRect()); });
     var pts=marcadores.map(function(m){ return mapa.project(m.getLngLat()); });
-    var pontos=pts.map(function(pt){ return {x1:pt.x-8,x2:pt.x+8,y1:pt.y-8,y2:pt.y+8}; });
-    var postos=[], n=0, jr=rel(janela.getBoundingClientRect()), minX=Math.max(8,jr.x1-30), minY=Math.max(8,jr.y1-(matchMedia('(max-width:860px)').matches?-4:60));
-    function livre(r,k){ return r.x1>minX&&r.x2<s.width-8&&r.y1>minY&&r.y2<s.height-34&&!obst.concat(postos).some(bate)&&!pontos.some(function(o,q){ return q!==k&&bate(o); });
-      function bate(o){ return !(r.x2<o.x1||r.x1>o.x2||r.y2<o.y1||r.y1>o.y2); } }
-    marcadores.forEach(function(m,k){
-      var el=m.getElement(), et=el.querySelector('.mk-et'), pt=pts[k], w=et.offsetWidth, h=et.offsetHeight, voce=!!m.voce;
-      var cand=[['p-cima',{x1:pt.x-w/2-3,x2:pt.x+w/2+3,y1:pt.y-h-26,y2:pt.y-10}]];
-      if(!voce){ cand.push(['p-dir',{x1:pt.x+12,x2:pt.x+18+w,y1:pt.y+17-h,y2:pt.y+17}],['p-esq',{x1:pt.x-18-w,x2:pt.x-12,y1:pt.y+17-h,y2:pt.y+17}]); }
-      var achou=null; if(voce||n<7) for(var c=0;c<cand.length;c++){ if(livre(cand[c][1],k)){ achou=cand[c]; break; } }
-      if(voce&&!achou) achou=cand[0];
-      el.classList.remove('p-cima','p-dir','p-esq');
-      if(achou){ el.classList.add(achou[0]); postos.push(achou[1]); if(!voce) n++; }
-      el.classList.toggle('mostra',!!achou);
+    var pontos=pts.map(function(pt){ return {x1:pt.x-10,x2:pt.x+10,y1:pt.y-10,y2:pt.y+10}; });
+    var postos=[], jr=rel(janela.getBoundingClientRect()), celular=matchMedia('(max-width:860px)').matches;
+    var minX=Math.max(6,jr.x1-30), minY=Math.max(6,jr.y1-(celular?-4:60)), maxX=s.width-6, maxY=s.height-30;
+    function bate(r,o){ return !(r.x2<o.x1||r.x1>o.x2||r.y2<o.y1||r.y1>o.y2); }
+    var linhas=[];
+    /* segmento (ponto→rótulo) cruza uma caixa? (Liang-Barsky) */
+    function corta(x0,y0,x1,y1,o){
+      var t0=0,t1=1,dx=x1-x0,dy=y1-y0,p=[-dx,dx,-dy,dy],q=[x0-o.x1,o.x2-x0,y0-o.y1,o.y2-y0];
+      for(var i=0;i<4;i++){ if(p[i]===0){ if(q[i]<0) return false; } else { var t=q[i]/p[i]; if(p[i]<0){ if(t>t1) return false; if(t>t0) t0=t; } else { if(t<t0) return false; if(t<t1) t1=t; } } }
+      return t1-t0>.02;
+    }
+    function custo(r,k,pt,ex,ey){
+      var c=0;
+      postos.forEach(function(o){ if(corta(pt.x,pt.y,ex,ey,o)) c+=120; });
+      linhas.forEach(function(l){ if(corta(l[0],l[1],l[2],l[3],r)) c+=120; });
+      if(r.x1<minX||r.x2>maxX||r.y1<minY||r.y2>maxY) c+=1000;
+      obst.forEach(function(o){ if(bate(r,o)) c+=400; });
+      postos.forEach(function(o){ if(bate(r,o)) c+=3000; });
+      pontos.forEach(function(o,q){ if(bate(r,o)) c+=(q===k?4000:800); });
+      return c;
+    }
+    /* Ordem: o "você" primeiro, depois do mais perto ao mais longe; para cada um, testa 12 direções em raios crescentes e fica com a primeira livre. */
+    var ordem=marcadores.map(function(m,k){ return k; }).sort(function(a,b){ return (marcadores[b].voce?1:0)-(marcadores[a].voce?1:0)||a-b; });
+    var ANG=[-90,-60,-120,-30,-150,0,180,30,150,60,120,90,-75,-105,-45,-135,-15,-165,15,165,45,135,75,105];
+    ordem.forEach(function(k){
+      var m=marcadores[k], el=m.getElement(), et=el.querySelector('.mk-et'), pt=pts[k];
+      el.classList.add('livre','mostra'); el.classList.remove('p-cima','p-dir','p-esq');
+      var w=et.offsetWidth, h=et.offsetHeight, melhor=null;
+      for(var ri=0;ri<10&&!(melhor&&melhor.c===0);ri++){
+        var r=[16,30,48,70,96,128,165,210,260,320][ri];
+        for(var ai=0;ai<ANG.length;ai++){
+          var a=ANG[ai]*Math.PI/180, cx=pt.x+Math.cos(a)*(r+w/2), cy=pt.y+Math.sin(a)*(r+h/2);
+          var box={x1:cx-w/2,x2:cx+w/2,y1:cy-h/2,y2:cy+h/2};
+          var bx=Math.max(box.x1,Math.min(pt.x,box.x2)), by=Math.max(box.y1,Math.min(pt.y,box.y2)), c=custo(box,k,pt,bx,by)+r*.6;
+          if(!melhor||c<melhor.c){ melhor={c:c,box:box,cx:cx,cy:cy}; }
+          if(c-r*.6===0){ melhor.c=0; break; }
+        }
+      }
+      postos.push(melhor.box);
+      /* posição do rótulo em relação ao centro do ponto, e a linha do ponto até a borda do rótulo */
+      el.style.setProperty('--dx',Math.round(melhor.box.x1-pt.x)+'px'); el.style.setProperty('--dy',Math.round(melhor.box.y1-pt.y)+'px');
+      var ex=Math.max(melhor.box.x1,Math.min(pt.x,melhor.box.x2)), ey=Math.max(melhor.box.y1,Math.min(pt.y,melhor.box.y2));
+      var len=Math.hypot(ex-pt.x,ey-pt.y); if(len>12) linhas.push([pt.x,pt.y,ex,ey]);
+      el.style.setProperty('--len',(len>12?Math.round(len):0)+'px'); el.style.setProperty('--ang',Math.atan2(ey-pt.y,ex-pt.x)*180/Math.PI+'deg');
     });
   }
   function limpaMarcadores(){ marcadores.forEach(function(m){ m.remove(); }); marcadores=[]; }
   function pino(e,d,i){
     var aprox=e.precisao==='cidade', dist=d<1?'menos de 1 km':Math.round(d)+' km';
     var el=document.createElement('button'); el.type='button'; el.className='mk';
-    el.setAttribute('aria-label',e.nome+', '+nomeUF(e)+', a '+dist+'. Valor de referência da cooperativa: R$ 100 a R$ 200 por hora por músico.'+(aprox?' Posição aproximada.':''));
-    el.innerHTML='<span class="mk-in"><span class="mk-et"><b>'+esc(e.nome)+'</b><span class="mk-preco">R$ 100–200/h</span> por músico'+(aprox?'<small>posição aproximada</small>':'')+'</span><span class="mk-haste"></span><span class="mk-dot"></span></span>';
+    el.setAttribute('aria-label',e.nome+', '+nomeUF(e)+', a '+dist+'. Valor de referência da cooperativa: R$ 100 a R$ 200 por hora por músico.');
+    el.innerHTML='<span class="mk-in"><span class="mk-linha"></span><span class="mk-et"><b>'+esc(e.nome)+'</b><span class="mk-preco">R$ 100–200/h</span> por músico</span><span class="mk-haste"></span><span class="mk-dot"></span></span>';
     el.addEventListener('click',function(){ var f=!el.classList.contains('fixo'); marcadores.forEach(function(m){ m.getElement().classList.remove('fixo'); }); el.classList.toggle('fixo',f); });
     var m=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,7]}).setLngLat([e.lon,e.lat]).addTo(mapa);
     marcadores.push(m); return m;
@@ -1134,7 +1171,7 @@ var FORM_URL='';
   function pinoVoce(){
     var rot=loc.fonte==='gps'?'Você':loc.fonte==='ip'?'Sua região (estimativa)':nomeUF(loc);
     var el=document.createElement('div'); el.className='mk voce mostra'; el.setAttribute('aria-hidden','true');
-    el.innerHTML='<span class="mk-in"><span class="mk-et"><b>'+esc(rot)+'</b></span><span class="mk-haste"></span><span class="mk-dot"></span></span>';
+    el.innerHTML='<span class="mk-in"><span class="mk-linha"></span><span class="mk-et"><b>'+esc(rot)+'</b></span><span class="mk-haste"></span><span class="mk-dot"></span></span>';
     var m=new maplibregl.Marker({element:el,anchor:'bottom',offset:[0,9]}).setLngLat([loc.lon,loc.lat]).addTo(mapa);
     m.voce=true; marcadores.push(m);
   }
@@ -1202,7 +1239,7 @@ var FORM_URL='';
       if(raio>1e8){ linha('Ainda não mapeamos lugares perto de '+esc(nomeUF(loc))+'. Conhece algum? Conta pra gente.','ok'); legendaTexto('Ainda nada perto de '+esc(nomeUF(loc))+' · mostrando os mais próximos'); }
       else { linha('Achamos '+achados.length+' lugares a até '+ate+' km.','ok'); legendaTexto(achados.length+' lugares a até '+ate+' km de '+esc(nomeUF(loc))); }
       listaSr.classList.toggle('visivel',!mapa);
-      listaSr.innerHTML=achados.map(function(p){ return '<li>'+esc(p.e.nome)+', '+esc(nomeUF(p.e))+', a '+(p.d<1?'menos de 1':Math.round(p.d))+' km'+(p.e.precisao==='cidade'?' (posição aproximada)':'')+'. Valor de referência: R$ 100 a R$ 200 por hora por músico.</li>'; }).join('');
+      listaSr.innerHTML=achados.map(function(p){ return '<li>'+esc(p.e.nome)+', '+esc(nomeUF(p.e))+', a '+(p.d<1?'menos de 1':Math.round(p.d))+' km'+'. Valor de referência: R$ 100 a R$ 200 por hora por músico.</li>'; }).join('');
       if(mapa&&achados.length){
         var b=new maplibregl.LngLatBounds([loc.lon,loc.lat],[loc.lon,loc.lat]); achados.forEach(function(p){ b.extend([p.e.lon,p.e.lat]); });
         /* A câmera já está com o padding da janela livre (do voo); aqui vai só uma folga extra, senão o padding conta duas vezes. */
