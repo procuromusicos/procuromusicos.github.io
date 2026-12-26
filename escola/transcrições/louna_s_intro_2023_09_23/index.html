@@ -573,7 +573,8 @@ html[data-tema=escuro] #pautaMovel{filter:invert(.93) hue-rotate(180deg)}
 #barraTeclado{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 #ampliarTeclado{width:32px;height:30px;flex:none;padding:0}
 #queda{position:relative;border-radius:12px;border:1px solid var(--vlinha);overflow:hidden;flex:1;min-height:0;min-width:0;background:var(--vpainel)}
-#pianoVisual{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:crosshair;outline-offset:-4px}
+#pianoVisual{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pinch-zoom;cursor:grab;outline-offset:-4px}
+#pianoVisual.arrastando{cursor:grabbing}
 #proximaNota{position:absolute;inset:54% auto auto 50%;transform:translate(-50%,-50%);display:block;white-space:nowrap;max-width:98%;padding:8px 14px;font:600 14px/1.25 system-ui,sans-serif;border-radius:22px;color:var(--ac);background:var(--bg);border:1px solid var(--vlinha)}
 #proximaNota:hover,#verTudo:hover,#ampliarTeclado:hover{border-color:var(--ac)}
 .rodapeTeclado{font-size:13px}
@@ -763,7 +764,7 @@ html[data-tema=claro] .picture:has(#pautaVideo:not([hidden])):before{background:
   </button>
  </div>
  <div id="queda">
-  <canvas id="pianoVisual" role="slider" aria-label="Notas e teclas. Toque em uma nota para ir à entrada ou use as setas." aria-valuemin="0" aria-valuenow="0" tabindex="0"></canvas>
+  <canvas id="pianoVisual" role="slider" title="Arraste para mudar a posição ou toque em uma nota" aria-orientation="vertical" aria-label="Notas e teclas. Arraste para cima ou para baixo para mudar a posição, toque em uma nota para ir à entrada ou use as setas." aria-valuemin="0" aria-valuenow="0" tabindex="0"></canvas>
  </div>
  <div class="rodapeTeclado"><span id="registroTeclado"></span><output aria-live="off" id="notasAtivas"></output></div>
 </section>
@@ -2517,7 +2518,7 @@ function geometriaTeclas(extensao,largura){
  }
  return {mapa,brancas,pretas,passo};
 }
-function criarTeclado({cfg,irPara,tempoAtual,dados,mapa,indice,nomeBarra,hora,dur}){
+function criarTeclado({cfg,irPara,arrastar,tocando,alternar,tempoAtual,dados,mapa,indice,nomeBarra,hora,dur}){
  const {bancos,vozes,extensao,legenda}=cfg.teclado;
  const indices=Object.fromEntries(Object.entries(bancos).map(([k,a])=>[k,indexarTeclas(a)]));
  const tela=$('pianoVisual'),quadro=$('queda'),rotulo=$('barraTeclado'),sons=$('notasAtivas');
@@ -2536,9 +2537,60 @@ function criarTeclado({cfg,irPara,tempoAtual,dados,mapa,indice,nomeBarra,hora,du
  tela.setAttribute('aria-valuemax',String(dur));
  const entrada=document.createElement('button');
  entrada.id='proximaNota';entrada.type='button';entrada.hidden=true;quadro.append(entrada);
- let ultima='',chave='',teclas,atingiveis=[],destino=null,ultimoTexto='',compassoAtual='',ultimaAria='';
+ let segundosPorPonto=.01,ultima='',chave='',teclas,atingiveis=[],destino=null,ultimoTexto='',compassoAtual='',ultimaAria='';
  entrada.onclick=()=>{if(destino!==null)irPara(destino)};
+ // Puxar o rolo leva a música junto: para baixo avança, para cima volta. O som
+ // espera durante o gesto, e a sala só recebe a posição em que se soltou.
+ let gesto=null,arrastou=false,retomar=false,segurando=false,posicaoGesto=0,quadroGesto=0,fimRoda=0;
+ function segurar(){
+  if(segurando)return;
+  segurando=true;posicaoGesto=tempoAtual();retomar=tocando();
+  if(retomar)alternar();
+ }
+ function levar(t){
+  posicaoGesto=Math.max(0,Math.min(dur,t));
+  if(!quadroGesto)quadroGesto=requestAnimationFrame(()=>{quadroGesto=0;arrastar(posicaoGesto)});
+ }
+ function soltar(){
+  if(!segurando)return;
+  cancelAnimationFrame(quadroGesto);quadroGesto=0;clearTimeout(fimRoda);fimRoda=0;segurando=false;
+  irPara(posicaoGesto);
+  if(retomar&&!tocando()&&posicaoGesto<dur-.05)alternar();
+  retomar=false;
+ }
+ tela.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  arrastou=false;gesto={id:e.pointerId,y:e.clientY,folga:e.pointerType==='touch'?8:4,ativo:false};
+ });
+ tela.addEventListener('pointermove',e=>{
+  if(!gesto||e.pointerId!==gesto.id)return;
+  if(!gesto.ativo){
+   if(Math.abs(e.clientY-gesto.y)<gesto.folga)return;
+   if(fimRoda)soltar();
+   segurar();arrastou=gesto.ativo=true;
+   gesto.y=e.clientY;gesto.t=posicaoGesto;gesto.passo=segundosPorPonto;
+   try{tela.setPointerCapture(e.pointerId)}catch{}
+   tela.classList.add('arrastando');
+  }
+  levar(gesto.t+(e.clientY-gesto.y)*gesto.passo);
+ });
+ const largar=e=>{
+  if(!gesto||e.pointerId!==gesto.id)return;
+  const ativo=gesto.ativo;gesto=null;
+  if(ativo){tela.classList.remove('arrastando');soltar()}
+ };
+ for(const tipo of ['pointerup','pointercancel','lostpointercapture'])tela.addEventListener(tipo,largar);
+ tela.addEventListener('wheel',e=>{
+  if(e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  e.preventDefault();
+  if(gesto?.ativo)return;
+  segurar();
+  const pontos=e.deltaY*(e.deltaMode===1?20:e.deltaMode===2?quadro.clientHeight:1);
+  levar(posicaoGesto-pontos*segundosPorPonto);
+  clearTimeout(fimRoda);fimRoda=setTimeout(soltar,220);
+ },{passive:false});
  tela.onclick=e=>{
+  if(arrastou){arrastou=false;return}
   const r=tela.getBoundingClientRect();
   const x=e.clientX-r.left,y=e.clientY-r.top;
   let melhor=null,erro=e.pointerType==='touch'?16:9;
@@ -2550,7 +2602,7 @@ function criarTeclado({cfg,irPara,tempoAtual,dados,mapa,indice,nomeBarra,hora,du
  };
  tela.onkeydown=e=>{
   const t=tempoAtual();
-  const perto={ArrowLeft:t-1,ArrowRight:t+1,Home:0,End:dur};
+  const perto={ArrowLeft:t-1,ArrowRight:t+1,ArrowDown:t-1,ArrowUp:t+1,PageDown:t-10,PageUp:t+10,Home:0,End:dur};
   if(!Object.hasOwn(perto,e.key))return;
   e.stopPropagation();e.preventDefault();irPara(perto[e.key]);
  };
@@ -2608,7 +2660,7 @@ function criarTeclado({cfg,irPara,tempoAtual,dados,mapa,indice,nomeBarra,hora,du
   g.setTransform(escala,0,0,escala,0,0);
   const {brancas,pretas,passo,mapa:porNota}=teclas;
   const ht=Math.round(Math.min(h*.36,Math.max(34,Math.min(h*.245,passo*4.6,162)))),ataque=h-ht;
-  const px=ataque/janela;
+  const px=ataque/janela;segundosPorPonto=1/(px*1000);
   const fundo=escuro?'#121618':'#f1f2ee',faixa=escuro?'#1c2226':'#e0e4e0';
   g.fillStyle=fundo;g.fillRect(0,0,w,h);
   for(const b of pretas){
@@ -2708,7 +2760,7 @@ function criarTeclado({cfg,irPara,tempoAtual,dados,mapa,indice,nomeBarra,hora,du
  const hora=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
  const dados=()=>org?ed.replace(/-68$/,''):pianoEletrico&&edicao==='revisada'&&somPiano==='editor'?'editor':app.edAtual();
  const guia=criarPautaMovel({app,irPara,tempoAtual});
- const instrumento=criarTeclado({cfg,irPara,tempoAtual,dados,mapa,indice,nomeBarra,hora,dur});
+ const instrumento=criarTeclado({cfg,irPara,arrastar:t=>app.saltar(t),tocando:reproduzindo,alternar:()=>$('play').click(),tempoAtual,dados,mapa,indice,nomeBarra,hora,dur});
  const ancora=document.createComment('teclado');
  let ultimoControle='';
  function ajustarControles(t){
