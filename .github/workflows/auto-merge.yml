@@ -1,0 +1,79 @@
+# PR de colaborador -> verificação -> merge sozinho -> site no ar em 1-2 min.
+# Avaliador: só barra o que pode derrubar o site; o resto entra e se reverte com "Revert" no PR.
+name: verificar e publicar
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+
+concurrency:
+  group: publicar-main
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Arquivos protegidos, tamanho, segredos e HTML
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -e
+          git diff --name-only "$BASE"...HEAD > mudou.txt
+          echo "Arquivos alterados:"; cat mudou.txt
+          if grep -E '^(CNAME|conta\.js|entrar/|forms/|\.github/)' mudou.txt; then
+            echo "::error::Mexe em login, domínio ou automação: precisa da aprovação do Gustavo."; exit 1
+          fi
+          while read -r f; do
+            [ -f "$f" ] || continue
+            s=$(stat -c%s "$f")
+            if [ "$s" -gt 52428800 ]; then echo "::error file=$f::Arquivo maior que 50 MB."; exit 1; fi
+            if grep -IEq '(sk-ant-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' "$f"; then
+              echo "::error file=$f::Parece ter uma chave ou senha."; exit 1
+            fi
+          done < mudou.txt
+          python3 - <<'PY'
+          import sys, html.parser, json
+          ruins = []
+          for f in open('mudou.txt').read().split():
+              try:
+                  if f.endswith('.html'):
+                      html.parser.HTMLParser().feed(open(f, encoding='utf-8').read())
+                  elif f.endswith('.json'):
+                      json.load(open(f, encoding='utf-8'))
+              except FileNotFoundError:
+                  pass
+              except Exception as e:
+                  ruins.append(f'{f}: {e}')
+          if ruins:
+              print('::error::' + ' | '.join(ruins)); sys.exit(1)
+          print('HTML e JSON ok')
+          PY
+
+  publicar:
+    needs: verificar
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Merge
+        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
+      - name: Publicar no GitHub Pages
+        run: |
+          # merge feito pelo token do Actions não dispara o build do Pages sozinho
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status || true
+      - name: Avisar no PR
+        run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "✅ Entrou no site. Em 1 a 2 minutos aparece em https://procuromusicos.org (dê F5). Para desfazer, use o botão **Revert** deste PR."
