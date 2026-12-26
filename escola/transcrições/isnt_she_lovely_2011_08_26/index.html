@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="12/8 · Seis acréscimos, duas retiradas e um baixo prolongado. As três notas em laranja pedem revisão.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://procuromusicos.org/escola/transcri%C3%A7%C3%B5es/isnt_she_lovely_2011_08_26/capa.jpg">
+<meta property="og:title" content="Isn’t She Lovely · por Marcin Grochowina">
+<meta property="og:description" content="12/8 · Seis acréscimos, duas retiradas e um baixo prolongado. As três notas em laranja pedem revisão.">
+<link rel="canonical" href="https://procuromusicos.org/escola/transcri%C3%A7%C3%B5es/isnt_she_lovely_2011_08_26/">
+<title>Isn’t She Lovely · por Marcin Grochowina | procuromusicos.org</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.45 "Segoe UI",system-ui,sans-serif;color-scheme:dark;--bg:#111314;--fg:#faf8f2;--suave:#c1c2bf;--preenchimento:#202324;--linha:#393c3c;--ac:#ffda68;--on:#141415;color:var(--fg);background:var(--bg);accent-color:var(--ac)}
+:root[data-tema=claro]{color-scheme:light;--bg:#f9f8f3;--fg:#212224;--suave:#5c5e5e;--preenchimento:#efeee9;--linha:#d7d7ce;--ac:#8c4309;--on:white}
+body,h1,h2,p{margin:0}
+[hidden]{display:none!important}
+a,button,select,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none;min-width:0}
+button,select,.link{background:var(--preenchimento);border:1px solid var(--linha);border-radius:10px;padding:8px 12px;font-weight:600;line-height:1.22}
+button:not(:disabled):hover,select:hover,.link:hover{border-color:var(--ac)}
+a:hover{color:var(--ac);text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+svg{width:22px;height:22px;display:block;flex:none}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+main{display:grid;grid-template-columns:min(44vw,86dvh) minmax(0,1fr);height:100dvh;overflow:hidden}
+#player{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) 57px 48px;background:#0a0b0c;isolation:isolate;overflow:hidden}
+#player:fullscreen{width:100vw}
+#quadro{position:relative;min-height:0;display:grid;align-items:center;overflow:hidden}
+#rolagem{position:absolute;inset:0;overflow:hidden;background:#191b1c;mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
+#andante{position:absolute;width:100%;top:0;left:0;display:flex;flex-direction:column;gap:14px;will-change:transform}
+#andante button,#papel{display:block;width:100%;position:relative;border:0;padding:0;overflow:hidden;background:#191b1c;border-radius:6px}
+#andante button{opacity:.47;transition:opacity .12s}
+#andante button:hover,#andante button.atual{opacity:1}
+#andante button:focus-visible{outline-offset:-4px}
+#andante img,#papel img,#andante canvas,#papel canvas{display:block;width:100%}
+#andante i,#agulha,#tempo{position:absolute;inset:3% auto 3% 0;width:3px;border-radius:3px;background:var(--ac);pointer-events:none;transform:translateX(-1px);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 15%,transparent)}
+#filme{margin:auto;width:min(100%,calc((100dvh - 150px) * 1.11));cursor:pointer}
+.etiqueta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#ffda68;font-size:clamp(13px,1.17vw,18px);padding:12px 16px}
+.etiqueta span{color:#c4c5c3;font-size:.86em}
+#v,#faixa{display:block;width:100%;height:auto}
+#faixa{background:#fff}
+html[data-tema=escuro] #faixa{filter:invert(.91) hue-rotate(180deg)}
+html[data-tema=escuro] :is(#andante img,#papel img){filter:invert(.9) hue-rotate(180deg)}
+html[data-tema=claro] :is(#rolagem,#andante button,#papel){background:white}
+.comandos,.laco{display:flex;align-items:center;justify-content:center;gap:10px;font-variant-numeric:tabular-nums;background:#121415;color:#faf8f2;padding:6px 14px;font-size:14px}
+.comandos{border-top:1px solid #fff2}
+#play,#ampliar{border-radius:50px;display:flex;align-items:center;justify-content:center;min-height:42px;background:#ffda68;color:#111;gap:4px;padding:8px 14px}
+#ampliar{background:none;color:#faf8f2;border:0;padding:4px}
+#posicao{flex:1;width:4em;height:34px;min-width:18px;accent-color:#ffda68}
+.laco{font-size:13px;padding-top:0}
+.laco :is(button,select){background:#222526;color:#faf8f2;border:1px solid #fff2;white-space:nowrap}
+.laco #rate{color:#ffda68}
+.laco [aria-pressed=true]{background:#ffda68;color:#141415}
+#painel{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(11px,2.1dvh,27px);padding:0 clamp(22px,3.4vw,88px);min-height:0;overflow:auto;container-type:inline-size}
+header,.cab,footer,.marca,.brand,.topo,.cab>div,.cartao,.cartao>a,nav,#audios,#atalhos,#extras>a{display:flex;align-items:center;gap:10px}
+header,.cab,footer,.cartao,#extras>a{justify-content:space-between}
+header{padding:15px 0;border-bottom:1px solid var(--linha)}
+.marca,.topo,.cab{white-space:nowrap;color:var(--suave)}
+.brand{font:900 18px/1 system-ui;letter-spacing:-.045em;gap:6px;color:var(--fg)}
+.mark{height:26px;width:26px;color:var(--ac)}
+.versao,#tema{font-size:15px;font-weight:600;padding:.46em .8em;color:var(--ac);border:1px solid var(--linha);border-radius:30px;background:var(--preenchimento)}
+#tema{color:var(--fg);font-size:20px;padding:4px 8px}
+.intro .tipo{color:var(--ac);font-size:13px;font-weight:750;letter-spacing:.17em;text-transform:uppercase}
+h1{font:normal clamp(33px,5.8cqw,72px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:.15em 0}
+h1 small{font:italic .5em/1.25 Georgia,serif;letter-spacing:-.03em;display:inline-block;white-space:nowrap;color:var(--suave)}
+p,footer,.legenda,#nota,#selecao{color:var(--suave);font-size:clamp(13px,1.7cqw,17px)}
+h2{font-size:clamp(16px,2cqw,21px);color:var(--fg);font-weight:650}
+#audios{margin-top:9px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19%,125px),1fr));gap:6px}
+#audios button{min-height:46px;font-size:clamp(13px,1.8cqw,19px);padding:6px 3px}
+#audios [aria-pressed=true]{color:var(--on);background:var(--ac)}
+nav{gap:clamp(13px,3.3cqw,44px);border-bottom:1px solid var(--linha)}
+nav button{border:none;border-bottom:3px solid transparent;color:var(--suave);background:none;border-radius:0;font-size:clamp(15px,1.85cqw,19px);padding:8px 1px 12px}
+nav [aria-selected=true]{color:var(--ac);border-bottom-color:var(--ac)}
+[role=tabpanel]{display:flex;flex:1;min-height:160px;flex-direction:column;gap:13px;justify-content:safe center;overflow:auto}
+#partitura{container-type:size}
+#papel{max-width:100%;width:min(100%,calc((100cqh - 99px) * var(--ratio,3.5)));min-width:45%;aspect-ratio:var(--ratio,3.5);align-self:center;cursor:crosshair;flex:none}
+.cab .link{color:var(--ac)}
+#compasso{color:var(--fg)}
+#ant,#prox{font-size:22px;line-height:1;padding:7px 14px}
+#estudo{background:var(--preenchimento);border-radius:12px;padding:clamp(10px,2cqw,22px);gap:16px}
+#estudo .cab{white-space:normal}
+.mapa{height:clamp(52px,12vh,150px);position:relative;flex:none}
+#onda,#intervalo,#buscar{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#intervalo{background:color-mix(in srgb,var(--ac) 16%,transparent);border-inline:2px solid var(--ac)}
+#buscar{opacity:0;cursor:crosshair}
+#atalhos{gap:6px;flex-wrap:wrap}
+#atalhos button{flex:1;background:var(--bg);white-space:nowrap;padding-inline:4px;font-size:clamp(13px,1.8cqw,17px)}
+.arquivos,#extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#extras{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cartao,#extras a{border-radius:11px;border:1px solid var(--linha);padding:8px 12px;background:var(--preenchimento)}
+.cartao img{height:clamp(64px,13dvh,160px);max-width:45%;border-radius:5px;object-fit:contain}
+.cartao a[download]:last-child{padding:9px}
+#extras a{font-size:clamp(13px,1.7cqw,16px)}
+.cartao svg,#extras svg{color:var(--ac);width:18px}
+.cartao:hover,#extras a:hover{border-color:var(--ac)}
+footer{margin-top:auto;padding-bottom:15px;gap:12px}
+#data{white-space:nowrap}
+@container (width<620px){
+ .marca,.topo{font-size:13px;gap:5px}.brand{font-size:15px}
+ #escuta #audios{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #audios button{min-height:35px}
+ .cartao{padding:4px;gap:2px}.cartao a{gap:5px;font-size:14px}.cartao a[download]:last-child{padding:4px}
+ #extras{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:810px){
+ header{padding:8px 0}.tipo{display:none}
+ #painel{gap:10px}.cab{gap:6px}#audios{margin-top:4px}#audios button{min-height:34px}
+ [role=tabpanel]{gap:7px}#estudo{gap:8px}footer{padding-bottom:8px}
+ .laco{gap:5px}.laco :is(button,select){padding-inline:7px}
+}
+@media(max-width:980px){
+ .marca,.topo{gap:5px}.marca .identity{display:none}.laco{gap:5px;padding-inline:3px}#acao{display:none}
+ .laco :is(button,select){font-size:12px;padding:5px 6px}#play{padding:6px 8px}
+ #painel{padding-inline:16px}
+}
+@media(max-width:800px) and (orientation:portrait),(max-width:620px){
+ main{display:flex;flex-direction:column;height:100dvh;gap:6px;padding:0 10px;overflow:auto}
+ #painel{display:contents;container-type:normal}
+ header{order:0;padding:4px 0}#player{order:1;flex:1 0 215px;grid-template-rows:minmax(0,1fr) 40px 38px;height:auto}
+ #player:fullscreen{height:100dvh}#filme{width:min(100%,calc((100cqh - 29px)*1.10))}
+ #quadro{container-type:size}.etiqueta{padding:3px 5px;font-size:11px}
+ .intro{order:2}.tipo{display:none}h1{font-size:22px;margin:0 0 3px}h1 small{font-size:14px}
+ p,footer,.cab,#nota,#selecao{font-size:12px;line-height:1.3}
+ #escuta{order:3}#escuta .cab,.legenda{display:none}#escuta #audios{grid-template-columns:repeat(auto-fit,minmax(19%,1fr));margin:0;gap:4px}
+ #audios button{font-size:12px;min-height:32px;padding:4px 2px}
+ .comandos{gap:7px;padding:1px 8px}.laco{padding:2px 3px 4px}
+ #play,#ampliar{min-height:32px}
+ nav{order:4;gap:24px}nav button{font-size:14px;padding:4px 1px 7px}
+ [role=tabpanel]{order:5;flex:0 0 min(208px,23dvh);min-height:135px;gap:6px}
+ #papel{width:min(100%,calc((100cqh - 42px) * var(--ratio,3.5)))}
+ #ant,#prox,#compasso,.link{padding:4px 10px}
+ #extras,.arquivos{gap:5px}#extras{grid-template-columns:repeat(2,1fr)}
+ .cartao,#extras a{padding:4px 6px;font-size:13px}.cartao img{height:59px}.cartao a{gap:4px}
+ #atalhos button{font-size:11px;min-width:50px}#atalhos{gap:3px}
+ #estudo{padding:9px;gap:7px}#onda,.mapa{height:42px}
+ footer{order:6;margin:0;padding:0 0 6px}
+}
+@media(max-height:600px) and (orientation:portrait){
+ #player{flex-basis:189px}.etiqueta{display:none}
+ #painel [role=tabpanel]{min-height:112px;flex-basis:112px}
+ h1{font-size:20px}h1 small{font-size:13px}
+ .laco{gap:3px}.laco :is(button,select){padding-inline:4px}
+}
+@media(max-height:680px) and (orientation:portrait){.intro p{font-size:11px}#data{display:none}main{gap:4px}[role=tabpanel]{flex-basis:135px}}
+@media(orientation:landscape) and (max-height:500px){#painel{gap:5px}header{padding:2px 0}.tipo,#descricao,footer,#nota{display:none}h1{font-size:20px}#escuta .cab{display:none}#escuta #audios{grid-template-columns:repeat(auto-fit,minmax(17%,1fr))}#audios button{font-size:12px;padding:2px}nav button{padding:3px 0}#player{grid-template-rows:minmax(0,1fr) 44px 38px}#ant,#prox,#compasso,.link{padding:3px 8px}[role=tabpanel]{min-height:125px}#papel{width:min(100%,calc((100cqh - 62px)*var(--ratio,3.5)))}}
+/* Bancos comuns e rolagem sobre o vídeo na edição de piano. */
+:root{--soft:var(--suave);--fill:var(--preenchimento);--line:var(--linha)}
+#player{grid-template-rows:minmax(0,1fr) 54px 45px 30px}
+#player #volumePlayer{background:#121415;color:#faf8f2;--fg:#faf8f2;--ac:#ffda68}
+#remix{justify-content:flex-start;gap:4px;overflow:auto}
+#painel [role=tablist]{gap:clamp(6px,2.6cqw,32px);overflow-x:auto;scrollbar-width:thin}
+#painel [role=tab]{flex:none;white-space:nowrap}
+#edicoesPiano{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0 6px}
+#edicoesPiano button{display:flex;justify-content:center;align-items:center;gap:6px;font-size:clamp(12px,1.8cqw,16px);padding:7px 5px;line-height:1.1}
+#edicoesPiano b{background:var(--linha);border-radius:5px;font:700 13px/1.52 system-ui;width:21px;height:21px;flex-shrink:0}
+#edicoesPiano [aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent)}
+#edicoesPiano [aria-pressed=true] b{background:var(--ac);color:var(--on)}
+#somPiano{font-size:13px;padding:5px 7px;margin-left:auto;color:var(--fg)}
+.piano #quadro{display:flex;flex-direction:column;justify-content:center}
+.piano #rolagem{position:relative;width:100%;flex:1}
+.piano #filme{margin:0;flex:none;width:100%;height:auto;max-height:60%;display:flex;justify-content:center}
+.piano #v{object-fit:contain;max-height:100%}
+.piano #andante{gap:6px}
+.piano #painel{gap:clamp(8px,1.45vh,18px)}
+@container(max-width:625px){.piano #nota{display:none}}
+@media(max-width:800px) and (orientation:portrait),(max-width:620px){
+ #player{grid-template-rows:minmax(0,1fr) 40px 36px 26px}
+ #volumePlayer .controleMix{min-height:23px}
+ .piano #player{flex-basis:min(47dvh,380px)}
+ .piano #escuta .cab{display:flex;justify-content:end}
+ .piano #escuta .cab h2,.piano #nota{display:none}
+ .piano #somPiano{margin:0 0 4px;padding:4px;font-size:12px}
+ .piano #painel .intro p{display:none}
+ #edicoesPiano{margin:4px 0}#edicoesPiano button{font-size:11px;gap:5px;padding:5px 2px}
+ .piano #player:not(:fullscreen) #rolagem{flex:1}
+ .piano #player:not(:fullscreen) #filme{height:55%;width:auto;max-width:100%}
+ #painel nav{gap:12px}
+ #painel nav button{font-size:13px}
+ #painel #remix{min-height:168px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #player{grid-template-rows:minmax(0,1fr) 38px 34px 25px}
+ .piano #painel{gap:4px}
+ .piano #escuta .cab{display:flex}
+ .piano #escuta h2{display:none}#somPiano{padding:3px 6px}
+}
+
+#remix,#volumePlayer{--cinza:var(--soft,var(--suave));--borda:var(--line,var(--linha));--fundo:var(--fill,var(--preenchimento));color:var(--fg);min-width:0}
+#remix{padding:10px 0 6px;max-width:100%;container-type:inline-size}
+.cabMix,.presetsMix{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cabMix h2{display:flex;gap:9px;align-items:center;font-size:17px;margin:0 auto 0 0}
+.cabMix h2 span{color:var(--ac);font-size:.78em;font-weight:500}
+#remix button{font-size:13px;line-height:1.2;min-height:32px;padding:6px 10px;border:1px solid var(--borda);border-radius:9px;background:var(--fundo);font-weight:600}
+#remix button:hover{border-color:var(--ac);color:var(--ac)}
+#remix button[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:transparent}
+#remix .presetsMix button{padding:5px 4px;flex:1;min-height:28px;font-size:12px}
+#bancosMix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+#bancosMix.inativo fieldset{opacity:.62}
+.pistaMix{margin:0;min-width:0;border:1px solid var(--borda);border-radius:12px;padding:9px 12px 10px}
+.pistaMix legend{color:var(--fg);font-size:15px;font-weight:650;padding:0 6px}
+.presetsMix{margin:0 0 6px}
+.controleMix{display:grid;grid-template-columns:minmax(85px,.42fr) minmax(68px,1fr) 49px;align-items:center;gap:8px;min-height:38px;font-size:13px;cursor:pointer;color:var(--fg)}
+.controleMix span{line-height:1.18;font-weight:600}
+.controleMix small{display:block;font-size:11px;color:var(--cinza);font-weight:400}
+.controleMix output{white-space:nowrap;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ac)}
+#remix input[type=range],#volumePlayer input[type=range]{margin:0;min-width:0;width:100%;height:26px;cursor:pointer;accent-color:var(--ac);touch-action:pan-y}
+#mixPrincipal{margin:6px 0}
+#mixPrincipal .controleMix{grid-template-columns:auto 1fr 43px}
+.compMix{color:var(--cinza);font-size:11px;line-height:1.25;display:block;margin-top:8px;min-height:1.2em}
+#receitaMix,#remix .infoMix,#avisoMix{margin:9px 0 0;color:var(--cinza);font-size:13px;line-height:1.4}
+#avisoMix{color:var(--ac)}
+#urlMix{width:100%;background:var(--fundo);border:1px solid var(--borda);color:var(--fg);padding:5px}
+#volumePlayer{padding:0 12px;flex:none}
+#volumePlayer label{min-height:29px;grid-template-columns:auto minmax(30px,1fr) 44px}
+#volumePlayer label span{font-size:12px}
+@container(max-width:500px){.cabMix h2{width:100%}.cabMix button{flex:1 0 auto}#remix button{font-size:12px;padding:6px}}
+@media(max-height:780px) and (min-width:811px){#remix{padding-top:5px}.controleMix{min-height:31px}.controleMix small{font-size:10px}.pistaMix{padding:5px 10px 6px}#mixPrincipal{margin:2px 0}#receitaMix,#remix .infoMix{margin-top:6px;font-size:12px}}
+@media(max-width:520px){#volumePlayer{padding:0 8px}.controleMix{min-height:41px}.pistaMix{padding:10px}}
+
+/* A alça é desenhada na borda do intervalo, nunca acima dos controles. */
+.mapa{position:relative;isolation:isolate}
+.mapa #intervalo,.mapa #faixaLoop{display:none!important}
+.arrastarTrecho{touch-action:none!important;cursor:crosshair;z-index:4}
+.trechoDestacado,.dicaTempo{display:block;position:absolute;pointer-events:none}
+.trechoDestacado{z-index:2;inset:0 auto 0 0;background:color-mix(in srgb,var(--ac) 19%,transparent)}
+.trechoDestacado i{display:block;position:absolute;top:0;bottom:0;width:2px;background:var(--ac);transform:translateX(-50%);transition:box-shadow .14s}
+.trechoDestacado i:first-child{left:0}
+.trechoDestacado i:last-child{left:100%}
+.trechoDestacado.foraEsquerda i:first-child,.trechoDestacado.foraDireita i:last-child{visibility:hidden}
+.trechoDestacado[data-borda=inicio] i:first-child,.trechoDestacado[data-borda=fim] i:last-child{width:4px;box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 28%,transparent)}
+.trechoDestacado i:after{content:'';position:absolute;top:40%;left:50%;transform:translateX(-50%);height:21%;width:8px;background:inherit;border-radius:6px}
+.dicaTempo{left:0;top:1px;z-index:5;background:var(--bg);color:var(--fg);border-radius:5px;font-size:12px;padding:3px 6px;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.mapa .soloTrecho{position:absolute;left:1%;top:2px;z-index:5;border-left:2px solid var(--ac);padding:0 6px 1px;color:var(--ac);background:var(--bg);font-size:11px;text-decoration:none;border-radius:0 4px 4px 0}
+.mapa .soloTrecho:hover{text-decoration:underline}
+.comandosTrecho,.tomEstudo,.limitesTrecho,.limitesTrecho label{display:flex;align-items:center;gap:6px}
+.comandosTrecho{margin-left:auto;flex-shrink:0}
+.tomEstudo{font-size:13px;white-space:nowrap;gap:4px;color:var(--soft)}
+#tomOriginal{margin:0;width:15px;height:15px;accent-color:var(--ac)}
+#velocidadeTrecho{font-size:13px;min-height:30px;height:auto;padding:5px 6px;color:var(--ac);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.limitesTrecho{font-size:13px;flex-wrap:wrap;color:var(--soft);margin:2px 0;line-height:1.1}
+.limitesTrecho label input{width:89px;max-width:100%;padding:5px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);font:600 13px/1.25 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;text-align:center;cursor:text}
+.limitesTrecho label input:invalid{border-color:#ff7464}
+.limitesTrecho output{font-size:12px!important;flex:1 1 90px;white-space:normal;text-align:right}
+#apagarTrecho{padding:2px 8px;line-height:1;font-size:19px;min-height:27px}
+#recorte>div:first-child,.mapa~.cab,#estudo>.cab{flex-wrap:wrap}
+#recorte .escolher{grid-template-columns:minmax(0,1fr) auto}
+#ritmo,#soloPauta,#solo{display:none!important}
+#recorte .tempos{display:none}
+#volumePlayer{background:#111314;--fg:#faf8f2;--ac:#ffda68}
+@media(max-width:560px){
+ .limitesTrecho output{display:none}
+ .limitesTrecho,.limitesTrecho label{font-size:12px;gap:4px}
+ .limitesTrecho label input{width:73px;padding:4px 2px;font-size:12px}
+ .tomEstudo{font-size:12px}
+ .comandosTrecho{gap:4px}
+ #recorte h2,#estudo>.cab h2{font-size:14px}
+}
+@media(max-width:365px){.limitesTrecho>span{display:none}.limitesTrecho label{font-size:11px}.limitesTrecho label input{width:65px;padding-inline:1px}#apagarTrecho{padding:2px 4px}.tomEstudo{font-size:11px}}
+</style>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<symbol viewBox="0 0 24 24" id="baixar"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<main>
+<section id="player" aria-label="Reprodutor">
+ <div id="quadro">
+  <section id="rolagem" aria-label="Partitura rolando" hidden><div class="andante" id="andante"></div></section>
+  <div id="filme" hidden>
+    <video preload="auto" id="v" muted playsinline aria-label="Piano elétrico de Marcin Grochowina"></video>
+  </div>
+ </div>
+ <div class="comandos">
+  <button id="play" aria-label="Reproduzir"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="simbolo" fill="currentColor" d="M6 3L21 12L6 21Z"/></svg><span id="acao">Reproduzir</span></button>
+  <time id="agora">0:00</time><input aria-label="Posição na gravação" id="posicao" type="range" min="0" step=".01" value="0"><time id="fim"></time>
+  <button id="ampliar" aria-label="Tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+ </div>
+ <div class="laco">
+  <select id="rate" aria-label="Velocidade sem mudar o tom"><option value=".25">0,25×</option><option value=".4">0,4×</option><option value=".5">0,5×</option><option value=".6">0,6×</option><option value=".75">0,75×</option><option value=".85">0,85×</option><option value="1" selected>1×</option></select>
+  <button id="loop" aria-pressed="false" title="Repetir compasso">↻ Compasso</button><button id="inicio" aria-pressed="false">[ Início</button><button id="termino" aria-pressed="false">Fim ]</button><button id="limpar" aria-label="Limpar trecho" disabled>×</button>
+ </div>
+<div id="volumePlayer"></div>
+</section>
+<div id="painel">
+<header><div class="marca"><a class="brand" href="https://procuromusicos.org/"><svg class="mark" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8.6 3.2 L19 5 V8 L8.6 6.2 Z"/>
+        <rect x="7.4" y="4" width="1.3" height="13"/>
+        <rect x="17.7" y="6" width="1.3" height="11.5"/>
+        <ellipse cx="5.7" cy="17.4" rx="2.7" ry="2.1"/>
+        <ellipse cx="16" cy="18.5" rx="2.7" ry="2.1"/>
+      </svg><span class="identity"><strong>procuromusicos.org</strong></span></a><span>/</span><a href="../">transcrições</a></div><div class="topo"><span class="versao" title="Três leituras sincronizadas e comparação de áudio">v0.1.0</span><a class="versao" data-conta href="/entrar/">Entrar</a><button id="tema" aria-label="Tema claro">☀</button></div></header>
+<section class="intro"><p class="tipo">Piano elétrico · Stevie Wonder</p><h1>Isn’t She Lovely <small>por Marcin Grochowina</small></h1><p id="descricao">12/8 · Seis acréscimos, duas retiradas e um baixo prolongado. As três notas em laranja pedem revisão.</p></section>
+<section id="escuta" aria-label="Escolha a gravação"><div class="cab"><h2>Ouvir</h2><span id="nota"></span></div><div id="audios"></div></section>
+<nav role="tablist" aria-label="Transcrição"><button role="tab" aria-controls="partitura" id="tab-partitura" aria-selected="true">Partitura</button><button role="tab" aria-controls="estudo" id="tab-estudo" aria-selected="false" tabindex="-1">Estudo</button><button role="tab" id="aba-remix" aria-controls="remix" aria-selected="false" tabindex="-1">Remix</button><button role="tab" aria-controls="arquivos" id="tab-arquivos" aria-selected="false" tabindex="-1">Arquivos</button></nav>
+<section id="partitura" role="tabpanel" aria-labelledby="tab-partitura">
+ <div class="cab">
+   <div><button id="ant" aria-label="Linha anterior">‹</button><select id="compasso" aria-label="Ir ao compasso"></select><button id="prox" aria-label="Próxima linha">›</button></div>
+   <a class="link" target="_blank" rel="noopener" href="revisada/partitura.pdf">PDF ↗</a>
+ </div>
+ <button id="papel" aria-label="Partitura aberta. Toque em uma nota para ir ao trecho"><img id="linha" alt="Linha da partitura"><i id="agulha"></i></button>
+ <div class="cab legenda"><span id="trecho"></span><span id="pag"></span></div>
+</section>
+<section id="estudo" role="tabpanel" aria-labelledby="tab-estudo" hidden>
+ <div class="cab"><h2>Trecho para repetir</h2><output id="selecao">Marque o início e o fim</output></div>
+ <div class="mapa"><canvas id="onda" width="1800" height="120" aria-hidden="true"></canvas><span id="intervalo" hidden></span><i id="tempo"></i><input type="range" min="0" value="0" step=".01" id="buscar" aria-label="Posição no trecho de estudo"></div>
+ <div id="atalhos"></div>
+ <p id="explica"></p>
+</section>
+<section id="remix" role="tabpanel" aria-labelledby="aba-remix" data-zone="remix" hidden>
+ <div class="cabMix">
+  <h2>Remix <span id="estadoMix">Neutro</span></h2>
+  <button id="bypassMix" aria-pressed="false">Ouvir sem ajustes</button>
+  <button id="zerarMix">Zerar</button>
+  <button id="linkMix">Copiar link</button>
+ </div>
+ <div id="mixPrincipal"></div>
+ <div id="bancosMix"></div>
+ <p id="receitaMix"></p>
+ <p class="infoMix">Os ajustes valem para a sua escuta e ficam no link. O volume e o limitador de picos continuam ativos ao ouvir sem ajustes. Os arquivos para baixar conservam o som de origem.</p>
+ <output id="avisoMix" role="status"></output><input id="urlMix" readonly hidden aria-label="Link com o remix">
+</section>
+
+<section id="arquivos" role="tabpanel" aria-labelledby="tab-arquivos" hidden>
+ <div class="arquivos">
+  <div class="cartao"><a target="_blank" rel="noopener" href="revisada/partitura.pdf"><img src="capa.jpg" alt=""><strong>PDF ↗</strong></a><a href="revisada/partitura.pdf" download aria-label="Baixar PDF"><svg><use href="#baixar"/></svg></a></div>
+  <div class="cartao"><a href="revisada/partitura.mscz" download><img src="revisada/miniatura.jpg" alt=""><strong>MSCZ</strong></a><a href="revisada/partitura.mscz" download aria-label="Baixar MSCZ"><svg><use href="#baixar"/></svg></a></div>
+ </div>
+ <div id="extras"></div>
+</section>
+<footer><span id="status" role="status"></span><span id="data"></span></footer>
+</div>
+</main>
+<script id="config" type="application/json">{"id":"marcin","revisao":"0.1.0","titulo":"Isn’t She Lovely","credito":"por Marcin Grochowina","tipo":"Piano elétrico · Stevie Wonder","descricao":"12/8 · Seis acréscimos, duas retiradas e um baixo prolongado. As três notas em laranja pedem revisão.","explicacao":"A entrada é aos 5,36 s. As edições B e C usam 12/8, com um compasso em 15/8. Na revisão, escolha o MIDI tocado para ouvir o fraseado, ou MuseScore para ouvir as durações escritas.","duracao":211.813,"data":"26/08/2011","onda":[1,1,1,1,2,1,1,1,1,58,72,72,56,79,81,70,69,70,87,83,68,86,79,110,76,65,68,77,79,88,81,74,68,72,79,72,76,70,61,58,80,77,76,63,60,66,60,73,75,81,75,57,70,77,88,80,71,105,59,75,96,78,65,77,69,67,67,66,84,87,83,69,74,83,68,78,82,77,76,73,77,81,73,84,87,74,106,77,69,70,56,53,86,91,75,80,91,80,87,97,86,72,84,78,70,77,72,80,84,78,77,71,86,74,61,86,73,69,64,63,70,79,81,93,71,101,87,94,88,87,99,93,91,83,67,86,100,77,106,110,68,77,79,61,68,102,88,74,81,57,101,90,79,81,91,100,93,89,98,90,72,92,98,63,75,108,67,107,95,86,89,51,95,79,101,96,74,118,86,107,93,111,92,90,87,81,93,55,85,79,48,82,70,59,47,47,49,47,45,56,50,66,54,44,54,69,70,93,54,52,72,59,53,73,63,68,87,95,100,63,77,73,81,63,72,74,90,88,83,70,73,105,83,72,100,83,112,89,103,85,65,90,106,97,88,83,68,65,50,63,57,50,73,60,71,85,68,95,67,78,79,66,72,76,71,78,82,85,99,95,83,62,79,68,67,60,81,70,64,68,54,64,50,63,60,57,61,70,84,70,83,58,65,73,77,63,90,61,59,62,61,80,104,85,74,81,70,74,65,88,77,81,81,62,55,85,71,71,85,83,66,66,91,45,47,73,41,68,78,90,87,71,74,77,61,73,74,67,60,41,38,37,36,35,48,61,52,59,64,60,55,63,57,30,7,1,1,1,1,1],"video":"camera.mp4","opcoes":{"local":{"titulo":"Leitura local","descricao":"4/4 · 110 compassos, incluindo a espera. O tom ferrugem indica leituras incertas.","tempos":[0.0,1.787,3.573,5.36,7.28,9.2,11.12,13.04,14.96,16.88,18.8,20.72,22.64,24.56,26.48,28.4,30.32,32.24,34.16,36.08,38.0,39.92,41.84,43.76,45.68,47.6,49.52,51.44,53.36,55.28,57.2,59.12,61.04,62.96,64.88,66.8,68.72,70.64,72.56,74.48,76.4,78.32,80.24,82.16,84.08,86.0,87.92,90.32,92.24,94.16,96.08,98.0,99.92,101.84,103.76,105.68,107.6,109.52,111.44,113.36,115.28,117.2,119.12,121.04,122.96,124.88,126.8,128.72,130.64,132.56,134.48,136.4,138.32,140.24,142.16,144.08,146.0,147.92,149.84,151.76,153.68,155.6,157.52,159.44,161.36,163.28,165.2,167.12,169.04,170.96,172.88,174.8,176.72,178.64,180.56,182.48,184.4,186.32,188.24,190.16,192.08,194.0,195.92,197.84,199.76,201.68,203.6,205.52,207.44,209.36,211.813],"linhas":[{"imagem":"local/linha-01.png","w":1634,"h":331,"pag":1,"de":0,"ate":5,"pontos":[[0.0,0.130038],[1.787,0.178425],[3.573,0.226822],[5.36,0.277544],[5.84,0.305066],[6.16,0.331436],[6.32,0.351206],[6.48,0.372373],[6.64,0.393539],[6.8,0.414706],[6.96,0.440784],[7.12,0.463824],[7.28,0.50132],[7.76,0.524766],[7.92,0.542914],[8.08,0.568494],[8.24,0.588265],[8.4,0.609431],[8.56,0.630597],[8.72,0.651764],[8.88,0.670604],[9.04,0.696092],[9.2,0.725349],[9.68,0.755421],[9.84,0.77101],[10.0,0.797754],[10.16,0.816369],[10.24,0.831285],[10.32,0.847247],[10.4,0.864082],[10.48,0.8786],[10.56,0.890129],[10.64,0.912702],[10.8,0.942036],[10.96,0.952431],[11.12,0.969057]]},{"imagem":"local/linha-02.png","w":1634,"h":346,"pag":1,"de":6,"ate":9,"pontos":[[11.12,0.081515],[11.6,0.108874],[11.92,0.135098],[12.08,0.152422],[12.24,0.173468],[12.4,0.203497],[12.56,0.220447],[12.72,0.251496],[12.88,0.271569],[13.04,0.300177],[13.52,0.327536],[13.84,0.35376],[14.0,0.373411],[14.16,0.394457],[14.32,0.415503],[14.48,0.436549],[14.64,0.462628],[14.8,0.489898],[14.96,0.530196],[15.44,0.553479],[15.6,0.571508],[15.76,0.596968],[15.92,0.616618],[16.08,0.637664],[16.24,0.658711],[16.4,0.679757],[16.56,0.698477],[16.72,0.723845],[16.88,0.75604],[17.36,0.780332],[17.68,0.809399],[17.76,0.829208],[17.84,0.847047],[18.0,0.868093],[18.16,0.892198],[18.32,0.911558],[18.48,0.932604],[18.64,0.953651],[18.8,0.969057]]},{"imagem":"local/linha-03.png","w":1634,"h":318,"pag":1,"de":10,"ate":12,"pontos":[[18.8,0.081515],[18.96,0.108994],[19.12,0.133455],[19.28,0.163959],[19.6,0.198946],[19.76,0.238474],[19.92,0.253995],[20.08,0.285896],[20.24,0.317118],[20.4,0.340853],[20.56,0.369495],[20.72,0.4045],[21.2,0.440229],[21.52,0.474052],[21.68,0.500134],[21.84,0.527613],[22.0,0.5551],[22.16,0.585138],[22.32,0.610057],[22.48,0.641611],[22.64,0.685428],[23.12,0.719491],[23.24,0.739715],[23.36,0.755544],[23.48,0.78594],[23.6,0.814948],[23.76,0.83496],[23.92,0.867325],[24.08,0.892253],[24.24,0.922777],[24.4,0.949205],[24.56,0.969057]]},{"imagem":"local/linha-04.png","w":1634,"h":322,"pag":1,"de":13,"ate":15,"pontos":[[24.56,0.081515],[25.04,0.118172],[25.2,0.143121],[25.28,0.162939],[25.36,0.184079],[25.44,0.198976],[25.52,0.214681],[25.68,0.240321],[25.84,0.270155],[26.0,0.292544],[26.16,0.317493],[26.32,0.342441],[26.48,0.377476],[26.6,0.403187],[26.72,0.421045],[26.96,0.455771],[27.12,0.474163],[27.28,0.499111],[27.44,0.532245],[27.52,0.547536],[27.68,0.570412],[27.76,0.596043],[27.84,0.612693],[27.92,0.639412],[28.08,0.662281],[28.24,0.682794],[28.4,0.720838],[28.88,0.757503],[29.2,0.786946],[29.28,0.805274],[29.36,0.828043],[29.52,0.849946],[29.68,0.874894],[29.84,0.899843],[30.0,0.924791],[30.16,0.953237],[30.32,0.969057]]},{"imagem":"local/linha-05.png","w":1634,"h":340,"pag":1,"de":16,"ate":19,"pontos":[[30.32,0.084074],[30.48,0.098635],[30.64,0.119463],[30.8,0.156755],[31.28,0.179263],[31.44,0.194514],[31.6,0.223613],[31.76,0.239534],[31.88,0.255923],[32.12,0.283679],[32.24,0.311567],[32.72,0.335415],[33.04,0.364066],[33.2,0.38644],[33.36,0.400341],[33.52,0.426055],[33.68,0.4442],[33.84,0.464337],[34.0,0.484474],[34.16,0.514688],[34.64,0.542268],[34.8,0.557992],[34.96,0.582542],[35.12,0.603843],[35.28,0.618403],[35.44,0.644117],[35.6,0.662893],[35.72,0.680495],[35.84,0.691592],[35.96,0.710392],[36.08,0.744168],[36.2,0.762615],[36.56,0.786444],[36.72,0.802168],[36.88,0.826719],[37.04,0.854766],[37.36,0.879186],[37.44,0.891367],[37.52,0.91076],[37.68,0.930898],[37.84,0.952431],[38.0,0.969057]]},{"imagem":"local/linha-06.png","w":1634,"h":307,"pag":1,"de":20,"ate":23,"pontos":[[38.0,0.089013],[38.48,0.116347],[38.64,0.133648],[38.8,0.159558],[38.96,0.178022],[39.12,0.203953],[39.28,0.22605],[39.44,0.248314],[39.6,0.269105],[39.76,0.296432],[39.92,0.32504],[40.24,0.348888],[40.4,0.373411],[40.56,0.39258],[40.72,0.420344],[40.88,0.442531],[41.04,0.459141],[41.2,0.48575],[41.36,0.503523],[41.52,0.528728],[41.6,0.545201],[41.68,0.566335],[41.76,0.58307],[41.84,0.616558],[42.32,0.643074],[42.64,0.678218],[42.8,0.693771],[43.12,0.722513],[43.28,0.744045],[43.44,0.764328],[43.6,0.783498],[43.76,0.821855],[44.24,0.845304],[44.56,0.875209],[44.72,0.896009],[45.2,0.924851],[45.52,0.956753],[45.68,0.969057]]},{"imagem":"local/linha-07.png","w":1634,"h":389,"pag":2,"de":24,"ate":27,"pontos":[[45.68,0.081515],[46.0,0.103386],[46.16,0.127501],[46.48,0.153786],[46.64,0.175497],[47.0,0.196761],[47.12,0.223009],[47.28,0.242827],[47.44,0.260899],[47.6,0.2951],[48.08,0.322519],[48.24,0.343616],[48.4,0.364706],[48.56,0.385803],[48.72,0.404575],[48.88,0.425664],[49.04,0.446761],[49.2,0.467859],[49.36,0.491275],[49.52,0.52245],[50.0,0.546281],[50.32,0.577325],[50.48,0.602752],[50.6,0.622345],[50.84,0.645467],[50.96,0.663959],[51.04,0.679768],[51.12,0.697388],[51.28,0.72201],[51.36,0.73994],[51.44,0.77215],[51.92,0.797242],[52.24,0.825861],[52.4,0.843228],[52.56,0.866652],[52.72,0.88775],[52.88,0.910235],[53.04,0.92692],[53.2,0.957669],[53.36,0.969057]]},{"imagem":"local/linha-08.png","w":1634,"h":337,"pag":2,"de":28,"ate":30,"pontos":[[53.36,0.084074],[53.52,0.10376],[53.68,0.12834],[53.84,0.161463],[54.16,0.181916],[54.32,0.210231],[54.48,0.231067],[54.64,0.255638],[54.8,0.280218],[54.92,0.306805],[55.04,0.320445],[55.16,0.339897],[55.28,0.379673],[55.76,0.407876],[55.92,0.431757],[56.08,0.46075],[56.24,0.485829],[56.36,0.507842],[56.48,0.527744],[56.6,0.554014],[56.72,0.576964],[56.84,0.596578],[56.96,0.622791],[57.08,0.642461],[57.2,0.696347],[57.68,0.717027],[57.84,0.741607],[58.0,0.766178],[58.16,0.790758],[58.32,0.818854],[58.4,0.836415],[58.48,0.856984],[58.56,0.877808],[58.64,0.897949],[58.8,0.928957],[58.96,0.9471],[59.12,0.969057]]},{"imagem":"local/linha-09.png","w":1634,"h":335,"pag":2,"de":31,"ate":34,"pontos":[[59.12,0.083419],[59.6,0.106984],[59.76,0.127674],[59.92,0.153468],[60.08,0.171127],[60.24,0.192508],[60.4,0.213888],[60.56,0.237596],[60.72,0.260972],[60.88,0.278031],[61.04,0.311824],[61.52,0.339611],[61.68,0.358665],[61.84,0.380046],[62.0,0.405758],[62.32,0.426659],[62.48,0.448039],[62.64,0.46942],[62.8,0.490801],[62.96,0.522267],[63.44,0.558037],[63.68,0.573614],[63.8,0.59358],[63.92,0.62106],[64.04,0.633631],[64.16,0.653597],[64.28,0.673554],[64.4,0.69352],[64.56,0.718644],[64.72,0.740025],[64.88,0.767748],[65.2,0.798364],[65.36,0.81436],[65.68,0.839583],[65.76,0.857705],[65.84,0.878153],[66.16,0.906452],[66.32,0.925803],[66.64,0.953594],[66.8,0.969057]]},{"imagem":"local/linha-10.png","w":1634,"h":324,"pag":2,"de":35,"ate":37,"pontos":[[66.8,0.08277],[66.88,0.099214],[67.2,0.130677],[67.28,0.151875],[67.36,0.169483],[67.52,0.191038],[67.6,0.214532],[67.68,0.227372],[67.76,0.242653],[68.08,0.274774],[68.24,0.297696],[68.32,0.319591],[68.48,0.343227],[68.56,0.358292],[68.72,0.405665],[69.04,0.429225],[69.2,0.453517],[69.36,0.471568],[69.52,0.499618],[69.68,0.523753],[69.84,0.54739],[70.0,0.570432],[70.16,0.595909],[70.32,0.61336],[70.48,0.645154],[70.64,0.675149],[70.8,0.697381],[70.96,0.718691],[71.12,0.747712],[71.28,0.768282],[71.44,0.79191],[71.6,0.812528],[71.76,0.841733],[71.92,0.859793],[72.08,0.890668],[72.2,0.906432],[72.32,0.930563],[72.44,0.95263],[72.56,0.969057]]},{"imagem":"local/linha-11.png","w":1634,"h":333,"pag":2,"de":38,"ate":41,"pontos":[[72.56,0.089013],[72.88,0.110069],[73.04,0.135488],[73.2,0.153196],[73.36,0.173717],[73.52,0.191447],[73.68,0.210572],[73.84,0.233669],[74.0,0.252299],[74.16,0.268865],[74.32,0.293708],[74.48,0.32173],[74.8,0.341285],[74.96,0.363428],[75.28,0.387388],[75.44,0.407127],[75.56,0.420638],[75.8,0.44171],[75.92,0.461892],[76.16,0.484352],[76.28,0.500812],[76.4,0.531887],[76.48,0.546841],[76.64,0.565966],[76.72,0.583571],[76.88,0.603196],[77.2,0.625261],[77.36,0.646057],[77.52,0.661122],[77.68,0.684661],[77.84,0.702381],[78.16,0.72635],[78.32,0.761253],[78.48,0.779397],[78.8,0.801961],[78.96,0.821086],[79.12,0.840212],[79.28,0.859328],[79.44,0.876127],[79.6,0.895252],[79.76,0.914377],[79.92,0.933502],[80.08,0.954954],[80.24,0.969057]]},{"imagem":"local/linha-12.png","w":1634,"h":353,"pag":2,"de":42,"ate":45,"pontos":[[80.24,0.081515],[80.72,0.109817],[81.2,0.136912],[81.52,0.160776],[81.68,0.176748],[81.84,0.197739],[82.0,0.222934],[82.16,0.256673],[82.32,0.272096],[82.4,0.289309],[82.48,0.306513],[82.64,0.330544],[82.8,0.346439],[82.96,0.371161],[83.12,0.38647],[83.44,0.417095],[83.6,0.430741],[83.92,0.465773],[84.08,0.488451],[84.4,0.518568],[84.56,0.536704],[84.88,0.565806],[85.04,0.591024],[85.2,0.603618],[85.36,0.629503],[85.52,0.644235],[85.76,0.67476],[85.88,0.686255],[86.0,0.716303],[86.08,0.733262],[86.24,0.757306],[86.32,0.77508],[86.4,0.785523],[86.48,0.800732],[86.64,0.82035],[86.8,0.845072],[86.96,0.863985],[87.44,0.892287],[87.6,0.907666],[87.76,0.937048],[87.92,0.969057]]},{"imagem":"local/linha-13.png","w":1634,"h":373,"pag":3,"de":46,"ate":47,"pontos":[[87.92,0.093511],[88.24,0.131124],[88.4,0.157779],[88.64,0.181576],[88.76,0.19695],[88.88,0.22057],[89.2,0.258691],[89.36,0.285346],[89.44,0.302542],[89.52,0.325132],[89.6,0.347722],[89.76,0.377911],[89.84,0.401206],[90.0,0.423631],[90.08,0.446221],[90.16,0.472564],[90.24,0.494703],[90.32,0.545021],[90.48,0.567263],[90.64,0.602591],[90.8,0.624591],[90.88,0.648119],[90.96,0.665787],[91.12,0.696856],[91.28,0.722124],[91.36,0.742388],[91.52,0.772568],[91.6,0.791633],[91.68,0.814477],[91.76,0.841707],[91.84,0.859665],[91.92,0.885746],[92.0,0.90928],[92.08,0.929508],[92.16,0.949772],[92.24,0.969057]]},{"imagem":"local/linha-14.png","w":1634,"h":298,"pag":3,"de":48,"ate":50,"pontos":[[92.24,0.091572],[92.4,0.105041],[92.56,0.132568],[92.72,0.150698],[93.04,0.184126],[93.2,0.207248],[93.36,0.224784],[93.52,0.256055],[93.68,0.278606],[93.84,0.302396],[94.0,0.321195],[94.16,0.354394],[94.48,0.38539],[94.64,0.405043],[94.72,0.424377],[94.88,0.447744],[94.96,0.471973],[95.12,0.492527],[95.28,0.515649],[95.44,0.541829],[95.52,0.558856],[95.6,0.576118],[95.72,0.600187],[95.84,0.619283],[95.96,0.641123],[96.08,0.676256],[96.24,0.694956],[96.4,0.723645],[96.56,0.741882],[96.88,0.775711],[97.04,0.803207],[97.2,0.830711],[97.28,0.847993],[97.36,0.863837],[97.44,0.886718],[97.52,0.90534],[97.68,0.928462],[97.84,0.951575],[98.0,0.969057]]},{"imagem":"local/linha-15.png","w":1634,"h":264,"pag":3,"de":51,"ate":53,"pontos":[[98.0,0.079189],[98.32,0.111273],[98.48,0.13159],[98.96,0.163087],[99.04,0.19108],[99.2,0.208816],[99.28,0.234325],[99.44,0.258365],[99.52,0.275666],[99.6,0.284673],[99.68,0.299706],[99.76,0.321492],[99.84,0.33837],[99.92,0.403024],[100.08,0.413017],[100.24,0.442633],[100.4,0.468353],[100.56,0.488153],[100.72,0.516432],[100.88,0.539738],[101.0,0.556604],[101.12,0.587932],[101.24,0.601492],[101.36,0.626001],[101.52,0.647022],[101.68,0.677147],[101.84,0.70587],[102.08,0.732353],[102.32,0.758837],[102.56,0.788837],[102.68,0.80801],[102.8,0.836757],[103.12,0.858563],[103.28,0.886346],[103.4,0.905038],[103.52,0.927482],[103.64,0.95018],[103.76,0.969057]]},{"imagem":"local/linha-16.png","w":1634,"h":341,"pag":3,"de":54,"ate":56,"pontos":[[103.76,0.088828],[103.92,0.103789],[104.08,0.128185],[104.24,0.15189],[104.56,0.185251],[104.72,0.207144],[104.8,0.223902],[104.88,0.243734],[104.96,0.26382],[105.04,0.288416],[105.12,0.306515],[105.2,0.326601],[105.52,0.359708],[105.68,0.38835],[106.16,0.419165],[106.32,0.440535],[106.64,0.470838],[106.72,0.490923],[106.88,0.516982],[106.96,0.532388],[107.12,0.556084],[107.28,0.579789],[107.44,0.603494],[107.6,0.640998],[107.76,0.66029],[107.92,0.690071],[108.08,0.713776],[108.24,0.732087],[108.4,0.755784],[108.56,0.784883],[108.72,0.803194],[108.88,0.826899],[109.04,0.850849],[109.12,0.87587],[109.2,0.894519],[109.28,0.911115],[109.36,0.937821],[109.44,0.951286],[109.52,0.969057]]},{"imagem":"local/linha-17.png","w":1634,"h":319,"pag":3,"de":57,"ate":59,"pontos":[[109.52,0.085989],[109.68,0.104587],[109.84,0.133674],[110.0,0.153944],[110.24,0.185565],[110.36,0.208159],[110.48,0.235171],[110.56,0.252113],[110.72,0.277246],[110.8,0.294665],[110.88,0.318974],[110.96,0.336238],[111.12,0.360921],[111.28,0.389348],[111.44,0.423536],[111.6,0.445038],[111.76,0.475544],[111.92,0.499776],[112.08,0.524266],[112.24,0.549132],[112.4,0.57076],[112.88,0.605263],[112.96,0.620166],[113.2,0.645597],[113.28,0.668933],[113.36,0.69998],[113.68,0.729097],[113.84,0.755034],[113.96,0.773798],[114.2,0.80642],[114.32,0.827047],[114.48,0.85173],[114.64,0.876404],[114.8,0.902482],[115.04,0.926201],[115.16,0.953736],[115.28,0.969057]]},{"imagem":"local/linha-18.png","w":1634,"h":319,"pag":3,"de":60,"ate":62,"pontos":[[115.28,0.081515],[115.44,0.098151],[115.76,0.125615],[115.84,0.142759],[115.92,0.159903],[116.0,0.174974],[116.08,0.19675],[116.16,0.209262],[116.24,0.228479],[116.32,0.245623],[116.4,0.260441],[116.48,0.277839],[116.56,0.297055],[116.64,0.3142],[116.72,0.331344],[116.8,0.353614],[116.88,0.383496],[116.96,0.400569],[117.04,0.41882],[117.12,0.432319],[117.2,0.464465],[117.44,0.484429],[117.68,0.509037],[117.84,0.526942],[117.92,0.544086],[118.0,0.561484],[118.08,0.581955],[118.16,0.600896],[118.32,0.616714],[118.48,0.64135],[118.64,0.657859],[118.8,0.678091],[118.96,0.698322],[119.12,0.735634],[119.28,0.755414],[119.44,0.772345],[119.6,0.794903],[119.92,0.820175],[120.08,0.84142],[120.16,0.855475],[120.24,0.861698],[120.32,0.882113],[120.4,0.895732],[120.48,0.914734],[120.56,0.933656],[120.88,0.951448],[121.04,0.969057]]},{"imagem":"local/linha-19.png","w":1634,"h":292,"pag":3,"de":63,"ate":65,"pontos":[[121.04,0.089703],[121.12,0.100775],[121.28,0.123816],[121.36,0.148278],[121.44,0.17421],[121.52,0.193362],[121.64,0.211312],[121.76,0.236059],[121.88,0.253623],[122.0,0.2749],[122.48,0.306858],[122.8,0.330736],[122.96,0.366627],[123.28,0.398662],[123.44,0.420149],[123.6,0.443974],[123.76,0.462448],[123.92,0.485235],[124.4,0.518039],[124.76,0.546856],[124.88,0.573897],[125.04,0.596938],[125.12,0.616007],[125.2,0.635321],[125.28,0.658378],[125.36,0.677594],[125.44,0.693271],[125.52,0.712585],[125.6,0.731899],[125.68,0.746878],[125.76,0.766136],[125.84,0.781924],[126.0,0.80472],[126.08,0.824034],[126.16,0.848359],[126.24,0.863705],[126.32,0.886509],[126.44,0.904043],[126.56,0.941021],[126.68,0.951286],[126.8,0.969057]]},{"imagem":"local/linha-20.png","w":1634,"h":359,"pag":4,"de":66,"ate":67,"pontos":[[126.8,0.081515],[126.96,0.110441],[127.04,0.136933],[127.12,0.163417],[127.2,0.190163],[127.28,0.216401],[127.6,0.258165],[127.76,0.286867],[128.08,0.321418],[128.24,0.355006],[128.56,0.394443],[128.72,0.434477],[128.8,0.456697],[128.88,0.473014],[128.96,0.499506],[129.04,0.52599],[129.12,0.552736],[129.2,0.578974],[129.28,0.605458],[129.36,0.634277],[129.44,0.66076],[129.52,0.68518],[129.6,0.711418],[129.68,0.740229],[129.76,0.764394],[129.84,0.778302],[129.92,0.80036],[130.0,0.833147],[130.08,0.855409],[130.16,0.882739],[130.28,0.91394],[130.52,0.948558],[130.64,0.969057]]},{"imagem":"local/linha-21.png","w":1634,"h":302,"pag":4,"de":68,"ate":70,"pontos":[[130.64,0.079442],[130.72,0.101861],[130.88,0.117521],[130.96,0.145506],[131.04,0.153624],[131.12,0.170006],[131.2,0.195926],[131.28,0.208522],[131.36,0.234592],[131.44,0.241026],[131.52,0.25578],[131.6,0.274688],[131.68,0.291515],[131.76,0.306015],[131.84,0.322842],[131.92,0.339931],[132.0,0.356504],[132.08,0.378076],[132.16,0.39213],[132.24,0.408957],[132.32,0.433282],[132.48,0.452487],[132.56,0.482624],[132.68,0.506398],[132.8,0.5197],[132.92,0.537988],[133.04,0.556784],[133.12,0.58245],[133.28,0.604405],[133.36,0.617002],[133.52,0.636856],[133.68,0.656719],[133.84,0.676573],[134.0,0.696436],[134.32,0.723589],[134.48,0.762344],[134.8,0.785175],[134.96,0.807873],[135.12,0.82117],[135.28,0.843359],[135.44,0.860887],[135.6,0.880749],[135.76,0.904834],[135.92,0.924928],[136.08,0.940792],[136.24,0.95683],[136.4,0.969057]]},{"imagem":"local/linha-22.png","w":1634,"h":323,"pag":4,"de":71,"ate":73,"pontos":[[136.4,0.079189],[136.52,0.098597],[136.64,0.118005],[136.76,0.137413],[136.88,0.15683],[137.2,0.181358],[137.36,0.202401],[137.44,0.223353],[137.52,0.238791],[137.6,0.259734],[137.68,0.27518],[137.76,0.296123],[137.84,0.315571],[138.16,0.339592],[138.32,0.369617],[138.44,0.389279],[138.56,0.408434],[138.68,0.427851],[138.8,0.447259],[139.04,0.470158],[139.16,0.489575],[139.28,0.509237],[139.36,0.526599],[139.44,0.544223],[139.52,0.562092],[139.6,0.583036],[139.68,0.598482],[139.76,0.620074],[139.84,0.633468],[139.92,0.648093],[140.0,0.668511],[140.08,0.69332],[140.16,0.710051],[140.24,0.74532],[140.56,0.768185],[140.72,0.787579],[140.88,0.806041],[141.04,0.82683],[141.2,0.849954],[141.36,0.868417],[141.52,0.889206],[141.68,0.909995],[141.84,0.930784],[142.0,0.951573],[142.16,0.969057]]},{"imagem":"local/linha-23.png","w":1634,"h":331,"pag":4,"de":74,"ate":77,"pontos":[[142.16,0.079189],[142.48,0.106217],[142.64,0.13019],[142.8,0.142674],[142.96,0.166822],[143.12,0.182842],[143.28,0.201885],[143.44,0.227205],[143.6,0.252624],[143.92,0.279047],[144.0,0.293265],[144.08,0.324688],[144.4,0.345647],[144.56,0.365389],[144.72,0.385123],[144.88,0.404858],[145.04,0.428344],[145.2,0.447627],[145.36,0.464077],[145.52,0.483811],[145.68,0.503545],[145.84,0.523288],[146.0,0.561847],[146.32,0.580818],[146.4,0.602327],[146.48,0.623631],[146.8,0.646832],[146.96,0.669594],[147.08,0.695329],[147.32,0.716112],[147.44,0.734534],[147.76,0.760386],[147.92,0.791567],[148.24,0.817419],[148.4,0.835563],[148.72,0.85583],[148.88,0.876264],[149.2,0.903271],[149.36,0.924685],[149.68,0.957091],[149.84,0.969057]]},{"imagem":"local/linha-24.png","w":1634,"h":323,"pag":4,"de":78,"ate":80,"pontos":[[149.84,0.081515],[150.16,0.108091],[150.32,0.1311],[150.56,0.149206],[150.68,0.169129],[150.8,0.189305],[150.88,0.21072],[150.96,0.226158],[151.04,0.252225],[151.12,0.263036],[151.2,0.285606],[151.28,0.299888],[151.36,0.323739],[151.52,0.343659],[151.6,0.361747],[151.76,0.391063],[151.84,0.408888],[152.0,0.430226],[152.08,0.448314],[152.16,0.462564],[152.24,0.4801],[152.4,0.499111],[152.56,0.524172],[152.72,0.54496],[153.08,0.570014],[153.2,0.592496],[153.44,0.613445],[153.56,0.634776],[153.68,0.663368],[153.84,0.687265],[154.0,0.703026],[154.16,0.727536],[154.28,0.744278],[154.52,0.77638],[154.64,0.788653],[154.72,0.806487],[154.8,0.82482],[154.88,0.842645],[154.96,0.860986],[155.04,0.887053],[155.12,0.911405],[155.28,0.929697],[155.44,0.956175],[155.6,0.969057]]},{"imagem":"local/linha-25.png","w":1634,"h":300,"pag":4,"de":81,"ate":84,"pontos":[[155.6,0.079189],[155.76,0.100923],[155.92,0.120332],[156.08,0.137413],[156.4,0.160312],[156.56,0.182047],[156.72,0.199382],[156.8,0.219159],[156.88,0.234597],[156.96,0.254374],[157.04,0.271918],[157.12,0.286041],[157.2,0.30249],[157.36,0.325621],[157.52,0.355638],[157.84,0.382259],[158.0,0.410013],[158.32,0.43502],[158.48,0.452299],[158.72,0.469048],[158.84,0.490497],[158.96,0.509438],[159.12,0.525123],[159.44,0.558108],[159.92,0.588027],[160.04,0.601453],[160.28,0.626367],[160.4,0.640955],[160.52,0.659331],[160.64,0.680921],[160.88,0.702104],[160.96,0.715029],[161.12,0.734437],[161.2,0.754609],[161.36,0.784626],[161.84,0.817832],[162.0,0.829952],[162.16,0.85641],[162.32,0.873822],[162.64,0.894403],[162.8,0.916138],[162.96,0.932528],[163.12,0.952628],[163.28,0.969057]]},{"imagem":"local/linha-26.png","w":1634,"h":348,"pag":5,"de":85,"ate":88,"pontos":[[163.28,0.079189],[163.44,0.098009],[163.6,0.118219],[163.76,0.137731],[163.84,0.154274],[163.92,0.17081],[164.08,0.195206],[164.16,0.207118],[164.24,0.2234],[164.4,0.242228],[164.56,0.26243],[164.72,0.290333],[164.88,0.301461],[165.04,0.32663],[165.2,0.35781],[165.68,0.384025],[166.04,0.40454],[166.16,0.422756],[166.32,0.442276],[166.48,0.461787],[166.64,0.483633],[166.72,0.497842],[166.8,0.514377],[166.96,0.538642],[167.04,0.552916],[167.12,0.584077],[167.44,0.606422],[167.6,0.626624],[167.92,0.653374],[168.08,0.669425],[168.16,0.685707],[168.32,0.705218],[168.4,0.72107],[168.56,0.741273],[168.88,0.768023],[169.04,0.798048],[169.36,0.820384],[169.52,0.840587],[169.84,0.867336],[170.0,0.883134],[170.32,0.90547],[170.48,0.925681],[170.8,0.952431],[170.96,0.969057]]},{"imagem":"local/linha-27.png","w":1634,"h":309,"pag":5,"de":89,"ate":91,"pontos":[[170.96,0.084582],[171.28,0.107734],[171.44,0.135537],[171.6,0.157988],[171.76,0.187651],[171.92,0.209877],[172.0,0.228545],[172.08,0.249549],[172.16,0.270806],[172.24,0.295128],[172.32,0.312804],[172.4,0.333545],[172.56,0.360658],[172.72,0.385435],[172.88,0.420297],[173.36,0.448914],[173.84,0.48265],[173.92,0.529075],[174.08,0.541894],[174.24,0.569697],[174.32,0.590692],[174.44,0.611758],[174.56,0.634635],[174.68,0.658027],[174.8,0.69099],[175.28,0.726375],[175.4,0.746595],[175.52,0.769472],[175.64,0.783125],[175.76,0.810486],[176.0,0.833554],[176.12,0.862086],[176.24,0.879823],[176.36,0.903216],[176.48,0.930323],[176.6,0.949485],[176.72,0.969057]]},{"imagem":"local/linha-28.png","w":1634,"h":309,"pag":5,"de":92,"ate":95,"pontos":[[176.72,0.079442],[176.8,0.105029],[177.12,0.127127],[177.2,0.149305],[177.36,0.162486],[177.52,0.187419],[177.68,0.213895],[177.84,0.221293],[178.0,0.241341],[178.08,0.257748],[178.16,0.274146],[178.32,0.293502],[178.64,0.330657],[179.12,0.35159],[179.44,0.374429],[179.6,0.396112],[179.92,0.420347],[180.08,0.439703],[180.16,0.454714],[180.24,0.468786],[180.4,0.492713],[180.56,0.522441],[181.04,0.543374],[181.52,0.567846],[181.76,0.613295],[181.88,0.620352],[182.0,0.638422],[182.12,0.670652],[182.36,0.684703],[182.48,0.711261],[182.56,0.731635],[182.88,0.754482],[182.96,0.777235],[183.28,0.800074],[183.44,0.820169],[183.6,0.840263],[183.68,0.852439],[183.76,0.872568],[183.84,0.885497],[183.92,0.90165],[184.08,0.93099],[184.24,0.958],[184.4,0.969057]]},{"imagem":"local/linha-29.png","w":1634,"h":330,"pag":5,"de":96,"ate":99,"pontos":[[184.4,0.079189],[184.56,0.10099],[184.72,0.128276],[184.88,0.153153],[185.2,0.172656],[185.36,0.194457],[185.68,0.217859],[185.84,0.238969],[186.0,0.26147],[186.16,0.28258],[186.32,0.319388],[186.8,0.347733],[187.12,0.371558],[187.28,0.393359],[187.6,0.422155],[187.76,0.44966],[188.08,0.475389],[188.24,0.501873],[188.56,0.531324],[188.72,0.549412],[188.88,0.569943],[189.04,0.584077],[189.2,0.609631],[189.36,0.626997],[189.52,0.649489],[189.68,0.675621],[189.84,0.692408],[190.0,0.718623],[190.16,0.748648],[190.48,0.774377],[190.64,0.796178],[190.96,0.826793],[191.12,0.848396],[191.2,0.865074],[191.36,0.886875],[191.44,0.905357],[191.6,0.924832],[191.92,0.950561],[192.08,0.969057]]},{"imagem":"local/linha-30.png","w":1634,"h":283,"pag":5,"de":100,"ate":102,"pontos":[[192.08,0.082361],[192.44,0.112484],[192.56,0.133797],[192.88,0.161369],[193.04,0.188908],[193.2,0.207366],[193.36,0.240896],[193.52,0.259028],[193.68,0.282398],[193.84,0.301539],[194.0,0.334995],[194.16,0.357674],[194.32,0.381736],[194.48,0.405106],[194.64,0.427794],[194.8,0.451856],[194.96,0.47548],[195.08,0.501275],[195.2,0.523093],[195.32,0.540689],[195.44,0.562761],[195.52,0.58231],[195.6,0.601431],[195.76,0.625492],[195.84,0.645557],[195.92,0.689405],[196.08,0.707854],[196.24,0.731924],[196.4,0.755295],[196.56,0.778665],[196.72,0.802036],[196.88,0.825406],[197.2,0.858473],[197.36,0.876358],[197.52,0.899983],[197.6,0.91954],[197.68,0.931221],[197.76,0.951286],[197.84,0.969057]]},{"imagem":"local/linha-31.png","w":1634,"h":314,"pag":5,"de":103,"ate":106,"pontos":[[197.84,0.079189],[198.32,0.10852],[198.64,0.138863],[198.72,0.161327],[198.8,0.181421],[199.12,0.208697],[199.28,0.230606],[199.4,0.247439],[199.52,0.268502],[199.76,0.316129],[199.92,0.333772],[200.08,0.357027],[200.24,0.379583],[200.56,0.406213],[200.72,0.428768],[201.2,0.46233],[201.68,0.497508],[202.16,0.526148],[202.32,0.55173],[202.48,0.574294],[202.64,0.59685],[202.8,0.617087],[202.96,0.639652],[203.12,0.662216],[203.28,0.684772],[203.44,0.709663],[203.6,0.742304],[204.08,0.771635],[204.24,0.7942],[204.4,0.816764],[204.56,0.83932],[204.72,0.859557],[204.88,0.882122],[205.04,0.904677],[205.2,0.927242],[205.36,0.952133],[205.52,0.969057]]},{"imagem":"local/linha-32.png","w":1634,"h":306,"pag":5,"de":107,"ate":109,"pontos":[[205.52,0.081515],[206.0,0.139774],[206.16,0.18599],[206.32,0.229414],[206.48,0.274234],[206.64,0.316727],[206.8,0.361547],[206.96,0.406367],[207.12,0.451187],[207.28,0.496007],[207.44,0.55323],[207.52,0.588197],[207.68,0.633962],[207.76,0.674019],[207.84,0.712004],[207.92,0.74998],[208.4,0.805921],[209.36,0.884755],[211.813,0.969057]]}],"paginas":5,"pdf":5,"arquivos":[["MIDI de pauta","local/partitura.mid"],["MusicXML","local/partitura.musicxml"],["MP3","local.mp3"]]},"recebida":{"titulo":"Alex","descricao":"12/8 · A gravação entregue por Alex e as duas pautas do arquivo original.","tempos":[5.355739,7.276057,9.196375,11.116693,13.037011,14.957329,16.877647,18.797965,20.718283,22.638601,24.558919,26.479237,28.399555,30.319873,32.240191,34.160509,36.080827,38.001145,39.921463,41.841781,43.762099,45.682417,47.602735,49.523053,51.443371,53.363689,55.284007,57.204325,59.124643,61.044961,62.965279,64.885597,66.805915,68.726233,70.646551,72.566869,74.487187,76.407505,78.327823,80.248141,82.168459,84.088777,86.009095,88.409492,90.32981,92.250128,94.170446,96.090764,98.011082,99.9314,101.851719,103.772036,105.692354,107.612673,109.53299,111.453308,113.373627,115.293944,117.214262,119.13458,121.054898,122.975216,124.895534,126.815852,128.73617,130.656488,132.576806,134.497124,136.417442,138.337761,140.258079,142.178396,144.098714,146.019033,147.93935,149.859668,151.779987,153.700304,155.620622,157.540941,159.461258,161.381576,163.301895,165.222212,167.14253,169.062849,170.983166,172.903484,174.823802,176.74412,178.664438,180.584756,182.505074,184.425392,186.34571,188.266028,190.186346,192.106664,194.026982,195.9473,197.867618,199.787936,201.708254,203.628572,205.54889,207.469208,211.813],"linhas":[{"imagem":"recebida/linha-01.png","w":1634,"h":281,"pag":1,"de":0,"ate":3,"pontos":[[5.355739,0.101694],[5.835819,0.140133],[6.155871,0.169409],[6.315898,0.190755],[6.475924,0.209639],[6.635951,0.229854],[6.795977,0.251407],[6.956004,0.273496],[7.11603,0.293996],[7.276057,0.327449],[7.756137,0.362495],[8.076189,0.391682],[8.236216,0.413028],[8.396242,0.42964],[8.556269,0.452126],[8.716295,0.47368],[8.876322,0.490292],[9.036348,0.514125],[9.196375,0.541153],[9.676454,0.579601],[9.996507,0.608877],[10.156534,0.630223],[10.31656,0.649099],[10.476587,0.664469],[10.636613,0.685824],[10.79664,0.711223],[10.956667,0.723388],[11.116693,0.751565],[11.596773,0.788747],[11.916825,0.81928],[12.076852,0.837033],[12.236878,0.857247],[12.396905,0.881071],[12.556931,0.901278],[12.716958,0.920162],[12.876984,0.941723],[12.956998,0.951595],[13.037011,0.962425]]},{"imagem":"recebida/linha-02.png","w":1634,"h":293,"pag":1,"de":4,"ate":7,"pontos":[[13.037011,0.085894],[13.517091,0.119627],[13.837143,0.147977],[13.99717,0.168714],[14.157196,0.186972],[14.317223,0.206569],[14.47725,0.227505],[14.637276,0.248976],[14.797303,0.268859],[14.957329,0.301776],[15.117356,0.313538],[15.437409,0.347298],[15.597435,0.362534],[15.757461,0.380455],[15.917488,0.401184],[16.077514,0.419442],[16.237541,0.439039],[16.397568,0.459983],[16.557594,0.475978],[16.71762,0.499185],[16.877647,0.525686],[17.037673,0.540931],[17.357726,0.574601],[17.677779,0.602951],[17.837806,0.622341],[17.997833,0.641946],[18.157859,0.662882],[18.317885,0.68114],[18.477912,0.700737],[18.637938,0.720342],[18.797965,0.748182],[18.957991,0.763435],[19.278045,0.797187],[19.438071,0.812431],[19.598097,0.831484],[19.758124,0.86012],[20.078177,0.890069],[20.238203,0.910528],[20.39823,0.926801],[20.558256,0.945103],[20.718283,0.962425]]},{"imagem":"recebida/linha-03.png","w":1634,"h":215,"pag":1,"de":8,"ate":11,"pontos":[[20.718283,0.082363],[21.038336,0.099837],[21.198363,0.119738],[21.518415,0.148165],[21.678442,0.169099],[21.838468,0.187264],[21.998495,0.206921],[22.158521,0.224314],[22.318548,0.246226],[22.478574,0.269374],[22.638601,0.312868],[23.11868,0.345487],[23.438734,0.371647],[23.59876,0.396167],[23.758786,0.415815],[23.918813,0.432821],[24.07884,0.452478],[24.238866,0.472135],[24.398892,0.49313],[24.558919,0.519601],[25.038998,0.55572],[25.359051,0.585205],[25.439065,0.599056],[25.519078,0.614254],[25.679105,0.632564],[25.839131,0.652221],[25.999157,0.672003],[26.159184,0.691526],[26.319211,0.711183],[26.479237,0.739083],[26.639263,0.757401],[26.79929,0.774786],[26.959316,0.800237],[27.119343,0.8141],[27.279369,0.833748],[27.439396,0.859159],[27.759449,0.886493],[27.919475,0.911892],[28.079502,0.929405],[28.239528,0.947993],[28.399555,0.962425]]},{"imagem":"recebida/linha-04.png","w":1634,"h":245,"pag":1,"de":12,"ate":15,"pontos":[[28.399555,0.086727],[28.879634,0.123683],[29.199687,0.148912],[29.359714,0.170059],[29.51974,0.188447],[29.679767,0.208318],[29.75978,0.231609],[29.839793,0.243602],[29.99982,0.259872],[30.159846,0.285211],[30.319873,0.309339],[30.639926,0.336887],[30.799952,0.363769],[31.120005,0.38657],[31.280032,0.408704],[31.440058,0.426312],[31.600085,0.449794],[31.760111,0.469657],[31.920138,0.485935],[32.000151,0.499177],[32.080164,0.519931],[32.240191,0.546625],[32.72027,0.583156],[33.040323,0.614306],[33.20035,0.636369],[33.520403,0.663988],[33.680429,0.682646],[33.840456,0.702392],[34.000482,0.722264],[34.160509,0.750386],[34.320535,0.765905],[34.640588,0.800069],[34.800615,0.815587],[34.960642,0.833714],[35.120668,0.853379],[35.280694,0.870995],[35.440721,0.894469],[35.600747,0.91434],[35.760774,0.932873],[35.9208,0.949117],[36.080827,0.962425]]},{"imagem":"recebida/linha-05.png","w":1634,"h":236,"pag":1,"de":16,"ate":19,"pontos":[[36.080827,0.082589],[36.240854,0.108233],[36.560907,0.140279],[36.720933,0.1588],[36.960973,0.183302],[37.040986,0.199253],[37.361039,0.230249],[37.521065,0.250565],[37.681092,0.271097],[37.841119,0.289357],[38.001145,0.332831],[38.481224,0.362873],[38.801277,0.396133],[38.961304,0.414194],[39.12133,0.438327],[39.281357,0.45524],[39.441383,0.475772],[39.761436,0.512356],[39.921463,0.537517],[40.241516,0.564786],[40.401542,0.587572],[40.721595,0.6197],[40.881622,0.638885],[41.201675,0.669881],[41.361702,0.690412],[41.441715,0.701621],[41.521728,0.717572],[41.601741,0.731377],[41.841781,0.765891],[42.32186,0.801175],[42.641914,0.835574],[42.80194,0.856016],[43.121993,0.885755],[43.28202,0.903808],[43.442046,0.924331],[43.602072,0.944863],[43.762099,0.962425]]},{"imagem":"recebida/linha-06.png","w":1634,"h":267,"pag":1,"de":20,"ate":23,"pontos":[[43.762099,0.082363],[44.242179,0.121908],[44.562232,0.152051],[44.722258,0.177429],[45.202337,0.213443],[45.442377,0.2363],[45.522391,0.257041],[45.682417,0.284653],[46.162496,0.324198],[46.482549,0.35434],[46.642576,0.376188],[46.962629,0.40633],[47.122656,0.431708],[47.282682,0.447718],[47.442709,0.468516],[47.602735,0.497474],[48.082814,0.535763],[48.242841,0.55656],[48.402867,0.577349],[48.562894,0.598147],[48.722921,0.616681],[48.882947,0.637479],[49.042973,0.658276],[49.203,0.679074],[49.363026,0.702126],[49.523053,0.729836],[49.683079,0.74762],[50.003132,0.781475],[50.323186,0.814357],[50.483212,0.833816],[50.563225,0.859138],[50.803265,0.883113],[50.963291,0.903911],[51.123318,0.924709],[51.283344,0.942771],[51.443371,0.962425]]},{"imagem":"recebida/linha-07.png","w":1634,"h":234,"pag":1,"de":24,"ate":27,"pontos":[[51.443371,0.082363],[51.92345,0.120068],[52.083477,0.135613],[52.243503,0.145901],[52.40353,0.169625],[52.563556,0.185334],[52.723583,0.205162],[52.883609,0.222719],[53.043636,0.248016],[53.203663,0.268121],[53.363689,0.299699],[53.523715,0.32752],[53.683742,0.33524],[53.843768,0.36099],[54.163821,0.384803],[54.323848,0.407093],[54.483874,0.424451],[54.643901,0.439314],[54.803927,0.459143],[54.963954,0.482572],[55.12398,0.498782],[55.284007,0.550596],[55.60406,0.563285],[55.764086,0.5833],[56.084139,0.613035],[56.244166,0.632865],[56.324179,0.657097],[56.564219,0.682446],[56.724245,0.699657],[56.884272,0.719486],[57.044298,0.745386],[57.204325,0.783978],[57.684404,0.815523],[58.004457,0.847728],[58.164484,0.867466],[58.484537,0.897291],[58.644563,0.917111],[58.80459,0.940471],[58.964616,0.946604],[59.124643,0.962425]]},{"imagem":"recebida/linha-08.png","w":1634,"h":255,"pag":1,"de":28,"ate":31,"pontos":[[59.124643,0.087],[59.444696,0.102213],[59.604722,0.118877],[59.924775,0.149057],[60.084802,0.171783],[60.244828,0.18928],[60.404855,0.2094],[60.564881,0.229511],[60.724908,0.253241],[60.884934,0.269743],[61.044961,0.300601],[61.204987,0.327503],[61.52504,0.356453],[61.685067,0.370643],[61.845093,0.390764],[62.00512,0.414485],[62.325173,0.441047],[62.485199,0.463555],[62.645226,0.481278],[62.725239,0.497337],[62.805252,0.501398],[62.965279,0.530811],[63.445358,0.575201],[63.765411,0.596844],[63.925438,0.620487],[64.085465,0.637076],[64.165478,0.650481],[64.245491,0.663894],[64.405518,0.684014],[64.565544,0.707735],[64.725571,0.727561],[64.885597,0.754108],[65.20565,0.781654],[65.365677,0.79711],[65.68573,0.829752],[65.845756,0.849656],[66.165809,0.882229],[66.325835,0.901205],[66.565875,0.925445],[66.645888,0.941706],[66.725902,0.950446],[66.805915,0.962425]]},{"imagem":"recebida/linha-09.png","w":1634,"h":238,"pag":2,"de":32,"ate":35,"pontos":[[66.805915,0.086347],[67.285995,0.115429],[67.606048,0.146759],[67.766074,0.168196],[68.086127,0.195924],[68.246153,0.215181],[68.326167,0.226857],[68.40618,0.23729],[68.566206,0.251724],[68.726233,0.288067],[69.046286,0.313317],[69.206312,0.338947],[69.526365,0.364358],[69.686392,0.387505],[69.846418,0.403979],[70.006445,0.419614],[70.166472,0.438851],[70.326498,0.460705],[70.486525,0.480666],[70.646551,0.50941],[70.806578,0.524991],[70.966604,0.541973],[71.126631,0.567005],[71.286657,0.580455],[71.446683,0.602171],[71.60671,0.621407],[71.766736,0.640445],[71.926763,0.657419],[72.086789,0.683715],[72.326829,0.703318],[72.406842,0.717169],[72.566869,0.74885],[72.886922,0.775447],[73.046948,0.792213],[73.206975,0.811458],[73.367002,0.832958],[73.527028,0.84994],[73.687055,0.869177],[73.847081,0.895515],[74.007108,0.909922],[74.167134,0.929168],[74.32716,0.949759],[74.487187,0.962425]]},{"imagem":"recebida/linha-10.png","w":1634,"h":249,"pag":2,"de":36,"ate":39,"pontos":[[74.487187,0.082363],[74.967266,0.121222],[75.287319,0.150824],[75.447346,0.172311],[75.767399,0.201913],[75.927425,0.222351],[76.087452,0.242572],[76.247478,0.26301],[76.407505,0.291608],[76.727558,0.32121],[76.887585,0.34144],[76.967598,0.3553],[77.047611,0.36915],[77.207637,0.384683],[77.367664,0.406171],[77.687717,0.435773],[77.847743,0.45726],[78.167796,0.486862],[78.327823,0.515335],[78.487849,0.531419],[78.647876,0.546591],[78.807902,0.570197],[78.967929,0.590634],[79.127955,0.611063],[79.287982,0.6315],[79.448009,0.649674],[79.608035,0.670112],[79.768061,0.690541],[79.928088,0.710978],[80.088114,0.733679],[80.248141,0.76102],[80.408167,0.778443],[80.72822,0.813366],[81.2083,0.852315],[81.528353,0.879357],[81.688379,0.899794],[81.848406,0.920232],[82.008432,0.944263],[82.168459,0.962425]]},{"imagem":"recebida/linha-11.png","w":1634,"h":231,"pag":2,"de":40,"ate":43,"pontos":[[82.168459,0.081106],[82.328485,0.096158],[82.488512,0.113474],[82.648538,0.132701],[82.968591,0.159237],[83.128618,0.175994],[83.448671,0.205855],[83.608697,0.229088],[83.768724,0.240973],[83.92875,0.261516],[84.088777,0.283164],[84.40883,0.310481],[84.568856,0.326457],[84.888909,0.356252],[85.048936,0.367487],[85.368989,0.398198],[85.529015,0.414292],[85.769055,0.438726],[85.849068,0.444271],[86.009095,0.489486],[86.169121,0.510411],[86.329148,0.524117],[86.489174,0.541432],[86.809227,0.569665],[86.969254,0.588246],[87.449333,0.621183],[87.769386,0.650426],[87.929413,0.663207],[88.249466,0.690515],[88.409492,0.736783],[88.729545,0.760498],[88.889572,0.777813],[89.209625,0.808447],[89.369651,0.831697],[89.449665,0.838577],[89.529678,0.85012],[89.609691,0.861664],[89.689704,0.873208],[89.769718,0.884752],[89.849731,0.897814],[89.929744,0.907839],[90.009757,0.919383],[90.089771,0.940137],[90.169784,0.948071],[90.32981,0.962425]]},{"imagem":"recebida/linha-12.png","w":1634,"h":225,"pag":2,"de":44,"ate":47,"pontos":[[90.32981,0.078842],[90.649863,0.111543],[90.729877,0.120858],[90.80989,0.138613],[91.129943,0.168697],[91.289969,0.18916],[91.369983,0.201865],[91.610022,0.225188],[91.770049,0.245845],[91.930075,0.267158],[92.010089,0.27337],[92.090102,0.287221],[92.170115,0.30108],[92.250128,0.330351],[92.570181,0.356159],[92.730208,0.37555],[92.890234,0.39172],[93.050261,0.411757],[93.210287,0.428679],[93.53034,0.461587],[93.690367,0.474897],[93.850393,0.497898],[94.01042,0.513688],[94.170446,0.542372],[94.490499,0.571545],[94.650526,0.590862],[94.970579,0.619828],[95.130605,0.639344],[95.450658,0.666047],[95.610685,0.685438],[95.770711,0.70484],[95.850725,0.72015],[96.090764,0.752101],[96.410817,0.78217],[96.570844,0.797217],[96.890897,0.831723],[97.050923,0.856221],[97.290963,0.87849],[97.45099,0.897824],[97.531003,0.907204],[97.691029,0.928867],[97.851056,0.948258],[98.011082,0.962425]]},{"imagem":"recebida/linha-13.png","w":1634,"h":217,"pag":2,"de":48,"ate":51,"pontos":[[98.011082,0.081106],[98.171109,0.097912],[98.331135,0.115996],[98.491162,0.135734],[98.971241,0.176825],[99.291295,0.205419],[99.451321,0.228661],[99.771374,0.257055],[99.9314,0.297229],[100.251453,0.328294],[100.41148,0.346775],[100.731533,0.376509],[100.811546,0.39036],[100.891559,0.410342],[101.211613,0.445143],[101.371639,0.465496],[101.691692,0.49409],[101.851719,0.518421],[102.171772,0.548354],[102.331798,0.568092],[102.651851,0.595429],[102.811877,0.623779],[103.13193,0.644975],[103.291957,0.668118],[103.451983,0.684614],[103.61201,0.706905],[103.692023,0.71765],[103.772036,0.745008],[104.09209,0.771132],[104.252116,0.793341],[104.572169,0.825419],[104.732196,0.842761],[104.892222,0.860318],[105.052249,0.892384],[105.132262,0.904245],[105.212275,0.919361],[105.532328,0.951647],[105.692354,0.962425]]},{"imagem":"recebida/linha-14.png","w":1634,"h":241,"pag":2,"de":52,"ate":55,"pontos":[[105.692354,0.083555],[106.172434,0.121522],[106.33246,0.133555],[106.652513,0.168741],[106.81254,0.183336],[106.972566,0.199777],[107.132593,0.218482],[107.29262,0.237187],[107.452646,0.255892],[107.612673,0.293232],[107.932726,0.321294],[108.092752,0.345793],[108.252779,0.358577],[108.412805,0.377282],[108.572831,0.401908],[108.732858,0.414692],[108.892884,0.433396],[109.052911,0.457856],[109.212937,0.477959],[109.292951,0.485665],[109.372964,0.491184],[109.53299,0.528524],[109.693017,0.541814],[109.853043,0.559066],[110.01307,0.577212],[110.333123,0.603362],[110.413136,0.615832],[110.49315,0.640128],[110.573163,0.645446],[110.733189,0.667761],[110.813203,0.676621],[110.973229,0.695326],[111.133256,0.714031],[111.293282,0.736346],[111.453308,0.761282],[111.613335,0.77705],[111.773361,0.799365],[111.933388,0.816723],[112.093414,0.840874],[112.253441,0.856089],[112.413467,0.876051],[112.893547,0.91036],[113.2136,0.939768],[113.293613,0.950891],[113.373627,0.962425]]},{"imagem":"recebida/linha-15.png","w":1634,"h":264,"pag":2,"de":56,"ate":59,"pontos":[[113.373627,0.082363],[113.69368,0.109451],[113.853706,0.129601],[114.173759,0.158028],[114.333785,0.177075],[114.493812,0.194485],[114.653838,0.213379],[114.813865,0.230009],[115.133918,0.265446],[115.293944,0.28768],[115.774024,0.322358],[115.93405,0.341252],[116.094077,0.361493],[116.254103,0.380304],[116.334117,0.392898],[116.41413,0.403234],[116.574157,0.422136],[116.65417,0.434734],[116.734183,0.450927],[116.814196,0.467226],[116.89421,0.490145],[116.974223,0.507775],[117.054236,0.51705],[117.214262,0.546826],[117.534315,0.571424],[117.694342,0.590326],[118.014395,0.618671],[118.094408,0.63127],[118.174421,0.646248],[118.494474,0.674675],[118.654501,0.691107],[118.814527,0.71],[118.974554,0.735701],[119.13458,0.761363],[119.294607,0.776647],[119.454633,0.79802],[119.61466,0.819196],[119.774687,0.832586],[119.934713,0.842548],[120.094739,0.861586],[120.254766,0.877865],[120.414792,0.896767],[120.494806,0.914894],[120.574819,0.936504],[121.054898,0.962425]]},{"imagem":"recebida/linha-16.png","w":1634,"h":201,"pag":2,"de":60,"ate":63,"pontos":[[121.054898,0.089913],[121.134912,0.096287],[121.214925,0.108465],[121.374951,0.122153],[121.454965,0.142907],[121.534978,0.154666],[121.695004,0.170455],[121.855031,0.188705],[122.015057,0.209353],[122.33511,0.233443],[122.495137,0.254871],[122.81519,0.28679],[122.975216,0.309704],[123.295269,0.339648],[123.455296,0.351818],[123.615322,0.373687],[123.775349,0.388336],[123.935375,0.408499],[124.255428,0.433066],[124.415455,0.454142],[124.735508,0.485695],[124.895534,0.508195],[125.215587,0.541964],[125.375614,0.554134],[125.455627,0.566304],[125.53564,0.578474],[125.615654,0.590652],[125.695667,0.602822],[125.77568,0.614992],[125.855693,0.62955],[126.01572,0.645412],[126.095733,0.65759],[126.175746,0.66976],[126.25576,0.68193],[126.335773,0.697642],[126.415786,0.712189],[126.575813,0.734906],[126.655826,0.743491],[126.815852,0.770917],[127.135905,0.798508],[127.295932,0.814297],[127.615985,0.845283],[127.776011,0.86232],[128.096065,0.890918],[128.256091,0.907838],[128.576144,0.936561],[128.656157,0.955205],[128.73617,0.962425]]},{"imagem":"recebida/linha-17.png","w":1634,"h":298,"pag":2,"de":64,"ate":67,"pontos":[[128.73617,0.081106],[128.896197,0.096089],[129.056223,0.115069],[129.136237,0.12506],[129.21625,0.137959],[129.296263,0.147951],[129.376276,0.160205],[129.45629,0.175313],[129.536303,0.178131],[129.616316,0.188113],[129.696329,0.200493],[130.016382,0.225797],[130.096396,0.239656],[130.176409,0.253507],[130.256422,0.278915],[130.496462,0.294511],[130.656488,0.315185],[130.976541,0.34107],[131.136568,0.364321],[131.216581,0.386209],[131.296594,0.400068],[131.376608,0.422431],[131.456621,0.42277],[131.536634,0.432762],[131.616647,0.446273],[131.696661,0.452745],[131.776674,0.462736],[131.856687,0.472728],[132.016714,0.491254],[132.096727,0.501304],[132.17674,0.507693],[132.256754,0.517685],[132.41678,0.53892],[132.496793,0.548911],[132.576806,0.569626],[132.65682,0.593246],[132.736833,0.600849],[132.89686,0.612084],[133.056886,0.627087],[133.136899,0.650699],[133.376939,0.667307],[133.536965,0.682299],[133.857018,0.707248],[134.017045,0.722149],[134.337098,0.748328],[134.497124,0.774553],[134.817177,0.795893],[134.977204,0.819104],[135.13723,0.836646],[135.297257,0.846612],[135.457283,0.861955],[135.61731,0.876586],[135.777336,0.910264],[135.937363,0.918224],[136.097389,0.930952],[136.257416,0.949545],[136.417442,0.962425]]},{"imagem":"recebida/linha-18.png","w":1634,"h":300,"pag":3,"de":68,"ate":71,"pontos":[[136.417442,0.080335],[136.577469,0.10056],[136.737495,0.114486],[136.897522,0.1367],[137.137562,0.154576],[137.217575,0.167076],[137.377601,0.185832],[137.537628,0.204597],[137.697654,0.223362],[137.857681,0.244507],[138.017708,0.260884],[138.177734,0.27964],[138.337761,0.307581],[138.497787,0.324074],[138.657813,0.340618],[138.81784,0.356913],[138.977867,0.375669],[139.137893,0.394434],[139.297919,0.413191],[139.457946,0.431956],[139.617973,0.450721],[139.777999,0.475498],[139.858012,0.48798],[140.098052,0.514005],[140.258079,0.555871],[140.738158,0.591415],[140.898185,0.607916],[141.058211,0.626681],[141.218237,0.648374],[141.378264,0.664203],[141.53829,0.682968],[141.698317,0.701724],[141.858343,0.720489],[142.01837,0.739246],[142.178396,0.765472],[142.338423,0.783478],[142.498449,0.801912],[142.658476,0.824199],[142.978529,0.847677],[143.138555,0.863971],[143.458608,0.895712],[143.618635,0.917804],[143.938688,0.945935],[144.098714,0.962425]]},{"imagem":"recebida/linha-19.png","w":1634,"h":225,"pag":3,"de":72,"ate":75,"pontos":[[144.098714,0.082445],[144.258741,0.098872],[144.418767,0.115215],[144.578794,0.135995],[144.738821,0.156776],[144.898847,0.177565],[145.058873,0.201955],[145.2189,0.219125],[145.378927,0.239914],[145.538953,0.263165],[145.698979,0.286389],[145.859006,0.303568],[146.019033,0.337915],[146.339085,0.365481],[146.499112,0.389781],[146.819165,0.420968],[146.979191,0.444219],[147.299244,0.476525],[147.459271,0.49503],[147.779324,0.523741],[147.93935,0.54907],[148.259403,0.58012],[148.41943,0.602157],[148.739483,0.621063],[148.899509,0.640545],[149.219562,0.669331],[149.379589,0.692375],[149.699642,0.728094],[149.859668,0.752731],[150.339748,0.794652],[150.499775,0.809511],[150.659801,0.830292],[150.819827,0.855745],[150.979854,0.877615],[151.139881,0.894905],[151.299907,0.916755],[151.61996,0.948208],[151.779987,0.962425]]},{"imagem":"recebida/linha-20.png","w":1634,"h":226,"pag":3,"de":76,"ate":79,"pontos":[[151.779987,0.082373],[152.100039,0.110721],[152.260066,0.127856],[152.420093,0.149716],[152.580119,0.169529],[152.740145,0.188927],[153.060198,0.219674],[153.220225,0.239198],[153.380251,0.257538],[153.460265,0.270546],[153.540278,0.29042],[153.700304,0.314777],[153.860331,0.333044],[154.020357,0.349481],[154.180384,0.371904],[154.500437,0.40301],[154.660463,0.420909],[154.82049,0.440866],[154.980516,0.465017],[155.140543,0.481132],[155.300569,0.500737],[155.460596,0.52168],[155.620622,0.546977],[155.780649,0.566457],[155.940675,0.586063],[156.100702,0.605785],[156.420755,0.632805],[156.580781,0.656157],[156.900835,0.684289],[157.060861,0.701415],[157.220887,0.721021],[157.300901,0.734091],[157.380914,0.747161],[157.540941,0.776517],[157.860993,0.798757],[158.02102,0.824108],[158.341073,0.847762],[158.501099,0.867367],[158.821152,0.896776],[158.981179,0.916381],[159.141205,0.935978],[159.301232,0.946767],[159.461258,0.962425]]},{"imagem":"recebida/linha-21.png","w":1634,"h":224,"pag":3,"de":80,"ate":83,"pontos":[[159.461258,0.081231],[159.941338,0.122915],[160.261391,0.156107],[160.421417,0.178015],[160.661457,0.205888],[160.901497,0.231372],[161.22155,0.266828],[161.381576,0.296097],[161.861656,0.342441],[162.021682,0.357838],[162.181709,0.367599],[162.341735,0.390639],[162.661789,0.417462],[162.821815,0.436981],[163.141868,0.476046],[163.301895,0.501248],[163.621947,0.531844],[163.781974,0.553834],[163.942001,0.575824],[164.102027,0.601415],[164.262053,0.623323],[164.582106,0.652779],[164.742133,0.680237],[164.902159,0.696758],[165.062186,0.725841],[165.222212,0.751394],[165.702292,0.796825],[165.862318,0.810922],[166.022345,0.82199],[166.182371,0.84389],[166.342398,0.855446],[166.502424,0.877427],[166.662451,0.90168],[166.822477,0.921407],[166.982504,0.946999],[167.14253,0.962425]]},{"imagem":"recebida/linha-22.png","w":1634,"h":240,"pag":3,"de":84,"ate":87,"pontos":[[167.14253,0.081231],[167.62261,0.122963],[167.942663,0.155961],[168.102689,0.177826],[168.582769,0.21955],[168.902822,0.252557],[169.062849,0.281325],[169.542928,0.323058],[169.862981,0.356056],[170.023008,0.381451],[170.503087,0.419653],[170.82314,0.452651],[170.983166,0.482562],[171.143193,0.500227],[171.30322,0.51653],[171.463246,0.541646],[171.623272,0.56133],[171.783299,0.586879],[171.943326,0.607487],[172.103352,0.62717],[172.263378,0.649117],[172.423405,0.671055],[172.583432,0.693002],[172.743458,0.717212],[172.903484,0.746071],[173.063511,0.764996],[173.223537,0.781308],[173.383564,0.806063],[173.863643,0.852293],[174.183696,0.8788],[174.343723,0.90301],[174.503749,0.922693],[174.663776,0.939151],[174.823802,0.962425]]},{"imagem":"recebida/linha-23.png","w":1634,"h":186,"pag":3,"de":88,"ate":91,"pontos":[[174.823802,0.081231],[175.143856,0.102401],[175.303882,0.125981],[175.623935,0.152582],[175.783962,0.176869],[175.943988,0.195935],[176.104014,0.22114],[176.264041,0.244382],[176.424068,0.266063],[176.584094,0.287821],[176.74412,0.333569],[177.2242,0.369553],[177.544253,0.397324],[177.624266,0.415969],[177.70428,0.436205],[177.944319,0.461229],[178.024332,0.472136],[178.184359,0.493817],[178.344386,0.515489],[178.504412,0.53717],[178.664438,0.572359],[179.144518,0.607204],[179.464571,0.639717],[179.624597,0.663662],[179.94465,0.696382],[180.104677,0.718063],[180.264703,0.737264],[180.42473,0.757135],[180.584756,0.789846],[181.064836,0.815639],[181.544916,0.859131],[181.704942,0.883498],[181.864968,0.891012],[182.024995,0.911192],[182.345048,0.946184],[182.505074,0.962425]]},{"imagem":"recebida/linha-24.png","w":1634,"h":225,"pag":3,"de":92,"ate":95,"pontos":[[182.505074,0.08587],[182.825128,0.104039],[182.985154,0.125497],[183.305207,0.158644],[183.465234,0.184275],[183.785286,0.211501],[183.945313,0.237126],[184.10534,0.259305],[184.265366,0.277788],[184.425392,0.309639],[184.585419,0.337529],[184.745445,0.351697],[184.905472,0.374969],[185.225525,0.404459],[185.385551,0.42656],[185.705604,0.457436],[185.865631,0.479537],[186.025657,0.50163],[186.185684,0.51428],[186.34571,0.54535],[186.665763,0.565772],[186.82579,0.583697],[187.145843,0.620446],[187.30587,0.642692],[187.625922,0.659949],[187.785949,0.684439],[188.106002,0.715189],[188.266028,0.747041],[188.586082,0.777565],[188.746108,0.801578],[189.066161,0.835275],[189.226188,0.857295],[189.54624,0.888053],[189.706267,0.916145],[190.02632,0.945764],[190.186346,0.962425]]},{"imagem":"recebida/linha-25.png","w":1634,"h":232,"pag":3,"de":96,"ate":99,"pontos":[[190.186346,0.081457],[190.506399,0.104271],[190.666426,0.12672],[190.986479,0.156689],[191.146505,0.178006],[191.466558,0.20458],[191.626585,0.22464],[191.786611,0.243958],[191.946638,0.262222],[192.106664,0.287273],[192.426717,0.320969],[192.586744,0.347685],[192.906797,0.377219],[193.066823,0.394742],[193.386876,0.427976],[193.546903,0.44828],[193.866956,0.472376],[194.026982,0.499348],[194.347036,0.529443],[194.507062,0.554798],[194.827115,0.579589],[194.987142,0.602046],[195.147168,0.620892],[195.227181,0.642127],[195.307194,0.655506],[195.467221,0.675566],[195.627248,0.694876],[195.787274,0.710678],[195.9473,0.748241],[196.267353,0.774803],[196.42738,0.796775],[196.587406,0.814923],[196.747433,0.834983],[196.907459,0.85744],[197.227512,0.889879],[197.387539,0.907469],[197.547565,0.925266],[197.707592,0.945326],[197.867618,0.962425]]},{"imagem":"recebida/linha-26.png","w":1634,"h":301,"pag":3,"de":100,"ate":103,"pontos":[[197.867618,0.082738],[198.187671,0.09988],[198.347698,0.118658],[198.667751,0.149329],[198.827777,0.183398],[199.14783,0.20927],[199.307857,0.232611],[199.62791,0.256218],[199.787936,0.294238],[200.10799,0.322931],[200.268016,0.345497],[200.428042,0.360896],[200.588069,0.378886],[200.748096,0.398569],[200.908122,0.41503],[201.228175,0.44884],[201.388202,0.465],[201.708254,0.503903],[201.868281,0.520365],[202.188334,0.549893],[202.34836,0.570335],[202.508387,0.59362],[202.668413,0.611963],[202.82844,0.629383],[202.988466,0.649074],[203.148493,0.668757],[203.308519,0.688439],[203.468546,0.710385],[203.628572,0.736981],[203.788599,0.753658],[204.108652,0.7862],[204.268678,0.803619],[204.428705,0.826904],[204.588731,0.845248],[204.748758,0.862676],[204.908784,0.882359],[205.068811,0.902041],[205.228837,0.921733],[205.388864,0.943679],[205.54889,0.962425]]},{"imagem":"recebida/linha-27.png","w":1634,"h":282,"pag":4,"de":104,"ate":105,"pontos":[[205.54889,0.081106],[205.708917,0.122406],[206.02897,0.191886],[206.188996,0.233937],[206.349023,0.270772],[206.50905,0.313747],[206.669076,0.355789],[206.829102,0.400103],[206.989129,0.444417],[207.149155,0.488731],[207.309182,0.533045],[207.469208,0.586526],[207.629235,0.627826],[207.789261,0.664073],[207.869275,0.69361],[207.949288,0.723156],[208.269341,0.786453],[208.429367,0.834609],[211.813,0.962425]]}],"paginas":4,"pdf":4,"arquivos":[["MIDI de pauta","recebida/partitura.mid"],["MIDI tocado","recebida/interpretacao.mid"],["MusicXML","recebida/partitura.musicxml"],["MP3","recebida.mp3"]]},"revisada":{"titulo":"Revisada","descricao":"12/8 · Seis acréscimos, duas retiradas e um baixo prolongado. As três notas em laranja pedem revisão.","tempos":[5.355739,7.276057,9.196375,11.116693,13.037011,14.957329,16.877647,18.797965,20.718283,22.638601,24.558919,26.479237,28.399555,30.319873,32.240191,34.160509,36.080827,38.001145,39.921463,41.841781,43.762099,45.682417,47.602735,49.523053,51.443371,53.363689,55.284007,57.204325,59.124643,61.044961,62.965279,64.885597,66.805915,68.726233,70.646551,72.566869,74.487187,76.407505,78.327823,80.248141,82.168459,84.088777,86.009095,88.409492,90.32981,92.250128,94.170446,96.090764,98.011082,99.9314,101.851719,103.772036,105.692354,107.612673,109.53299,111.453308,113.373627,115.293944,117.214262,119.13458,121.054898,122.975216,124.895534,126.815852,128.73617,130.656488,132.576806,134.497124,136.417442,138.337761,140.258079,142.178396,144.098714,146.019033,147.93935,149.859668,151.779987,153.700304,155.620622,157.540941,159.461258,161.381576,163.301895,165.222212,167.14253,169.062849,170.983166,172.903484,174.823802,176.74412,178.664438,180.584756,182.505074,184.425392,186.34571,188.266028,190.186346,192.106664,194.026982,195.9473,197.867618,199.787936,201.708254,203.628572,205.54889,207.469208,211.813],"linhas":[{"imagem":"revisada/linha-01.png","w":1634,"h":310,"pag":1,"de":0,"ate":3,"pontos":[[5.355739,0.111265],[5.835819,0.148409],[6.155871,0.176498],[6.315898,0.197337],[6.475924,0.215333],[6.635951,0.234861],[6.795977,0.255939],[6.956004,0.281209],[7.11603,0.304076],[7.276057,0.338851],[7.756137,0.372089],[8.076189,0.400074],[8.236216,0.420913],[8.396242,0.436304],[8.556269,0.458437],[8.716295,0.479515],[8.876322,0.494906],[9.036348,0.518795],[9.196375,0.546179],[9.676454,0.583323],[9.996507,0.611412],[10.156534,0.632251],[10.31656,0.650247],[10.476587,0.665134],[10.636613,0.685973],[10.79664,0.715214],[10.956667,0.726412],[11.116693,0.75714],[11.596773,0.792837],[11.916825,0.822372],[12.076852,0.839066],[12.236878,0.858602],[12.396905,0.882483],[12.556931,0.902011],[12.716958,0.920007],[12.876984,0.941085],[12.956998,0.949958],[13.037011,0.962425]]},{"imagem":"revisada/linha-02.png","w":1634,"h":273,"pag":1,"de":4,"ate":7,"pontos":[[13.037011,0.093074],[13.517091,0.125322],[13.837143,0.152758],[13.99717,0.17316],[14.157196,0.190719],[14.317223,0.20981],[14.47725,0.23045],[14.637276,0.254005],[14.797303,0.276872],[14.957329,0.311303],[15.117356,0.321375],[15.437409,0.355039],[15.597435,0.369119],[15.757461,0.387149],[15.917488,0.407543],[16.077514,0.425101],[16.237541,0.444201],[16.397568,0.464833],[16.557594,0.479786],[16.71762,0.503675],[16.877647,0.530716],[17.037673,0.544797],[17.357726,0.578358],[17.677779,0.605794],[17.837806,0.624655],[17.997833,0.643746],[18.157859,0.664387],[18.317885,0.681945],[18.477912,0.701036],[18.637938,0.720136],[18.797965,0.748726],[18.957991,0.762816],[19.278045,0.796471],[19.438071,0.810551],[19.598097,0.829884],[19.758124,0.862844],[20.078177,0.892132],[20.238203,0.912214],[20.39823,0.927479],[20.558256,0.945948],[20.718283,0.962425]]},{"imagem":"revisada/linha-03.png","w":1634,"h":334,"pag":1,"de":8,"ate":11,"pontos":[[20.718283,0.089009],[21.038336,0.104417],[21.198363,0.12497],[21.518415,0.152124],[21.678442,0.172503],[21.838468,0.189707],[21.998495,0.208618],[22.158521,0.224923],[22.318548,0.246439],[22.478574,0.272996],[22.638601,0.319349],[23.11868,0.349836],[23.438734,0.374379],[23.59876,0.402599],[23.758786,0.42151],[23.918813,0.438292],[24.07884,0.457202],[24.238866,0.476113],[24.398892,0.497397],[24.558919,0.524155],[25.038998,0.55866],[25.359051,0.587031],[25.439065,0.602974],[25.519078,0.620467],[25.679105,0.637837],[25.839131,0.656739],[25.999157,0.675794],[26.159184,0.694561],[26.319211,0.713472],[26.479237,0.741874],[26.639263,0.759244],[26.79929,0.775549],[26.959316,0.801129],[27.119343,0.815669],[27.279369,0.83458],[27.439396,0.860114],[27.759449,0.885999],[27.919475,0.915239],[28.079502,0.931845],[28.239528,0.949527],[28.399555,0.962425]]},{"imagem":"revisada/linha-04.png","w":1634,"h":288,"pag":1,"de":12,"ate":15,"pontos":[[28.399555,0.094033],[28.879634,0.129885],[29.199687,0.153642],[29.359714,0.174459],[29.51974,0.192108],[29.679767,0.211465],[29.75978,0.238276],[29.839793,0.252071],[29.99982,0.267282],[30.159846,0.294982],[30.319873,0.319227],[30.639926,0.345652],[30.799952,0.373079],[31.120005,0.39404],[31.280032,0.416002],[31.440058,0.432753],[31.600085,0.456634],[31.760111,0.475982],[31.920138,0.491193],[32.000151,0.504091],[32.080164,0.52798],[32.240191,0.555184],[32.72027,0.590539],[33.040323,0.621111],[33.20035,0.64299],[33.520403,0.669498],[33.680429,0.687458],[33.840456,0.706671],[34.000482,0.726019],[34.160509,0.754867],[34.320535,0.769214],[34.640588,0.803255],[34.800615,0.817601],[34.960642,0.835829],[35.120668,0.854938],[35.280694,0.87169],[35.440721,0.895193],[35.600747,0.914541],[35.760774,0.932357],[35.9208,0.948418],[36.080827,0.962425]]},{"imagem":"revisada/linha-05.png","w":1634,"h":266,"pag":1,"de":16,"ate":19,"pontos":[[36.080827,0.08927],[36.240854,0.118789],[36.560907,0.150459],[36.720933,0.168292],[36.960973,0.192084],[37.040986,0.20812],[37.361039,0.238582],[37.521065,0.258489],[37.681092,0.278635],[37.841119,0.296167],[38.001145,0.342731],[38.481224,0.370695],[38.801277,0.403753],[38.961304,0.421055],[39.12133,0.445356],[39.281357,0.461347],[39.441383,0.481493],[39.761436,0.518385],[39.921463,0.545287],[40.241516,0.57145],[40.401542,0.594201],[40.721595,0.625956],[40.881622,0.644561],[41.201675,0.675022],[41.361702,0.695168],[41.441715,0.705755],[41.521728,0.721791],[41.601741,0.735366],[41.841781,0.770677],[42.32186,0.804675],[42.641914,0.839044],[42.80194,0.859087],[43.121993,0.888093],[43.28202,0.905395],[43.442046,0.925541],[43.602072,0.945687],[43.762099,0.962425]]},{"imagem":"revisada/linha-06.png","w":1634,"h":272,"pag":1,"de":20,"ate":23,"pontos":[[43.762099,0.089009],[44.242179,0.127792],[44.562232,0.157175],[44.722258,0.182842],[45.202337,0.21756],[45.442377,0.239372],[45.522391,0.263246],[45.682417,0.291488],[46.162496,0.33027],[46.482549,0.359654],[46.642576,0.381248],[46.962629,0.410631],[47.122656,0.436298],[47.282682,0.451182],[47.442709,0.471576],[47.602735,0.501368],[48.082814,0.538703],[48.242841,0.559098],[48.402867,0.579492],[48.562894,0.599887],[48.722921,0.617676],[48.882947,0.638071],[49.042973,0.658465],[49.203,0.678851],[49.363026,0.701851],[49.523053,0.730204],[49.683079,0.74713],[50.003132,0.780777],[50.323186,0.813315],[50.483212,0.832168],[50.563225,0.861317],[50.803265,0.884426],[50.963291,0.904812],[51.123318,0.925206],[51.283344,0.94335],[51.443371,0.962425]]},{"imagem":"revisada/linha-07.png","w":1634,"h":308,"pag":1,"de":24,"ate":27,"pontos":[[51.443371,0.089009],[51.92345,0.125018],[52.083477,0.139016],[52.243503,0.149474],[52.40353,0.172894],[52.563556,0.187082],[52.723583,0.20601],[52.883609,0.222333],[53.043636,0.250034],[53.203663,0.27291],[53.363689,0.305361],[53.523715,0.337381],[53.683742,0.343354],[53.843768,0.369097],[54.163821,0.390678],[54.323848,0.41245],[54.483874,0.428534],[54.643901,0.442728],[54.803927,0.461656],[54.963954,0.485536],[55.12398,0.500309],[55.284007,0.55606],[55.60406,0.565729],[55.764086,0.586303],[56.084139,0.614692],[56.244166,0.633632],[56.324179,0.661523],[56.564219,0.685765],[56.724245,0.70169],[56.884272,0.720618],[57.044298,0.746545],[57.204325,0.789709],[57.684404,0.81862],[58.004457,0.849859],[58.164484,0.868693],[58.484537,0.897175],[58.644563,0.916103],[58.80459,0.942991],[58.964616,0.947127],[59.124643,0.962425]]},{"imagem":"revisada/linha-08.png","w":1634,"h":278,"pag":2,"de":28,"ate":31,"pontos":[[59.124643,0.094352],[59.444696,0.107316],[59.604722,0.124229],[59.924775,0.153585],[60.084802,0.176166],[60.244828,0.192728],[60.404855,0.212299],[60.564881,0.23187],[60.724908,0.255759],[60.884934,0.271167],[61.044961,0.3031],[61.204987,0.334062],[61.52504,0.362013],[61.685067,0.374769],[61.845093,0.39434],[62.00512,0.418229],[62.325173,0.443431],[62.485199,0.465751],[62.645226,0.482565],[62.725239,0.499255],[62.805252,0.502136],[62.965279,0.532407],[63.445358,0.580203],[63.765411,0.599735],[63.925438,0.62337],[64.085465,0.638877],[64.165478,0.651922],[64.245491,0.664975],[64.405518,0.684537],[64.565544,0.708426],[64.725571,0.727669],[64.885597,0.75464],[65.20565,0.781801],[65.365677,0.796004],[65.68573,0.828204],[65.845756,0.847537],[66.165809,0.879657],[66.325835,0.897912],[66.565875,0.921268],[66.645888,0.939983],[66.725902,0.948637],[66.805915,0.962425]]},{"imagem":"revisada/linha-09.png","w":1634,"h":278,"pag":2,"de":32,"ate":35,"pontos":[[66.805915,0.093595],[67.285995,0.120549],[67.606048,0.151463],[67.766074,0.1727],[68.086127,0.199468],[68.246153,0.218203],[68.326167,0.229345],[68.40618,0.240627],[68.566206,0.254666],[68.726233,0.293057],[69.046286,0.31698],[69.206312,0.346479],[69.526365,0.37058],[69.686392,0.393785],[69.846418,0.410339],[70.006445,0.424898],[70.166472,0.443611],[70.326498,0.465328],[70.486525,0.485224],[70.646551,0.514884],[70.806578,0.529389],[70.966604,0.545498],[71.126631,0.570883],[71.286657,0.582925],[71.446683,0.604482],[71.60671,0.623204],[71.766736,0.641679],[71.926763,0.657788],[72.086789,0.684617],[72.326829,0.706079],[72.406842,0.722022],[72.566869,0.755055],[72.886922,0.780511],[73.046948,0.796381],[73.206975,0.815095],[73.367002,0.836422],[73.527028,0.85253],[73.687055,0.871244],[73.847081,0.898122],[74.007108,0.911276],[74.167134,0.92999],[74.32716,0.951274],[74.487187,0.962425]]},{"imagem":"revisada/linha-10.png","w":1634,"h":247,"pag":2,"de":36,"ate":39,"pontos":[[74.487187,0.089009],[74.967266,0.127166],[75.287319,0.156052],[75.447346,0.177328],[75.767399,0.206215],[75.927425,0.226275],[76.087452,0.246105],[76.247478,0.266165],[76.407505,0.29563],[76.727558,0.324516],[76.887585,0.344347],[76.967598,0.36029],[77.047611,0.376242],[77.207637,0.391532],[77.367664,0.4128],[77.687717,0.441686],[77.847743,0.462963],[78.167796,0.491849],[78.327823,0.522671],[78.487849,0.537721],[78.647876,0.552595],[78.807902,0.576302],[78.967929,0.596371],[79.127955,0.616431],[79.287982,0.636499],[79.448009,0.653954],[79.608035,0.674023],[79.768061,0.694083],[79.928088,0.714151],[80.088114,0.736817],[80.248141,0.764835],[80.408167,0.781435],[80.72822,0.816445],[81.2083,0.854704],[81.528353,0.880644],[81.688379,0.900704],[81.848406,0.920772],[82.008432,0.944979],[82.168459,0.962425]]},{"imagem":"revisada/linha-11.png","w":1634,"h":295,"pag":2,"de":40,"ate":42,"pontos":[[82.168459,0.087563],[82.328485,0.109134],[82.488512,0.133311],[82.648538,0.159688],[82.968591,0.196592],[83.128618,0.220126],[83.448671,0.260855],[83.608697,0.287605],[83.768724,0.304248],[83.92875,0.331077],[84.088777,0.3586],[84.40883,0.396411],[84.568856,0.419038],[84.888909,0.459701],[85.048936,0.47687],[85.368989,0.518597],[85.529015,0.541359],[85.769055,0.574864],[85.849068,0.584074],[86.009095,0.640352],[86.169121,0.668684],[86.329148,0.688705],[86.489174,0.712882],[86.809227,0.751748],[86.969254,0.777371],[87.449333,0.823355],[87.769386,0.863384],[87.929413,0.882331],[88.249466,0.920133],[88.409492,0.962425]]},{"imagem":"revisada/linha-12.png","w":1634,"h":257,"pag":2,"de":43,"ate":45,"pontos":[[88.409492,0.114612],[88.729545,0.147093],[88.889572,0.170481],[89.209625,0.210935],[89.369651,0.237685],[89.449665,0.247916],[89.529678,0.263508],[89.609691,0.2791],[89.689704,0.294692],[89.769718,0.310283],[89.849731,0.327623],[89.929744,0.341467],[90.009757,0.357059],[90.089771,0.380948],[90.169784,0.392385],[90.32981,0.423731],[90.649863,0.462972],[90.729877,0.474409],[90.80989,0.494839],[91.129943,0.531068],[91.289969,0.555689],[91.369983,0.570313],[91.610022,0.598515],[91.770049,0.623349],[91.930075,0.647883],[92.010089,0.655436],[92.090102,0.671379],[92.170115,0.687331],[92.250128,0.721023],[92.570181,0.752329],[92.730208,0.775717],[92.890234,0.795397],[93.050261,0.819257],[93.210287,0.839801],[93.53034,0.879272],[93.690367,0.895669],[93.850393,0.923212],[94.01042,0.942445],[94.170446,0.962425]]},{"imagem":"revisada/linha-13.png","w":1634,"h":279,"pag":2,"de":46,"ate":48,"pontos":[[94.170446,0.087707],[94.490499,0.129585],[94.650526,0.157347],[94.970579,0.198986],[95.130605,0.226986],[95.450658,0.266021],[95.610685,0.293877],[95.770711,0.321746],[95.850725,0.34305],[96.090764,0.386835],[96.410817,0.429756],[96.570844,0.452601],[96.890897,0.500618],[97.050923,0.52992],[97.290963,0.562569],[97.45099,0.590349],[97.531003,0.604837],[97.691029,0.635299],[97.851056,0.663154],[98.011082,0.699595],[98.171109,0.723982],[98.331135,0.748582],[98.491162,0.776343],[98.971241,0.833232],[99.291295,0.873714],[99.451321,0.90157],[99.771374,0.941802],[99.9314,0.962425]]},{"imagem":"revisada/linha-14.png","w":1634,"h":255,"pag":2,"de":49,"ate":51,"pontos":[[99.9314,0.10252],[100.251453,0.143203],[100.41148,0.16776],[100.731533,0.206911],[100.811546,0.224312],[100.891559,0.247303],[101.211613,0.292295],[101.371639,0.31572],[101.691692,0.353568],[101.851719,0.384853],[102.171772,0.424242],[102.331798,0.450245],[102.651851,0.486647],[102.811877,0.522563],[103.13193,0.551887],[103.291957,0.581811],[103.451983,0.604083],[103.61201,0.633033],[103.692023,0.647582],[103.772036,0.680605],[104.09209,0.715592],[104.252116,0.744439],[104.572169,0.786298],[104.732196,0.809544],[104.892222,0.833036],[105.052249,0.869944],[105.132262,0.885796],[105.212275,0.904644],[105.532328,0.946733],[105.692354,0.962425]]},{"imagem":"revisada/linha-15.png","w":1634,"h":338,"pag":2,"de":52,"ate":55,"pontos":[[105.692354,0.090382],[106.172434,0.127459],[106.33246,0.137824],[106.652513,0.173092],[106.81254,0.186405],[106.972566,0.201844],[107.132593,0.219889],[107.29262,0.237934],[107.452646,0.255978],[107.612673,0.295472],[107.932726,0.322539],[108.092752,0.350744],[108.252779,0.361973],[108.412805,0.380018],[108.572831,0.404877],[108.732858,0.416107],[108.892884,0.434151],[109.052911,0.458819],[109.212937,0.480162],[109.292951,0.486703],[109.372964,0.491578],[109.53299,0.531081],[109.693017,0.542893],[109.853043,0.560134],[110.01307,0.577536],[110.333123,0.602402],[110.413136,0.614426],[110.49315,0.642392],[110.573163,0.646193],[110.733189,0.670082],[110.813203,0.677951],[110.973229,0.695995],[111.133256,0.71404],[111.293282,0.737929],[111.453308,0.763149],[111.613335,0.777813],[111.773361,0.801703],[111.933388,0.818197],[112.093414,0.845997],[112.253441,0.860024],[112.413467,0.879515],[112.893547,0.912374],[113.2136,0.940991],[113.293613,0.951473],[113.373627,0.962425]]},{"imagem":"revisada/linha-16.png","w":1634,"h":354,"pag":3,"de":56,"ate":59,"pontos":[[113.373627,0.089009],[113.69368,0.11475],[113.853706,0.134318],[114.173759,0.161599],[114.333785,0.179888],[114.493812,0.196302],[114.653838,0.214424],[114.813865,0.22994],[115.133918,0.265291],[115.293944,0.290699],[115.774024,0.323712],[115.93405,0.341834],[116.094077,0.361497],[116.254103,0.380433],[116.334117,0.39493],[116.41413,0.406355],[116.574157,0.424477],[116.65417,0.436561],[116.734183,0.452792],[116.814196,0.471545],[116.89421,0.497923],[116.974223,0.518217],[117.054236,0.526476],[117.214262,0.557126],[117.534315,0.579992],[117.694342,0.598122],[118.014395,0.625301],[118.094408,0.637385],[118.174421,0.652218],[118.494474,0.679491],[118.654501,0.696969],[118.814527,0.712891],[118.974554,0.731021],[119.13458,0.764756],[119.294607,0.778723],[119.454633,0.799697],[119.61466,0.822084],[119.774687,0.833871],[119.934713,0.844036],[120.094739,0.862324],[120.254766,0.877436],[120.414792,0.895558],[120.494806,0.914619],[120.574819,0.93949],[121.054898,0.962425]]},{"imagem":"revisada/linha-17.png","w":1634,"h":272,"pag":3,"de":60,"ate":63,"pontos":[[121.054898,0.097709],[121.134912,0.102513],[121.214925,0.113997],[121.374951,0.126904],[121.454965,0.150794],[121.534978,0.164328],[121.695004,0.178705],[121.855031,0.195927],[122.015057,0.215889],[122.33511,0.237929],[122.495137,0.258789],[122.81519,0.289851],[122.975216,0.316214],[123.295269,0.344992],[123.455296,0.355206],[123.615322,0.379095],[123.775349,0.392162],[123.935375,0.411575],[124.255428,0.434164],[124.415455,0.454628],[124.735508,0.485249],[124.895534,0.511146],[125.215587,0.550018],[125.375614,0.560232],[125.455627,0.571716],[125.53564,0.583191],[125.615654,0.594675],[125.695667,0.60615],[125.77568,0.617633],[125.855693,0.631858],[126.01572,0.64633],[126.095733,0.657805],[126.175746,0.66928],[126.25576,0.680764],[126.335773,0.696316],[126.415786,0.710536],[126.575813,0.736689],[126.655826,0.746561],[126.815852,0.774338],[127.135905,0.800408],[127.295932,0.814777],[127.615985,0.844756],[127.776011,0.860571],[128.096065,0.8878],[128.256091,0.90529],[128.576144,0.932654],[128.656157,0.954113],[128.73617,0.962425]]},{"imagem":"revisada/linha-18.png","w":1634,"h":265,"pag":3,"de":64,"ate":65,"pontos":[[128.73617,0.087563],[128.896197,0.120213],[129.056223,0.150258],[129.136237,0.172024],[129.21625,0.193783],[129.296263,0.215549],[129.376276,0.239921],[129.45629,0.263135],[129.536303,0.272882],[129.616316,0.29464],[129.696329,0.319156],[130.016382,0.367983],[130.096396,0.38975],[130.176409,0.411516],[130.256422,0.440755],[130.496462,0.478229],[130.656488,0.517424],[130.976541,0.570316],[131.136568,0.602967],[131.216581,0.628163],[131.296594,0.64993],[131.376608,0.675996],[131.456621,0.682891],[131.536634,0.704657],[131.616647,0.730467],[131.696661,0.748182],[131.776674,0.769949],[131.856687,0.791716],[132.016714,0.828445],[132.096727,0.85027],[132.17674,0.867891],[132.256754,0.889657],[132.41678,0.922307],[132.496793,0.944074],[132.576806,0.962425]]},{"imagem":"revisada/linha-19.png","w":1634,"h":276,"pag":3,"de":66,"ate":68,"pontos":[[132.576806,0.084971],[132.65682,0.112158],[132.736833,0.125352],[132.89686,0.143294],[133.056886,0.167226],[133.136899,0.194405],[133.376939,0.221982],[133.536965,0.245901],[133.857018,0.284619],[134.017045,0.308444],[134.337098,0.348577],[134.497124,0.381111],[134.817177,0.415683],[134.977204,0.442407],[135.13723,0.467643],[135.297257,0.484124],[135.457283,0.508448],[135.61731,0.531962],[135.777336,0.570715],[135.937363,0.586551],[136.097389,0.607865],[136.257416,0.635939],[136.417442,0.689199],[136.577469,0.713278],[136.737495,0.731052],[136.897522,0.758941],[137.137562,0.782468],[137.217575,0.798397],[137.377601,0.822316],[137.537628,0.846235],[137.697654,0.870155],[137.857681,0.896823],[138.017708,0.917994],[138.177734,0.941913],[138.337761,0.962425]]},{"imagem":"revisada/linha-20.png","w":1634,"h":284,"pag":3,"de":69,"ate":71,"pontos":[[138.337761,0.093981],[138.497787,0.115249],[138.657813,0.137089],[138.81784,0.15958],[138.977867,0.184915],[139.137893,0.210249],[139.297919,0.235584],[139.457946,0.26091],[139.617973,0.286244],[139.777999,0.315656],[139.858012,0.332517],[140.098052,0.367207],[140.258079,0.419139],[140.738158,0.46716],[140.898185,0.489889],[141.058211,0.515223],[141.218237,0.543938],[141.378264,0.565892],[141.53829,0.591227],[141.698317,0.616561],[141.858343,0.641896],[142.01837,0.66723],[142.178396,0.701141],[142.338423,0.725612],[142.498449,0.749636],[142.658476,0.779034],[142.978529,0.811652],[143.138555,0.834143],[143.458608,0.876291],[143.618635,0.90172],[143.938688,0.939713],[144.098714,0.962425]]},{"imagem":"revisada/linha-21.png","w":1634,"h":260,"pag":3,"de":72,"ate":75,"pontos":[[144.098714,0.089104],[144.258741,0.104479],[144.418767,0.120635],[144.578794,0.141021],[144.738821,0.161407],[144.898847,0.181793],[145.058873,0.206334],[145.2189,0.222565],[145.378927,0.242951],[145.538953,0.263337],[145.698979,0.283723],[145.859006,0.304108],[146.019033,0.340116],[146.339085,0.366536],[146.499112,0.390973],[146.819165,0.421571],[146.979191,0.44832],[147.299244,0.480206],[147.459271,0.497973],[147.779324,0.526535],[147.93935,0.552149],[148.259403,0.582588],[148.41943,0.604421],[148.739483,0.621698],[148.899509,0.641884],[149.219562,0.669709],[149.379589,0.6927],[149.699642,0.728513],[149.859668,0.754507],[150.339748,0.796035],[150.499775,0.809606],[150.659801,0.829992],[150.819827,0.855746],[150.979854,0.879539],[151.139881,0.895907],[151.299907,0.917514],[151.61996,0.948418],[151.779987,0.962425]]},{"imagem":"revisada/linha-22.png","w":1634,"h":271,"pag":3,"de":76,"ate":79,"pontos":[[151.779987,0.089022],[152.100039,0.116575],[152.260066,0.132916],[152.420093,0.154698],[152.580119,0.174122],[152.740145,0.19306],[153.060198,0.223375],[153.220225,0.242466],[153.380251,0.260196],[153.460265,0.273481],[153.540278,0.296349],[153.700304,0.321008],[153.860331,0.338643],[154.020357,0.354181],[154.180384,0.376609],[154.500437,0.407329],[154.660463,0.42456],[154.82049,0.444141],[154.980516,0.471941],[155.140543,0.4871],[155.300569,0.506285],[155.460596,0.52702],[155.620622,0.552741],[155.780649,0.571782],[155.940675,0.590959],[156.100702,0.610288],[156.420755,0.636313],[156.580781,0.659802],[156.900835,0.687106],[157.060861,0.703448],[157.220887,0.722625],[157.300901,0.735412],[157.380914,0.748199],[157.540941,0.778602],[157.860993,0.799915],[158.02102,0.828596],[158.341073,0.850747],[158.501099,0.869932],[158.821152,0.898697],[158.981179,0.917882],[159.141205,0.937067],[159.301232,0.946938],[159.461258,0.962425]]},{"imagem":"revisada/linha-23.png","w":1634,"h":308,"pag":3,"de":80,"ate":83,"pontos":[[159.461258,0.087707],[159.941338,0.128815],[160.261391,0.161592],[160.421417,0.183196],[160.661457,0.2107],[160.901497,0.235446],[161.22155,0.270829],[161.381576,0.300901],[161.861656,0.347362],[162.021682,0.361472],[162.181709,0.37142],[162.341735,0.394318],[162.661789,0.420614],[162.821815,0.43946],[163.141868,0.478997],[163.301895,0.504396],[163.621947,0.534186],[163.781974,0.558637],[163.942001,0.580326],[164.102027,0.606171],[164.262053,0.627766],[164.582106,0.656253],[164.742133,0.684245],[164.902159,0.69964],[165.062186,0.729502],[165.222212,0.755296],[165.702292,0.800717],[165.862318,0.813322],[166.022345,0.824765],[166.182371,0.846369],[166.342398,0.857367],[166.502424,0.879057],[166.662451,0.90336],[166.822477,0.922445],[166.982504,0.948289],[167.14253,0.962425]]},{"imagem":"revisada/linha-24.png","w":1634,"h":283,"pag":4,"de":84,"ate":87,"pontos":[[167.14253,0.087707],[167.62261,0.128985],[167.942663,0.161635],[168.102689,0.183247],[168.582769,0.224516],[168.902822,0.257167],[169.062849,0.286729],[169.542928,0.328007],[169.862981,0.360657],[170.023008,0.386334],[170.503087,0.423539],[170.82314,0.456189],[170.983166,0.487066],[171.143193,0.503845],[171.30322,0.519945],[171.463246,0.545299],[171.623272,0.5644],[171.783299,0.590244],[171.943326,0.61041],[172.103352,0.629512],[172.263378,0.651218],[172.423405,0.672925],[172.583432,0.694623],[172.743458,0.718935],[172.903484,0.748592],[173.063511,0.766829],[173.223537,0.782929],[173.383564,0.807879],[173.863643,0.854324],[174.183696,0.879503],[174.343723,0.903815],[174.503749,0.922916],[174.663776,0.939194],[174.823802,0.962425]]},{"imagem":"revisada/linha-25.png","w":1634,"h":322,"pag":4,"de":88,"ate":91,"pontos":[[174.823802,0.087707],[175.143856,0.10711],[175.303882,0.131764],[175.623935,0.156493],[175.783962,0.180532],[175.943988,0.198551],[176.104014,0.223646],[176.264041,0.250396],[176.424068,0.271425],[176.584094,0.292543],[176.74412,0.341286],[177.2242,0.375235],[177.544253,0.401321],[177.624266,0.42278],[177.70428,0.446073],[177.944319,0.469903],[178.024332,0.479846],[178.184359,0.500875],[178.344386,0.521904],[178.504412,0.542934],[178.664438,0.579506],[179.144518,0.612162],[179.464571,0.643705],[179.624597,0.66734],[179.94465,0.699122],[180.104677,0.720151],[180.264703,0.738337],[180.42473,0.758264],[180.584756,0.791983],[181.064836,0.816086],[181.544916,0.858686],[181.704942,0.886731],[181.864968,0.892444],[182.024995,0.912728],[182.345048,0.947115],[182.505074,0.962425]]},{"imagem":"revisada/linha-26.png","w":1634,"h":298,"pag":4,"de":92,"ate":95,"pontos":[[182.505074,0.093051],[182.825128,0.10916],[182.985154,0.131459],[183.305207,0.163921],[183.465234,0.193419],[183.785286,0.219066],[183.945313,0.244778],[184.10534,0.266505],[184.265366,0.283997],[184.425392,0.316861],[184.585419,0.348959],[184.745445,0.362431],[184.905472,0.385426],[185.225525,0.413678],[185.385551,0.435324],[185.705604,0.465181],[185.865631,0.486819],[186.025657,0.508465],[186.185684,0.52018],[186.34571,0.5531],[186.665763,0.571801],[186.82579,0.590035],[187.145843,0.626642],[187.30587,0.648447],[187.625922,0.664709],[187.785949,0.689105],[188.106002,0.718817],[188.266028,0.751681],[188.586082,0.781133],[188.746108,0.80498],[189.066161,0.838084],[189.226188,0.859628],[189.54624,0.88934],[189.706267,0.917891],[190.02632,0.946292],[190.186346,0.962425]]},{"imagem":"revisada/linha-27.png","w":1634,"h":293,"pag":4,"de":96,"ate":99,"pontos":[[190.186346,0.087967],[190.506399,0.109675],[190.666426,0.131918],[190.986479,0.16101],[191.146505,0.181951],[191.466558,0.207145],[191.626585,0.226639],[191.786611,0.245268],[191.946638,0.26359],[192.106664,0.290901],[192.426717,0.324293],[192.586744,0.355041],[192.906797,0.383641],[193.066823,0.400214],[193.386876,0.433064],[193.546903,0.45308],[193.866956,0.475421],[194.026982,0.502865],[194.347036,0.532102],[194.507062,0.557691],[194.827115,0.580841],[194.987142,0.603084],[195.147168,0.624777],[195.227181,0.64922],[195.307194,0.662222],[195.467221,0.681716],[195.627248,0.700346],[195.787274,0.715824],[195.9473,0.755473],[196.267353,0.780644],[196.42738,0.802338],[196.587406,0.819632],[196.747433,0.839126],[196.907459,0.861369],[197.227512,0.893314],[197.387539,0.909955],[197.547565,0.926844],[197.707592,0.946338],[197.867618,0.962425]]},{"imagem":"revisada/linha-28.png","w":1634,"h":280,"pag":4,"de":100,"ate":103,"pontos":[[197.867618,0.089441],[198.187671,0.104666],[198.347698,0.124036],[198.667751,0.154005],[198.827777,0.193212],[199.14783,0.220496],[199.307857,0.243814],[199.62791,0.265652],[199.787936,0.305867],[200.10799,0.333559],[200.268016,0.35953],[200.428042,0.373699],[200.588069,0.391738],[200.748096,0.410837],[200.908122,0.426238],[201.228175,0.459819],[201.388202,0.476964],[201.708254,0.516412],[201.868281,0.531812],[202.188334,0.560466],[202.34836,0.580429],[202.508387,0.603683],[202.668413,0.621242],[202.82844,0.637745],[202.988466,0.656844],[203.148493,0.675952],[203.308519,0.695052],[203.468546,0.716765],[203.628572,0.743815],[203.788599,0.759454],[204.108652,0.791576],[204.268678,0.808071],[204.428705,0.831325],[204.588731,0.848883],[204.748758,0.865386],[204.908784,0.884486],[205.068811,0.903585],[205.228837,0.922693],[205.388864,0.944398],[205.54889,0.962425]]},{"imagem":"revisada/linha-29.png","w":1634,"h":380,"pag":4,"de":104,"ate":105,"pontos":[[205.54889,0.087563],[205.708917,0.128013],[206.02897,0.197357],[206.188996,0.238663],[206.349023,0.275742],[206.50905,0.31812],[206.669076,0.359426],[206.829102,0.403345],[206.989129,0.447256],[207.149155,0.491175],[207.309182,0.535086],[207.469208,0.589561],[207.629235,0.630003],[207.789261,0.666413],[207.869275,0.695684],[207.949288,0.724964],[208.269341,0.787192],[208.429367,0.835525],[211.813,0.962425]]}],"paginas":4,"pdf":4,"arquivos":[["MIDI de pauta","revisada/partitura.mid"],["MIDI tocado","revisada/interpretacao.mid"],["MusicXML","revisada/partitura.musicxml"],["MP3","revisada.mp3"],["MuseScore em MP3","editor.mp3"],["Piano · parâmetros","timbre.json"]]}},"tempos":[],"linhas":[],"gravacoes":[["Original","original.mp3"],["Transcrição","revisada.mp3"]],"extras":[],"paginas":4,"rascunho":false,"receita":"A versão C usa a dinâmica do MIDI tocado e nove parciais por tecla, com ataque de 4 ms e liberação de 29 a 57 ms. O timbre foi medido no áudio enviado. Os parâmetros por tecla estão em Arquivos."}</script>
+<script>
+'use strict'
+function relogioSaida(c){
+ const agora=c.currentTime,t=c.getOutputTimestamp?.();
+ if(t?.performanceTime>0&&t.contextTime>0&&performance.now()-t.performanceTime<80){
+  const pos=t.contextTime+(performance.now()-t.performanceTime)/1000;
+  if(pos<=agora+.003&&pos>agora-.50)return Math.min(agora,pos);
+ }
+ return agora-Math.min(.50,(c.baseLatency||0)+(c.outputLatency||0));
+}
+// O áudio já agendado é a referência. Oscilações momentâneas do dispositivo
+// só influenciam a velocidade da imagem. A posição das amostras não muda.
+let ultimoAjuste=-1,erroVideo=0;
+function alinharVideo(video,instante,ritmo,agora){
+ if(video.paused||video.seeking||video.ended||!Number.isFinite(instante))return;
+ if(ultimoAjuste>=0&&agora-ultimoAjuste<.105)return;
+ if(!video.muted)video.muted=true;
+ const delta=instante-video.currentTime;
+ erroVideo=ultimoAjuste<0?0:erroVideo*.74+delta*.26;
+ ultimoAjuste=agora;
+ const correcao=Math.abs(erroVideo)<.014?0:Math.max(-.10,Math.min(.10,erroVideo*.70));
+ const novo=Math.max(.25,Math.round((ritmo+correcao)*1000)/1000);
+ if(Math.abs(novo-video.playbackRate)>.002||(!correcao&&video.playbackRate!==ritmo))video.playbackRate=novo;
+}
+function prepararImagem(video,ritmo){
+ ultimoAjuste=-1;erroVideo=0;
+ video.muted=true;video.defaultMuted=true;
+ if(video.playbackRate!==ritmo)video.playbackRate=ritmo;
+}
+// As extremidades de cada execução têm rampas próprias. Encerrar uma fonte
+// em uma amostra de grande amplitude não pode criar um degrau na saída.
+function comRampa(c,destino,quando,ligar){
+ const g=c.createGain(),p=g.gain;
+ const suave=!!p.linearRampToValueAtTime&&!!p.setValueAtTime;
+ if(suave){
+  p.setValueAtTime(0,quando);
+  p.linearRampToValueAtTime(1,quando+.012);
+ }
+ g.connect(destino);
+ const no=ligar(g);
+ let encerrado=false;
+ function liberar(){try{no.stop()}catch{}try{no.disconnect()}catch{}try{g.disconnect()}catch{}}
+ function encerrar(){
+  if(encerrado)return;
+  encerrado=true;
+  if(!suave||c.state!=='running'){liberar();return}
+  const agora=c.currentTime;
+  if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(agora);
+  else{
+   const atual=p.value;
+   p.cancelScheduledValues?.(agora);p.setValueAtTime(atual,agora);
+  }
+  p.linearRampToValueAtTime(0,agora+.012);
+  setTimeout(liberar,45);
+ }
+ return {buffer:no.buffer,stop:encerrar,disconnect:encerrar,preencher:no.preencher};
+}
+let guia=null;
+function prepararGuia(b){
+ if(!b.getChannelData)return;
+ guia=b.getChannelData(0).slice();
+}
+function casarOndas(amostras,alvo,ant,sr){
+ const raio=Math.round(.009*sr),trecho=Math.round(.021*sr);
+ const esquerda=Math.max(0,alvo-raio),direita=Math.min(amostras.length-trecho-1,alvo+raio);
+ if(ant<0||ant+trecho>=amostras.length||direita<=esquerda)return alvo;
+ let melhor=alvo,pico=-Infinity;
+ function procurar(de,ate,salto,passo){
+  for(let p=de;p<=ate;p+=salto){
+   let xy=0,x2=1.e-12,y2=1.e-12;
+   for(let i=0;i<trecho;i+=passo){
+    const x=amostras[ant+i],y=amostras[p+i];
+    xy+=x*y;x2+=x*x;y2+=y*y;
+   }
+   const score=xy/Math.sqrt(x2*y2)-.055*Math.abs(p-alvo)/raio;
+   if(score>pico){pico=score;melhor=p}
+  }
+ }
+ procurar(esquerda,direita,5,7);
+ const centro=melhor;pico=-Infinity;
+ procurar(Math.max(esquerda,centro-5),Math.min(direita,centro+5),1,2);
+ return melhor;
+}
+function esticar(c,b,para,quando,de,fator){
+ const partes=new Set(),sr=b.sampleRate,passo=Math.round(.038*sr),salto=passo/sr;
+ let n=0,anterior=-1,parado=false;
+ function preencher(){
+  if(parado)return;
+  while(quando+n*salto<c.currentTime+.36){
+   const inicio=quando+n*salto;
+   const alvo=Math.round((de+n*salto*fator-salto*(1-fator))*sr);
+   if(alvo>=b.length)break;
+   const pos=n===0?Math.max(0,alvo):casarOndas(guia,Math.max(0,alvo),anterior+passo,sr);
+   const s=c.createBufferSource(),g=c.createGain();
+   // Comece em silêncio inclusive se o renderizador arredondar o início um quadro para trás.
+   g.gain.value=n?0:1;
+   s.buffer=b;s.connect(g);g.connect(para);
+   g.gain.setValueAtTime(n?0:1,inicio);
+   g.gain.linearRampToValueAtTime(1,inicio+salto);
+   g.gain.linearRampToValueAtTime(0,inicio+2*salto);
+   s.start(inicio,pos/sr,2*salto);
+   s.onended=()=>{s.disconnect();g.disconnect();partes.delete(s);if(!parado)preencher()};
+   partes.add(s);n++;anterior=pos;
+  }
+ }
+ preencher();
+ return {buffer:b,stop(){parado=true;for(const s of partes){s.onended=null;try{s.stop()}catch{}s.disconnect()}partes.clear()},disconnect(){},preencher};
+}
+
+// A forma de onda e o espectrograma editam um único intervalo, em segundos.
+function milissegundos(t){
+ if(t===null||!Number.isFinite(t))return '';
+ const n=Math.max(0,Math.round(t*1000));
+ return Math.floor(n/60000)+':'+String(Math.floor(n/1000)%60).padStart(2,'0')+','+String(n%1000).padStart(3,'0');
+}
+function emSegundos(valor){
+ const x=String(valor).trim().match(/^(?:(\d{1,3}):)?(\d{1,4})(?:[.,](\d{1,3}))?$/);
+ if(!x||(x[1]&&+x[2]>=60))return NaN;
+ return Number(x[1]||0)*60+Number(x[2])+Number('0.'+(x[3]||0));
+}
+function montarTrechos({fim,ler,posicao,saltar,alterar,reproduzir,taxa,mudarTaxa,tom,mudarTom,onda,inicioSolo}){
+ const el=id=>document.getElementById(id),mapa=onda.closest('.mapa');
+ let selecao=null;const delegados=[];
+ const intervaloMinimo=.120;
+ const minmax=(n,mi,ma)=>Math.min(ma,Math.max(mi,n));
+ const quant=n=>Math.round(n*1000)/1000;
+ const velocidades=el('rate').cloneNode(true);
+ velocidades.id='velocidadeTrecho';velocidades.title='Velocidade de estudo';velocidades.setAttribute('aria-label',velocidades.title);
+ const controles=document.createElement('div');
+ controles.className='comandosTrecho';
+ controles.innerHTML='<label class="tomEstudo"><input type="checkbox" id="tomOriginal" checked> Tom original</label>';
+ controles.prepend(velocidades);
+ const titulo=mapa.previousElementSibling;
+ const estado=titulo.querySelector('output');
+ titulo.append(controles);
+ const dados=document.createElement('div');dados.className='limitesTrecho';
+ dados.innerHTML='<label>Início <input id="deMs" placeholder="0:00,000" autocomplete="off" spellcheck="false" aria-label="Início do trecho com milissegundos"></label><span aria-hidden="true">–</span><label>Fim <input id="ateMs" placeholder="0:00,000" autocomplete="off" spellcheck="false" aria-label="Fim do trecho com milissegundos"></label><button id="apagarTrecho" type="button" aria-label="Limpar trecho" title="Limpar trecho">×</button>';
+ if(estado)dados.append(estado);
+ mapa.after(dados);
+ if(inicioSolo){
+  const solo=document.createElement('a');solo.className='soloTrecho';solo.href='#solo';
+  solo.title='Ir à entrada em '+milissegundos(inicioSolo);solo.textContent='Entrada';
+  solo.onclick=e=>{e.preventDefault();alterar(null,null);saltar(inicioSolo)};
+  mapa.append(solo);
+ }
+ const de=el('deMs'),ate=el('ateMs'),apagar=el('apagarTrecho');
+ function atualizar(){
+  const [a,b]=ler();
+  if(document.activeElement!==de)de.value=milissegundos(a);
+  if(document.activeElement!==ate)ate.value=milissegundos(b);
+  apagar.disabled=a===null;
+  if(estado&&a!==null&&b!==null)estado.textContent=(b-a).toFixed(3).replace('.',',')+' s';
+  else if(estado)estado.textContent=a===null?'Arraste para repetir':'Defina o fim';
+  for(const {regiao,janela} of delegados){
+   const [de,ate]=janela();
+   regiao.hidden=a===null||a>ate||b!==null&&b<de;
+   if(!regiao.hidden){
+    const x=minmax(100*(a-de)/(ate-de),0,100),y=b===null?x:minmax(100*(b-de)/(ate-de),0,100);
+    regiao.style.left=x+'%';regiao.style.width=b===null?'2px':(y-x)+'%';
+    regiao.classList.toggle('foraEsquerda',a<de);
+    regiao.classList.toggle('foraDireita',b>ate||b===null);
+   }
+  }
+  for(const o of velocidades.options)o.selected=Number(o.value)===taxa();
+  el('tomOriginal').checked=tom();
+ }
+ function concluir(x,y,play=true){
+  x=quant(minmax(x,0,fim-intervaloMinimo));y=quant(minmax(y,x+intervaloMinimo,fim));
+  alterar(x,y);saltar(x);atualizar();
+  if(play)reproduzir();
+  document.dispatchEvent(new Event('pm:trecho'));
+ }
+ function validar(event){
+  const input=event.target,x=emSegundos(de.value),y=emSegundos(ate.value);
+  const valor=input===de?x:y;
+  if(!de.value.trim()&&!ate.value.trim()){apagar.click();return}
+  if(!Number.isFinite(valor)||valor<0||valor>fim||x>fim-intervaloMinimo||Number.isFinite(x+y)&&y-x<intervaloMinimo-.0001){
+   input.setCustomValidity('Use 0:31,250 e deixe pelo menos 120 ms entre o início e o fim.');
+   input.reportValidity();return;
+  }
+  for(const campo of [de,ate])campo.setCustomValidity('');
+  if(!Number.isFinite(y)){alterar(x,null);saltar(x)}
+  else concluir(Number.isFinite(x)?x:Math.max(0,Math.min(posicao(),y-.12)),y,false);
+  atualizar();
+ }
+ for(const input of [de,ate]){
+  input.onchange=validar;
+  input.oninput=()=>input.setCustomValidity('');
+  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur()}if(e.key==='Escape'){input.value=milissegundos(ler()[Number(input===ate)]);input.setCustomValidity('');input.blur()}};
+  input.onblur=()=>{if(input.validity.valid)atualizar()};
+ }
+ apagar.onclick=()=>{alterar(null,null);for(const campo of [de,ate])campo.setCustomValidity('');atualizar()};
+ velocidades.onchange=e=>{mudarTaxa(+e.target.value);atualizar()};
+ el('tomOriginal').onchange=e=>{mudarTom(e.target.checked);atualizar()};
+ function vincular(alvo,janela){
+  const bloco=alvo.parentElement;
+  const regiao=document.createElement('span'),dica=document.createElement('span');
+  regiao.className='trechoDestacado';dica.className='dicaTempo';dica.hidden=true;
+  regiao.setAttribute('aria-hidden','true');dica.setAttribute('aria-hidden','true');
+  regiao.append(document.createElement('i'),document.createElement('i'));
+  bloco.append(regiao,dica);delegados.push({regiao,janela});
+  alvo.classList.add('arrastarTrecho');
+  function ponto(e){
+   const r=alvo.getBoundingClientRect(),[li,ls]=selecao?.alvo===alvo?selecao.faixa:janela();
+   const frac=minmax((e.clientX-r.left)/Math.max(1,r.width),0,1);
+   const t=quant(li+frac*(ls-li)),[a,b]=ler();
+   const px=n=>n===null?Infinity:Math.abs(n-t)*r.width/(ls-li);
+   const esq=px(a),dir=px(b),limite=e.pointerType==='touch'?15:8;
+   const lado=b===null||Math.min(esq,dir)>limite?'':esq<=dir?'inicio':'fim';
+   const destaque=selecao?.lado||lado;
+   regiao.dataset.borda=destaque;alvo.style.cursor=destaque?'col-resize':'crosshair';
+   dica.textContent=milissegundos(t);dica.style.left=minmax(frac*100,11,89)+'%';dica.hidden=false;
+   return {t,lado};
+  }
+  function sair(){
+   dica.hidden=true;regiao.dataset.borda='';alvo.style.cursor='crosshair';
+  }
+  alvo.onpointerdown=e=>{
+   if(selecao||e.button!==0||e.isPrimary===false)return;
+   e.preventDefault();
+   const {t,lado}=ponto(e);
+   selecao={alvo,faixa:janela(),id:e.pointerId,par:ler(),x:e.clientX,lado,t,moveu:false};
+   alvo.setPointerCapture?.(e.pointerId);
+   alvo.focus({preventScroll:true});
+  };
+  function mover(e){
+   if(selecao&&selecao.alvo!==alvo)return;
+   const {t}=ponto(e);
+   if(!selecao||e.pointerId!==selecao.id)return;
+   if(!selecao.moveu&&Math.abs(e.clientX-selecao.x)<3)return;
+   selecao.moveu=true;
+   const [a,b]=selecao.par;
+   let ini=selecao.t,fim=t;
+   if(selecao.lado==='inicio'){ini=Math.min(t,b-.12);fim=b}
+   else if(selecao.lado==='fim'){ini=a;fim=Math.max(t,a+.12)}
+   else if(ini>fim)[ini,fim]=[fim,ini];
+   if(fim-ini>=intervaloMinimo-.0001){
+    selecao.nova=[quant(ini),quant(fim)];
+    alterar(...selecao.nova,true);atualizar();
+   }
+  }
+  alvo.onpointermove=mover;
+  alvo.onpointerup=e=>{
+   if(!selecao||e.pointerId!==selecao.id)return;
+   mover(e);
+   const s=selecao;selecao=null;
+   if(alvo.hasPointerCapture?.(e.pointerId))alvo.releasePointerCapture(e.pointerId);
+   if(s.nova)concluir(...s.nova);
+   else if(!s.lado)saltar(s.t);
+   sair();
+  };
+  alvo.onpointerleave=()=>{if(!selecao)sair()};
+  alvo.onlostpointercapture=alvo.onpointercancel=e=>{
+   if(selecao&&selecao.id===e.pointerId){const s=selecao;selecao=null;alterar(...s.par);sair();atualizar()}
+  };
+  atualizar();
+ }
+ vincular(onda,()=>[0,fim]);
+ return {atualizar,vincular,concluir,arrastando:()=>!!selecao};
+}
+
+'use strict';
+// O controle de nível é anterior à matriz de escuta. Fones E/D continua
+// separando as duas fontes, inclusive nas reflexões e nas mudanças de timbre.
+function criarRemix(nomes,receita=''){
+ const el=id=>document.getElementById(id),panel=el('remix');
+ const padrao=[100,0,0,0,0,0], limites=[[0,180],[-12,12],[-12,12],[-12,12],[0,30],[0,70]];
+ const rotulos=['Nível','Graves','Médios','Agudos','Sala','Compressão'];
+ const faixas=['','150 Hz','1,4 kHz','5 kHz','0,38 s','4 ms / 150 ms'];
+ const tudo=nomes.map(()=>padrao.slice());
+ const ajustes={Neutro:padrao,'Ataques':[100,-2,3,3,0,0],Corpo:[100,3,-1,-1,7,18],Suave:[100,1,0,-3,10,24]};
+ let valores=tudo.map(t=>t.slice()),volume=100,ativo=true,master,ctx,impulso;
+ const nos=[],campos=[],grupos=[];
+ const numero=(n,min,max,padrao=0)=>Number.isFinite(n)?Math.min(max,Math.max(min,Math.round(n))):padrao;
+ function ler(raw){
+  const val=String(raw||'').slice(0,180).split('_');
+  if(val.length!==nomes.length+1||!['0','1'].includes(val[0]))return null;
+  const r=val.slice(1).map(s=>s.split('.').map(Number));
+  if(r.some(s=>s.length!==6||!s.every(Number.isFinite)))return null;
+  return {ativo:val[0]==='1',valores:r.map(s=>s.map((n,j)=>numero(n,...limites[j],padrao[j])))};
+ }
+ function codificar(){
+  const v=valores.map(t=>t.join('.')).join('_');
+  return ativo&&v===tudo.map(t=>t.join('.')).join('_')?'':Number(ativo)+'_'+v;
+ }
+ function aplicar(mix='',vol=100,alterou=false){
+  const v=ler(mix);
+  ativo=v?v.ativo:true;valores=v?v.valores:tudo.map(t=>t.slice());
+  volume=numero(vol,0,300,100);
+  atualizar(alterou);
+ }
+ function emURL(u=new URL(location.href)){
+  const local=u.protocol==='file:',q=local?new URLSearchParams(u.hash.slice(1)):u.searchParams;
+  const s=codificar();
+  if(s)q.set('mix',s);else q.delete('mix');
+  if(volume!==100)q.set('volume',String(volume));else q.delete('volume');
+  if(local)u.hash=q;
+  return u;
+ }
+ function gravar(){
+  const u=emURL();if(location.href!==u.href)try{history.replaceState(history.state,'',u.href)}catch{}
+ }
+ const formatar=(n,j)=>j>=1&&j<=3?(n>0?'+':'')+n+' dB':n+'%';
+ function escrever(p,v){
+  if(!p||!ctx)return;
+  if(p.setTargetAtTime&&ctx.state==='running'){p.cancelScheduledValues(ctx.currentTime);p.setTargetAtTime(v,ctx.currentTime,.009)}
+  else p.value=v;
+ }
+ function ambiente(){
+  if(impulso)return impulso;
+  impulso=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.38),ctx.sampleRate);
+  const a=impulso.getChannelData(0);
+  // Resposta curta mono e determinística para não cruzar canais em Fones E/D.
+  let s=260926,z=0;
+  for(let i=Math.floor(ctx.sampleRate*.016);i<a.length;i++){
+   s=(Math.imul(1664525,s)+1013904223)>>>0;
+   z=.60*z+.40*(s/2147483648-1);a[i]=z*Math.exp(-5*i/a.length);
+  }
+  return impulso;
+ }
+ function controlar(n){
+  const [g,b,m,h,s,c]=ativo?valores[n.i]:padrao;
+  escrever(n.input.gain,g/100);
+  if(!n.low)return;
+  escrever(n.low.gain,b);escrever(n.mid.gain,m);escrever(n.high.gain,h);
+  if(s&&!n.room&&ctx.createConvolver){
+   n.room=ctx.createConvolver();n.room.buffer=ambiente();
+   n.wet=ctx.createGain();n.wet.gain.value=0;
+   n.high.connect(n.room);n.room.connect(n.wet);n.wet.connect(n.bus);
+  }
+  if(n.wet)escrever(n.wet.gain,s/100);
+  if(n.comp){
+   // Mistura dry/wet de compressão em caminhos sincronizados. O sinal seco
+   // fica direto quando a compressão está desligada.
+   const ligado=c>0;
+   escrever(n.comp.threshold,-14-.32*c);
+   escrever(n.comp.ratio,1+c*.065);
+   escrever(n.seco.gain,ligado?0:1);
+   escrever(n.processo.gain,ligado?Math.pow(10,(c*.065)/20):0);
+  }
+ }
+ function canal(c,entrada,indice,saida=0){
+  ctx=c;
+  const n={i:indice,input:c.createGain()};
+  entrada.connect(n.input,saida);
+  if(c.createBiquadFilter){
+   const filtro=(tipo,hz)=>{
+    const f=c.createBiquadFilter();f.type=tipo;f.frequency.value=hz;f.Q.value=.82;return f;
+   };
+   n.low=filtro('lowshelf',150);n.mid=filtro('peaking',1400);n.high=filtro('highshelf',5000);
+   n.input.connect(n.low);n.low.connect(n.mid);n.mid.connect(n.high);
+   n.bus=c.createGain();n.high.connect(n.bus);
+   if(c.createDynamicsCompressor){
+    n.comp=c.createDynamicsCompressor();
+    n.comp.attack.value=.004;n.comp.release.value=.150;n.comp.knee.value=8;
+    n.seco=c.createGain();n.processo=c.createGain();n.processo.gain.value=0;
+    n.out=c.createGain();
+    n.bus.connect(n.seco);n.seco.connect(n.out);
+    n.bus.connect(n.comp);n.comp.connect(n.processo);n.processo.connect(n.out);
+   }else n.out=n.bus;
+  }else n.out=n.input;
+  nos.push(n);controlar(n);return n.out;
+ }
+ function ligar(c,saida){
+  ctx=c;master=c.createGain();saida.connect(master);master.gain.value=volume/100;
+  // A curva é linear até 90% da escala. A pré-atenuação de 8 permite
+  // limitar transientes acima de 0 dBFS sem corte brusco nem atraso.
+  if(!c.createWaveShaper){master.connect(c.destination);return}
+  const at=c.createGain(),limit=c.createWaveShaper(),curva=new Float32Array(32769);
+  at.gain.value=1/8;
+  for(let i=0;i<curva.length;i++){
+   const v=(i/16384-1)*8,x=Math.abs(v);
+   curva[i]=x<=.90?v:Math.sign(v)*(.90+.08*Math.tanh((x-.90)/.08));
+  }
+  limit.curve=curva;
+  master.connect(at);at.connect(limit);limit.connect(c.destination);
+ }
+ function atualizar(alterou=false){
+  for(const {i,j,input,output} of campos){
+   const v=i<0?volume:valores[i][j];
+   input.value=v;output.textContent=formatar(v,j);
+   input.setAttribute('aria-valuetext',output.textContent);
+   input.style.setProperty('--progresso',100*(v-Number(input.min))/(Number(input.max)-Number(input.min))+'%');
+  }
+  grupos.forEach(({botoes,detalhe},i)=>{
+   for(const [k,bt] of Object.entries(botoes))bt.setAttribute('aria-pressed',String(ajustes[k].every((n,j)=>n===valores[i][j])));
+   const c=valores[i][5];
+   detalhe.textContent=c?'Limiar '+(-14-.32*c).toFixed(1).replace('.',',')+' dB · razão '+(1+c*.065).toFixed(1).replace('.',',')+':1 · ganho +'+(c*.065).toFixed(1).replace('.',',')+' dB':'Compressão desligada';
+  });
+  el('bypassMix').setAttribute('aria-pressed',String(!ativo));
+  el('bypassMix').textContent=ativo?'Ouvir sem ajustes':'Voltar ao remix';
+  el('bancosMix').classList.toggle('inativo',!ativo);
+  el('estadoMix').textContent=!ativo?'Sem ajustes':codificar()?'Remix ativo':'Neutro';
+  escrever(master?.gain,volume/100);nos.forEach(controlar);
+  if(alterou){
+   gravar();document.dispatchEvent(new CustomEvent('pm:remix',{detail:{mix:codificar(),volume}}));
+  }
+ }
+ const montar=(tag,x,classe,txt)=>{
+  const el=document.createElement(tag);if(classe)el.className=classe;
+  if(txt)el.textContent=txt;x.append(el);return el;
+ };
+ function slider(pai,i,j){
+  const [min,max]=i===-1?[0,300]:limites[j];
+  const label=montar('label',pai,'controleMix');
+  const texto=i===-1?'Volume':rotulos[j];
+  const titulo=montar('span',label,'',texto);
+  if(i!==-1&&faixas[j])montar('small',titulo,'',faixas[j]);
+  const input=montar('input',label),output=montar('output',label);
+  input.type='range';input.min=min;input.max=max;input.step='1';
+  input.id=i<0?(pai.id==='volumePlayer'?'volumeGeral':'volumeAba'):'mix-'+i+'-'+j;
+  input.setAttribute('aria-label',i<0?'Volume do player':nomes[i]+' · '+texto);
+  input.oninput=()=>{
+   if(i<0)volume=+input.value;
+   else{valores[i][j]=+input.value;ativo=true}
+   atualizar(true);
+  };
+  input.ondblclick=()=>{input.value=i<0?100:padrao[j];input.oninput()};
+  campos.push({i,j,input,output});
+ }
+ if(!panel)return null;
+ slider(el('volumePlayer'),-1,0);slider(el('mixPrincipal'),-1,0);
+ for(let i=0;i<nomes.length;i++){
+  const g=montar('fieldset',el('bancosMix'),'pistaMix'),botoes={};
+  montar('legend',g,'',nomes[i]);
+  const box=montar('div',g,'presetsMix');
+  for(const [titulo,v] of Object.entries(ajustes)){
+   const bt=montar('button',box,'',titulo);bt.type='button';
+   bt.onclick=()=>{valores[i]=v.slice();ativo=true;atualizar(true)};botoes[titulo]=bt;
+  }
+  for(let j=0;j<rotulos.length;j++)slider(g,i,j);
+  grupos.push({botoes,detalhe:montar('small',g,'compMix')});
+ }
+ el('receitaMix').textContent=receita;
+ el('receitaMix').hidden=!receita;
+ el('bypassMix').onclick=()=>{ativo=!ativo;atualizar(true)};
+ el('zerarMix').onclick=()=>aplicar('',100,true);
+ el('linkMix').onclick=async()=>{
+  const u=emURL();if(u.protocol!=='file:')u.hash='';
+  const box=el('urlMix');box.value=u.href;
+  try{await navigator.clipboard.writeText(u.href);el('avisoMix').textContent='Link copiado com os ajustes.'}
+  catch{box.hidden=false;box.focus();box.select();el('avisoMix').textContent='Copie o link selecionado.'}
+ };
+ el('linkMix').hidden=location.protocol==='file:';
+ const carregar=()=>{
+  const u=new URL(location.href),q=u.protocol==='file:'?new URLSearchParams(u.hash.slice(1)):u.searchParams;
+  aplicar(q.get('mix'),q.has('volume')?+q.get('volume'):100);
+ };
+ carregar();window.addEventListener('popstate',carregar);
+ return {canal,ligar,aplicar,gravar,emURL,ler,estado:()=>({mix:codificar(),volume})};
+}
+
+const $=id=>document.getElementById(id),cfg=JSON.parse($('config').textContent)
+const {duracao,gravacoes,rascunho}=cfg,piano=cfg.id==='marcin'
+let {tempos,linhas}=cfg,edicao=piano?'revisada':cfg.id,somPiano='revisada'
+const remix=criarRemix(cfg.nomesMix||gravacoes.map(g=>g[0]),cfg.receita||'')
+const ctxNome=window.AudioContext||window.webkitAudioContext
+const v=$('v'),controles=[...document.querySelectorAll('[role="tab"]')]
+let ctx,tempo=0,relogio=0,taxa=1,tocando=false,espera=false,quadro=0
+let editaTrecho=null,tomOriginal=true,a=null,b=null,repetir=-1,visual=-1,bar=-1,posicoes=[],opcao=0,medindo=false
+const botoes=[],ganhos=[],paginas=[],faixa=new Image()
+const modos=piano?[['Original','original','Piano original'],['Só transcrição','transcricao','Transcrição isolada'],['Juntos','juntos','Gravação e transcrição'],['Fones E/D','fones','Esquerdo · original / Direito · transcrição']]:gravacoes.map(([nome,arq])=>[nome,arq.split('.')[0],nome])
+const dueto=gravacoes.length===2
+if(dueto&&!piano)modos.push(['Juntos','juntos','Quarteto e STR juntos'],['Fones E/D','fones','Esquerdo · quarteto / Direito · STR'])
+function nivel(i,entrada,saida){
+ if(dueto&&opcao===3)return i===saida ? .5 : 0
+ if(entrada!==saida)return 0
+ return dueto&&opcao===2 ? .5 : Number(i===opcao)
+}
+const tTexto=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const preciso=t=>milissegundos(t)
+const rotulo=rascunho?'Trecho':'Compasso'
+const sel=(bt,x)=>bt.setAttribute('aria-pressed',String(x))
+const para=()=>tocando?Math.max(0,tempo+(relogioSaida(ctx)-relogio)*taxa):tempo
+const situacao=txt=>{$('status').textContent=txt}
+const ouvir=(n,mudar=true)=>{
+ if(!Number.isInteger(n)||n<0||n>=modos.length)return
+ opcao=n;botoes.forEach((bt,i)=>sel(bt,i===n))
+ ativarCanais();antecipar()
+ $('nota').textContent=modos[opcao][2]+' · '+String(taxa).replace('.',',')+'×'
+ if(dueto&&!piano)$('descricao').textContent=opcao===3?'Esquerdo · quarteto de saxes / Direito · versão STR. As duas faixas são do Gustavo.':cfg.descricao
+ if(mudar){
+  const url=new URL(location.href);url.searchParams.set('audio',modos[opcao][1])
+  if(piano){url.searchParams.set('versao',edicao);if(edicao==='revisada')url.searchParams.set('timbre',somPiano);else url.searchParams.delete('timbre')}
+  history.replaceState(null,'',url.href)
+ }
+}
+function estado(){
+ const s=espera?'Preparando…':tocando?'Pausar':'Reproduzir'
+ $('acao').textContent=s;$('play').setAttribute('aria-label',s);$('play').title=s
+ $('simbolo').setAttribute('d',tocando?'M5 3H10V21H5ZM14 3H19V21H14Z':'M6 3L21 12L6 21Z')
+}
+// Cada fonte abre e toca de forma independente. Ao trocar de versão, os
+// próximos trechos WSOLA usam o mesmo guia do original, inclusive em mono.
+const memoriaAudios=new Map(),tocadores=new Map(),baixandoFaixa=new Map(),canais=new Map();
+const compacto=(navigator.deviceMemory||8)<=4||/iPhone|iPad|Android/i.test(navigator.userAgent);
+const taxaDecodificada=compacto?24000:44100;
+const listaAudios=piano?['original','revisada','recebida','local','editor'].map((k,i)=>[k+'.mp3',Number(i>0)]):gravacoes.map((g,i)=>[g[1],i]);
+const chaveAtual=()=>piano?((edicao==='revisada'&&somPiano==='editor'?'editor':edicao)+'.mp3'):gravacoes[Math.min(opcao,gravacoes.length-1)][1];
+const nomesAtivos=()=>piano?opcao===0?[gravacoes[0][1]]:opcao===1?[chaveAtual()]:[gravacoes[0][1],chaveAtual()]:dueto&&opcao>=2?listaAudios.map(item=>item[0]):[chaveAtual()];
+let fundoIniciado=false,decodificar,tentativaAudio=0;
+function prazoSom(p,ms,abortar){
+ let fim;
+ const prazo=new Promise((resolve,reject)=>{fim=setTimeout(()=>{abortar?.();reject(new Error('Áudio sem resposta.'))},ms)});
+ return Promise.race([p,prazo]).finally(()=>clearTimeout(fim));
+}
+function ativarCanais(){
+ const atual=chaveAtual();
+ const falta=nomesAtivos().some(ch=>!memoriaAudios.has(ch));
+ for(const {p,i,entrada,saida} of ganhos){
+  const nivelEfetivo=falta&&piano?(i===0&&entrada===saida?1:0):nivel(i,entrada,saida);
+  if(p.setTargetAtTime&&ctx?.state==='running'){p.cancelScheduledValues(ctx.currentTime);p.setTargetAtTime(nivelEfetivo,ctx.currentTime,.006)}
+  else p.value=nivelEfetivo;
+ }
+ for(const [ch,{ganho,canal}] of canais){
+  const valor=Number(!piano||!canal||ch===atual);
+  if(ganho.gain.setTargetAtTime&&ctx?.state==='running')ganho.gain.setTargetAtTime(valor,ctx.currentTime,.006);
+  else ganho.gain.value=valor;
+ }
+ $('player').dataset.audios=String(memoriaAudios.size);
+ $('player').dataset.canal=falta?'pendente':atual;
+}
+function disparar(ch,agora,pos){
+ if(tocadores.has(ch)||!memoriaAudios.has(ch))return;
+ const {ganho}=canais.get(ch),b=memoriaAudios.get(ch);
+ pos=Math.max(0,Math.min(pos,b.duration-.002));
+ const n=comRampa(ctx,ganho,agora,entrada=>{
+ if(taxa===1||!tomOriginal){
+  const n=ctx.createBufferSource();n.buffer=b;if(n.playbackRate)n.playbackRate.value=taxa;n.connect(entrada);n.start(agora,pos);return n;
+ }
+ return esticar(ctx,b,entrada,agora,pos,taxa);
+ });
+ tocadores.set(ch,n);
+}
+function abrirFaixa(ch){
+ if(memoriaAudios.has(ch))return Promise.resolve(true);
+ if(baixandoFaixa.has(ch))return baixandoFaixa.get(ch);
+ const ctrl=typeof AbortController==='function'?new AbortController():null;
+ const p=prazoSom((async()=>{
+  const render=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!decodificar)decodificar=new render(2,1,taxaDecodificada);
+  const res=await fetch(ch+(cfg.revisao?'?v='+cfg.revisao:''),{signal:ctrl?.signal});
+  if(!res.ok)throw Error('Áudio indisponível.');
+  let b=await decodificar.decodeAudioData(await res.arrayBuffer());
+  if(Math.abs(b.duration-duracao)>.20||ctrl?.signal.aborted)throw Error('Duração inesperada.');
+  if(!piano&&b.numberOfChannels===1){
+   const par=decodificar.createBuffer(2,b.length,b.sampleRate);
+   for(const j of [0,1])par.copyToChannel(b.getChannelData(0),j);
+   b=par;
+  }
+  memoriaAudios.set(ch,b);
+  if(!guia||ch===listaAudios[0][0])prepararGuia(b);
+  if(ctx&&tocando)disparar(ch,ctx.currentTime+.008,tempo+(ctx.currentTime+.008-relogio)*taxa);
+  ativarCanais();
+  return true;
+ })(),10000,()=>ctrl?.abort()).catch(()=>false).finally(()=>baixandoFaixa.delete(ch));
+ baixandoFaixa.set(ch,p);return p;
+}
+async function antecipar(){
+ const id=++tentativaAudio,selecionadas=nomesAtivos();
+ if(!selecionadas.every(ch=>memoriaAudios.has(ch)))situacao('Preparando o áudio escolhido…');
+ const dados=await Promise.all(selecionadas.map(abrirFaixa));
+ if(id!==tentativaAudio)return false;
+ ativarCanais();
+ if(!dados.every(Boolean)){
+  situacao('Não consegui abrir essa faixa. Toque na versão para tentar de novo.');
+  if(!selecionadas.some(ch=>memoriaAudios.has(ch)))return false;
+ }else if($('status').textContent.includes('Preparando')||$('status').textContent.includes('essa faixa')){
+  situacao('Arraste na forma de onda para repetir um trecho.');
+ }
+ if(!fundoIniciado){
+  fundoIniciado=true;
+  (async()=>{
+   for(const [k] of listaAudios){
+    if(selecionadas.includes(k)||memoriaAudios.has(k))continue;
+    if(!await abrirFaixa(k))situacao('Uma das outras faixas não abriu. Para tentar outra vez, selecione-a.');
+   }
+  })();
+ }
+ return true;
+}
+function contexto(){
+ if(ctx)return ctx;
+ ctx=new ctxNome();
+ const saida=ctx.createChannelMerger(2);remix.ligar(ctx,saida);
+ const buses=gravacoes.map(()=>ctx.createGain());
+ for(const [ch,canal] of listaAudios){
+  const ganho=ctx.createGain();ganho.connect(buses[canal]);canais.set(ch,{ganho,canal});
+ }
+ buses.forEach((bus,i)=>{
+  const divisor=ctx.createChannelSplitter(piano?1:2);
+  bus.connect(divisor);
+  const esquerda=remix.canal(ctx,divisor,i,0),direita=piano?esquerda:remix.canal(ctx,divisor,i,1);
+  for(let j=0;j<2;j++)for(let k=0;k<2;k++){
+   if(!dueto&&j!==k)continue;
+   const ganho=ctx.createGain();ganho.gain.value=nivel(i,j,k);
+   (j?direita:esquerda).connect(ganho);ganho.connect(saida,0,k);
+   ganhos.push({p:ganho.gain,i,entrada:j,saida:k});
+  }
+ });
+ ativarCanais();return ctx;
+}
+function cortar(){
+ for(const n of tocadores.values()){try{n.stop();n.disconnect()}catch{}}
+ tocadores.clear();
+}
+function iniciar(){
+ cortar();
+ const agora=ctx.currentTime,atraso=Math.max(0,agora-relogioSaida(ctx));
+ relogio=agora-atraso;
+ for(const ch of memoriaAudios.keys())disparar(ch,agora,tempo+atraso*taxa);
+ if(cfg.video){
+  prepararImagem(v,taxa);
+  if(v.paused)v.play().catch(()=>situacao('Toque no vídeo para liberar a imagem.'));
+ }
+}
+
+async function tocar(){
+ if(espera){espera=false;estado();return}
+ if(tocando){
+  tempo=Math.min(duracao,para());tocando=false;cortar();v?.pause();cancelAnimationFrame(quadro);estado();mostrar(tempo);return
+ }
+ espera=true;estado()
+ try{
+  async function selecionada(){
+   while(espera){
+    const carga=antecipar(),id=tentativaAudio,ok=await carga
+    if(id===tentativaAudio)return ok
+   }
+   return false
+  }
+  const [ok]=await Promise.all([selecionada(),prazoSom(contexto().resume(),5500)])
+  if(!espera||!ok)return
+  if(tempo>=duracao-.02)tempo=a??0
+  iniciar();tocando=true;animar()
+ }catch{situacao('Abra o áudio em um navegador com suporte a Web Audio.')}
+ finally{espera=false;estado()}
+}
+function compasso(t){
+ let i=0;while(i<tempos.length-2&&tempos[i+1]<=t)i++
+ return i
+}
+function interpolar(p,t){
+ let n=0;while(n<p.length-2&&p[n+1][0]<=t)n++
+ const x=p[n],y=p[n+1];return x[1]+(y[1]-x[1])*Math.min(1,Math.max(0,(t-x[0])/Math.max(.001,y[0]-x[0])))
+}
+function ir(t){
+ tempo=Math.max(0,Math.min(duracao,t))
+ if(b!==null&&(tempo<a-.01||tempo>=b))definir(null,null)
+ if(cfg.video)v.currentTime=tempo
+ if(tocando)iniciar()
+ mostrar(tempo)
+}
+function animar(){
+ if(!tocando)return
+ let t=para()
+ if(!editaTrecho?.arrastando()&&b!==null&&t>=b-.005){t=a;ir(t)}
+ else if(t>=duracao){tocar();return}
+ if(cfg.video&&tocando&&ctx)alinharVideo(v,t,taxa,ctx.currentTime)
+ mostrar(t)
+ quadro=requestAnimationFrame(animar)
+}
+function definir(ini,fim,indice=-1){
+ a=ini;b=fim;repetir=indice
+ const texto=a===null?'Use Início e Fim para repetir um trecho.':b===null?'Início em '+preciso(a)+' · marque o fim':'Repetindo '+preciso(a)+' – '+preciso(b)
+ $('selecao').textContent=texto;situacao(texto)
+ sel($('inicio'),a!==null);sel($('termino'),b!==null);sel($('loop'),repetir>=0)
+ $('limpar').disabled=a===null;$('intervalo').hidden=a===null
+ $('intervalo').style.left=100*(a||0)/duracao+'%'
+ $('intervalo').style.width=b===null?'3px':100*(b-a)/duracao+'%'
+ editaTrecho?.atualizar()
+}
+function posicionar(e,i){
+ const li=linhas[i],r=e.currentTarget.getBoundingClientRect()
+ const x=e.detail?Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)):0
+ const k=li.pontos.reduce((mais,p)=>Math.abs(p[1]-x)<Math.abs(mais[1]-x)?p:mais)
+ ir(Math.min(k[0],tempos[li.ate+1]-.02))
+}
+function medir(){
+ posicoes=paginas.map(p=>[p.offsetTop,p.offsetHeight])
+ medindo=false;mostrar(para())
+}
+function mostrar(t){
+ const c=compasso(t),i=linhas.findIndex(l=>c>=l.de&&c<=l.ate),l=linhas[i]
+ if(!l)return
+ const x=interpolar(l.pontos,t)
+ const txt=tTexto(t)
+ $('agora').textContent=txt
+ for(const e of [$('posicao'),$('buscar')]){e.value=t;e.setAttribute('aria-valuetext',txt+' de '+tTexto(duracao))}
+ $('tempo').style.left=100*t/duracao+'%'
+ if(c!==bar){bar=c;$('compasso').value=String(c)}
+ if(i!==visual){
+  visual=i;$('linha').src=l.imagem;$('linha').alt='Partitura · '+(l.de+1)+' a '+(l.ate+1)
+  $('papel').style.setProperty('--ratio',String(l.w/l.h))
+  $('trecho').textContent=(rascunho?'Trechos ':'Compassos ')+(l.de+1)+'–'+(l.ate+1)
+  $('pag').textContent='Página '+l.pag+' de '+cfg.paginas
+  $('ant').disabled=!i;$('prox').disabled=i===linhas.length-1
+  paginas.forEach((p,k)=>{p.classList.toggle('atual',k===i);p.lastChild.hidden=k!==i})
+ }
+ $('agulha').style.left=x*100+'%'
+ if(cfg.video&&!piano){
+  if(faixa.naturalWidth){
+   const g=$('faixa').getContext('2d')
+   g.drawImage(faixa,interpolar(cfg.faixa,t),0,1200,180,0,0,1200,180)
+  }
+ }else if(posicoes[i]){
+  const [y,h]=posicoes[i],altura=$('rolagem').clientHeight
+  const f=(t-tempos[l.de])/(tempos[l.ate+1]-tempos[l.de])
+  const proxima=posicoes[i+1]||[y+h,h],dist=proxima[0]+proxima[1]/2-y-h/2
+  const foco=y+h/2+dist*Math.min(1,Math.max(0,f-.57)/.43)*.44
+  const max=Math.max(0,posicoes.at(-1)[0]+posicoes.at(-1)[1]+24-altura)
+  const descer=Math.min(max,Math.max(-14,foco-altura*.42))
+  $('andante').style.transform='translate3d(0,'+(-descer)+'px,0)'
+  paginas[i].lastChild.style.left=x*100+'%'
+ }
+}
+function aba(i){
+ controles.forEach((bt,j)=>{
+  bt.setAttribute('aria-selected',String(i===j));bt.tabIndex=i===j?0:-1
+  $(bt.getAttribute('aria-controls')).hidden=i!==j
+ })
+ if(i===1)desenhar()
+}
+function desenhar(){
+ const can=$('onda'),g=can.getContext('2d');g.clearRect(0,0,can.width,can.height)
+ g.fillStyle=document.documentElement.dataset.tema==='escuro'?'#bdc2c5':'#666159'
+ cfg.onda.forEach((h,i)=>g.fillRect(i*5,(120-h)/2,3,Math.max(h,2)))
+}
+function tema(claro){
+ document.documentElement.dataset.tema=claro?'claro':'escuro'
+ $('tema').textContent=claro?'☾':'☀';$('tema').setAttribute('aria-label',claro?'Tema escuro':'Tema claro')
+ desenhar()
+}
+$('tema').onclick=()=>{
+ const novo=document.documentElement.dataset.tema!=='claro'
+ tema(novo)
+ try{localStorage.setItem('pm-tema',novo?'claro':'escuro')}catch{}
+}
+try{tema(localStorage.getItem('pm-tema')==='claro')}catch{}
+for(const [i,bt] of controles.entries()){
+ bt.onclick=()=>aba(i)
+ bt.onkeydown=e=>{
+  const j={ArrowLeft:(i+controles.length-1)%controles.length,ArrowRight:(i+1)%controles.length,Home:0,End:controles.length-1}[e.key]
+  if(j===undefined)return
+  e.preventDefault();controles[j].click();controles[j].focus()
+ }
+}
+$('fim').textContent=tTexto(duracao);$('data').textContent=cfg.data;$('explica').textContent=cfg.explicacao
+$('play').onclick=tocar
+$('ampliar').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('player').requestFullscreen()}catch{situacao('Tela cheia indisponível neste navegador.')}}
+$('ampliar').hidden=!document.fullscreenEnabled
+for(const range of [$('posicao'),$('buscar')]){
+ range.max=duracao;range.oninput=()=>ir(+range.value)
+}
+$('inicio').onclick=()=>definir(Math.min(para(),duracao-.15),null)
+$('termino').onclick=()=>{
+ const t=para()
+ if(a===null||t-a<.12){situacao(a===null?'Marque o início primeiro.':'Escolha um fim depois do início.');return}
+ definir(a,t);ir(a);if(!tocando&&!espera)tocar()
+}
+$('limpar').onclick=()=>definir(null,null)
+$('loop').textContent='↻ '+rotulo;$('loop').title='Repetir '+rotulo.toLowerCase()
+$('loop').onclick=()=>{if(repetir>=0)definir(null,null);else{const i=compasso(para());definir(tempos[i],tempos[i+1],i);ir(a)}}
+function mudarVelocidadeBiblioteca(n,original=tomOriginal){
+ if(![.25,.4,.5,.6,.75,.85,1].includes(n))return
+ tempo=para();taxa=n;tomOriginal=original
+ for(const o of $('rate').options)o.selected=Number(o.value)===taxa
+ if(tocando)iniciar()
+ $('nota').textContent=modos[opcao][2]+' · '+String(taxa).replace('.',',')+'×'
+ editaTrecho?.atualizar()
+}
+$('rate').onchange=()=>mudarVelocidadeBiblioteca(+$('rate').value)
+editaTrecho=montarTrechos({fim:duracao,ler:()=>[a,b],posicao:para,saltar:ir,alterar:(x,y)=>definir(x,y),reproduzir:()=>{if(!tocando&&!espera)tocar()},
+ taxa:()=>taxa,mudarTaxa:mudarVelocidadeBiblioteca,tom:()=>tomOriginal,mudarTom:k=>mudarVelocidadeBiblioteca(taxa,k),onda:$('buscar'),inicioSolo:piano?5.1:null})
+$('ant').onclick=()=>{if(visual>0)ir(tempos[linhas[visual-1].de])}
+$('prox').onclick=()=>{if(visual<linhas.length-1)ir(tempos[linhas[visual+1].de])}
+$('papel').onclick=e=>posicionar(e,visual)
+$('compasso').onchange=e=>ir(tempos[+e.target.value])
+modos.forEach(([nome,,descricao],i)=>{
+ const bt=document.createElement('button');bt.textContent=nome;bt.title=descricao;bt.onclick=()=>ouvir(i)
+ $('audios').append(bt);botoes.push(bt)
+})
+// As três edições usam o mesmo relógio. Trocar de partitura não reinicia a câmera.
+function atualizarDownloads(lista,pasta='',nomeMini='miniatura.png'){
+ const abrir=pasta+(piano&&window.navigator.pdfViewerEnabled!==true?'leitura.html':'partitura.pdf');
+ for(const a of document.querySelectorAll('#partitura .link,.cartao:first-child a:first-child'))a.href=abrir;
+ const pdf=document.querySelector('.cartao:first-child');
+ pdf.querySelector('img').src=pasta+'capa.jpg';
+ pdf.querySelector('[download]').href=pasta+'partitura.pdf';
+ const mscz=document.querySelector('.cartao:nth-child(2)');
+ mscz.querySelector('img').src=pasta+nomeMini;
+ for(const link of mscz.querySelectorAll('a'))link.href=pasta+'partitura.mscz';
+ $('extras').replaceChildren();
+ for(const [titulo,url] of lista){
+  const a=document.createElement('a');a.href=url;
+  if(url.endsWith('.pdf')){a.target='_blank';a.rel='noopener';a.textContent=titulo+' ↗'}
+  else{a.setAttribute('download','');a.textContent=titulo;a.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#baixar"/></svg>')}
+  $('extras').append(a);
+ }
+}
+function configurarEdicao(){
+ if(piano){
+  const ed=cfg.opcoes[edicao];linhas=ed.linhas;tempos=ed.tempos;cfg.paginas=ed.paginas;
+  $('descricao').textContent=ed.descricao;
+  for(const b of document.querySelectorAll('#edicoesPiano button'))sel(b,b.dataset.edicao===edicao);
+  $('somPiano').hidden=edicao!=='revisada';$('somPiano').value=somPiano;
+  if(repetir>=0)repetir=tempos.findIndex((t,i)=>Math.abs(t-a)<.025&&Math.abs(tempos[i+1]-b)<.025);
+  atualizarDownloads(ed.arquivos,edicao+'/','miniatura.jpg');
+ }else atualizarDownloads([['MIDI','partitura.mid'],['MusicXML','partitura.musicxml'],...cfg.extras]);
+ $('compasso').replaceChildren();
+ tempos.slice(0,-1).forEach((t,i)=>$('compasso').add(new Option(rotulo+' '+(i+1),i)));
+ visual=bar=-1;paginas.length=0;$('andante').replaceChildren();$('atalhos').replaceChildren();
+ linhas.forEach((li,i)=>{
+  if(!cfg.video||piano){
+   const img=new Image();img.src=li.imagem;img.alt='Compassos '+(li.de+1)+' a '+(li.ate+1);
+   const bt=document.createElement('button');bt.append(img,document.createElement('i'));
+   bt.style.aspectRatio=String(li.w/li.h);bt.onclick=e=>posicionar(e,i);
+   $('andante').append(bt);paginas.push(bt);
+  }
+  if(i%Math.max(2,Math.ceil(linhas.length/7))===0){
+   const bt=document.createElement('button');bt.textContent=tTexto(tempos[li.de]);bt.onclick=()=>ir(tempos[li.de]);$('atalhos').append(bt);
+  }
+ });
+ medir();
+ if(piano)document.dispatchEvent(new CustomEvent('pm:edicao',{detail:{ed:edicao}}));
+}
+function trocarEdicao(k,s='revisada',url=true){
+ if(!piano||!Object.hasOwn(cfg.opcoes,k))return;
+ somPiano=k==='revisada'&&s==='editor'?'editor':'revisada';edicao=k;
+ configurarEdicao();ouvir(opcao,url);
+}
+function pelaURL(){
+ const q=new URL(location.href).searchParams;
+ if(piano){
+  edicao=Object.hasOwn(cfg.opcoes,q.get('versao'))?q.get('versao'):'revisada';
+  somPiano=edicao==='revisada'&&q.get('timbre')==='editor'?'editor':'revisada';
+ }
+ configurarEdicao();
+ const k=modos.findIndex(g=>g[1]===q.get('audio'));
+ ouvir(k>=0?k:piano?3:0,false);
+}
+if(piano){
+ document.documentElement.classList.add('piano');
+ const box=document.createElement('div');box.id='edicoesPiano';box.setAttribute('role','group');box.setAttribute('aria-label','Versão da transcrição');
+ Object.entries(cfg.opcoes).forEach(([k,q],i)=>{
+  const bt=document.createElement('button');bt.dataset.edicao=k;bt.title=q.descricao;
+  const letra=document.createElement('b');letra.textContent='ABC'[i];
+  bt.append(letra,document.createTextNode(q.titulo));box.append(bt);bt.onclick=()=>trocarEdicao(k);
+ });
+ $('descricao').before(box);
+ const som=document.createElement('select');som.id='somPiano';som.setAttribute('aria-label','Timbre da revisão');
+ som.add(new Option('Piano · MIDI tocado','revisada'));som.add(new Option('Pauta · MuseScore','editor'));
+ som.onchange=()=>trocarEdicao(edicao,som.value);
+ $('nota').before(som);
+}
+if(cfg.video){
+ $('filme').hidden=false;v.muted=true;v.defaultMuted=true;v.src=cfg.video;$('filme').onclick=tocar;
+ if(!piano){faixa.onload=()=>mostrar(para());faixa.src='faixa.png'}
+}
+if(!cfg.video||piano){
+ $('rolagem').hidden=false;
+ new ResizeObserver(()=>{if(!medindo){medindo=true;requestAnimationFrame(medir)}}).observe($('rolagem'));
+}
+pelaURL();window.addEventListener('popstate',pelaURL);
+
+window.addEventListener('keydown',e=>{
+ if(e.target.matches('button,a,select,input,textarea,[contenteditable]')||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key===' '){e.preventDefault();tocar()}
+ if(e.key.toLowerCase()==='i')$('inicio').click()
+ if(e.key.toLowerCase()==='o')$('termino').click()
+})
+estado();medir()
+
+</script><script src="/conta.js" defer></script></body></html>
