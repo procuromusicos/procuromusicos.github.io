@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://livecursor.agnos.com.br; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Entrar · procuromusicos.org</title>
+<script src="/conta.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{background:#111314;color:#faf8f2;color-scheme:dark;font:17px/1.52 'Segoe UI',system-ui,sans-serif}
+body{margin:auto;max-width:600px;min-height:100dvh;display:grid;align-content:center;gap:28px;padding:22px}
+a,button{font:inherit;color:inherit;cursor:pointer}
+a{text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+header,.brand,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{font:900 18px/1 system-ui;letter-spacing:-.035em;gap:5px}
+.brand .mark{color:#ffda68}
+header{border-bottom:1px solid #393c3c;padding-bottom:20px}
+h1{font:normal clamp(38px,7vw,56px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:0}
+p{color:#cccecc;margin:16px 0}
+button{line-height:1.15;border:1px solid #414445;background:#222526;border-radius:10px;padding:13px 18px;font-weight:600}
+button:hover{border-color:#ffda68}#entrar,#voltar{background:#ffda68;color:#111314}
+#entrar:not([hidden])~#voltar{background:#222526;color:inherit}
+small{font-size:14px;color:#bbb}
+#revogar{font-size:14px}#sim{color:#ffbcac}
+</style>
+<body>
+<header><a class="brand" href="https://procuromusicos.org/"><svg class="mark" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8.6 3.2 L19 5 V8 L8.6 6.2 Z"/>
+        <rect x="7.4" y="4" width="1.3" height="13"/>
+        <rect x="17.7" y="6" width="1.3" height="11.5"/>
+        <ellipse cx="5.7" cy="17.4" rx="2.7" ry="2.1"/>
+        <ellipse cx="16" cy="18.5" rx="2.7" ry="2.1"/>
+      </svg><span class="identity"><strong>procuromusicos.org</strong></span></a> <span>/</span> <a href="/escola/transcri%C3%A7%C3%B5es/">transcrições</a></header>
+<main>
+<h1 id="titulo">Sua conta</h1>
+<p role="status" id="info">Conferindo a sessão deste navegador…</p>
+<nav><button id="entrar" hidden>Entrar com Agnos</button><button id="voltar">Ir para a transcrição</button><button id="sair" hidden>Sair deste aparelho</button></nav>
+<p id="situacao"></p>
+<button id="revogar" hidden>Revogar acesso do Alex</button>
+<div id="confirmar" hidden><p>Encerrar o acesso do Alex em todos os aparelhos e invalidar o convite?</p><button id="cancelar">Cancelar</button> <button id="sim">Revogar acesso</button></div>
+</main>
+<small>Para continuar com a conta, use sempre o mesmo navegador. Em um aparelho compartilhado, saia ao terminar.</small>
+</body></html>
