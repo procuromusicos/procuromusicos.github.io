@@ -711,7 +711,7 @@
     <measure number="4">
       <direction placement="below">
         <direction-type>
-          <words font-size="9" color="#075A75" font-style="italic">“Good!”</words>
+          <words font-size="9" color="#075A75" font-style="italic" halign="center">“Good!”</words>
         </direction-type>
         <offset>318</offset>
         <staff>1</staff>
@@ -2605,7 +2605,7 @@
     <measure number="9">
       <direction placement="below">
         <direction-type>
-          <words font-size="9" color="#075A75" font-style="italic">“Very good!”</words>
+          <words font-size="9" color="#075A75" font-style="italic" halign="center">“Very good!”</words>
         </direction-type>
         <offset>1222</offset>
         <staff>1</staff>
@@ -4834,7 +4834,7 @@
     <measure number="14">
       <direction placement="below">
         <direction-type>
-          <words font-size="9" color="#075A75" font-style="italic">“Very good!”</words>
+          <words font-size="9" color="#075A75" font-style="italic" halign="center">“Very good!”</words>
         </direction-type>
         <offset>552</offset>
         <staff>1</staff>
@@ -7365,7 +7365,7 @@
     <measure number="19">
       <direction placement="below">
         <direction-type>
-          <words font-size="9" color="#075A75" font-style="italic">“Good! (?)”</words>
+          <words font-size="9" color="#075A75" font-style="italic" halign="center">“Good! (?)”</words>
         </direction-type>
         <offset>1166</offset>
         <staff>1</staff>
@@ -10402,7 +10402,7 @@
       </direction>
       <direction placement="below">
         <direction-type>
-          <words font-size="9" color="#075A75" font-style="italic">“Very good!”</words>
+          <words font-size="9" color="#075A75" font-style="italic" halign="center">“Very good!”</words>
         </direction-type>
         <offset>673</offset>
         <staff>1</staff>
