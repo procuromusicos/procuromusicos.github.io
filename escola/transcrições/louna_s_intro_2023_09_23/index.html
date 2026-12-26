@@ -142,6 +142,131 @@ footer{margin-top:auto;padding-bottom:15px;gap:12px}
 }
 @media(max-height:680px) and (orientation:portrait){.intro p{font-size:11px}#data{display:none}main{gap:4px}[role=tabpanel]{flex-basis:135px}}
 @media(orientation:landscape) and (max-height:500px){#painel{gap:5px}header{padding:2px 0}.tipo,#descricao,footer,#nota{display:none}h1{font-size:20px}#escuta .cab{display:none}#escuta #audios{grid-template-columns:repeat(auto-fit,minmax(17%,1fr))}#audios button{font-size:12px;padding:2px}nav button{padding:3px 0}#player{grid-template-rows:minmax(0,1fr) 44px 38px}#ant,#prox,#compasso,.link{padding:3px 8px}[role=tabpanel]{min-height:125px}#papel{width:min(100%,calc((100cqh - 62px)*var(--ratio,3.5)))}}
+/* Bancos comuns e rolagem sobre o vídeo na edição de piano. */
+:root{--soft:var(--suave);--fill:var(--preenchimento);--line:var(--linha)}
+#player{grid-template-rows:minmax(0,1fr) 54px 45px 30px}
+#player #volumePlayer{background:#121415;color:#faf8f2;--fg:#faf8f2;--ac:#ffda68}
+#remix{justify-content:flex-start;gap:4px;overflow:auto}
+#painel [role=tablist]{gap:clamp(6px,2.6cqw,32px);overflow-x:auto;scrollbar-width:thin}
+#painel [role=tab]{flex:none;white-space:nowrap}
+#edicoesPiano{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0 6px}
+#edicoesPiano button{display:flex;justify-content:center;align-items:center;gap:6px;font-size:clamp(12px,1.8cqw,16px);padding:7px 5px;line-height:1.1}
+#edicoesPiano b{background:var(--linha);border-radius:5px;font:700 13px/1.52 system-ui;width:21px;height:21px;flex-shrink:0}
+#edicoesPiano [aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent)}
+#edicoesPiano [aria-pressed=true] b{background:var(--ac);color:var(--on)}
+#somPiano{font-size:13px;padding:5px 7px;margin-left:auto;color:var(--fg)}
+.piano #quadro{display:flex;flex-direction:column;justify-content:center}
+.piano #rolagem{position:relative;width:100%;flex:1}
+.piano #filme{margin:0;flex:none;width:100%;height:auto;max-height:60%;display:flex;justify-content:center}
+.piano #v{object-fit:contain;max-height:100%}
+.piano #andante{gap:6px}
+.piano #painel{gap:clamp(8px,1.45vh,18px)}
+@container(max-width:625px){.piano #nota{display:none}}
+@media(max-width:800px) and (orientation:portrait),(max-width:620px){
+ #player{grid-template-rows:minmax(0,1fr) 40px 36px 26px}
+ #volumePlayer .controleMix{min-height:23px}
+ .piano #player{flex-basis:min(47dvh,380px)}
+ .piano #escuta .cab{display:flex;justify-content:end}
+ .piano #escuta .cab h2,.piano #nota{display:none}
+ .piano #somPiano{margin:0 0 4px;padding:4px;font-size:12px}
+ .piano #painel .intro p{display:none}
+ #edicoesPiano{margin:4px 0}#edicoesPiano button{font-size:11px;gap:5px;padding:5px 2px}
+ .piano #player:not(:fullscreen) #rolagem{flex:1}
+ .piano #player:not(:fullscreen) #filme{height:55%;width:auto;max-width:100%}
+ #painel nav{gap:12px}
+ #painel nav button{font-size:13px}
+ #painel #remix{min-height:168px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #player{grid-template-rows:minmax(0,1fr) 38px 34px 25px}
+ .piano #painel{gap:4px}
+ .piano #escuta .cab{display:flex}
+ .piano #escuta h2{display:none}#somPiano{padding:3px 6px}
+}
+#painel nav{flex:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+@media(max-width:800px) and (orientation:portrait),(max-width:620px){
+  main #painel nav{min-height:32px;align-items:center;gap:clamp(9px,3.1vw,18px)}
+  main #painel nav button{flex:none;min-height:31px}
+  main #player,.piano main #player{flex:1 1 min(45dvh,390px);min-height:228px}
+  .piano #painel .intro #descricao{font-size:12px;display:block;line-height:1.21;margin-top:4px}
+  .piano #painel .intro{flex:none}
+  #painel #melodia{flex:0 0 min(205px,24dvh);min-height:132px;gap:0;justify-content:start}
+  #graficoVoz{flex:none}
+  #painel #melodia p{font-size:12px}
+}
+@media(max-height:620px) and (max-width:800px){.piano #painel .intro #descricao{display:none}}
+
+#remix,#volumePlayer{--cinza:var(--soft,var(--suave));--borda:var(--line,var(--linha));--fundo:var(--fill,var(--preenchimento));color:var(--fg);min-width:0}
+#remix{padding:10px 0 6px;max-width:100%;container-type:inline-size}
+.cabMix,.presetsMix{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cabMix h2{display:flex;gap:9px;align-items:center;font-size:17px;margin:0 auto 0 0}
+.cabMix h2 span{color:var(--ac);font-size:.78em;font-weight:500}
+#remix button{font-size:13px;line-height:1.2;min-height:32px;padding:6px 10px;border:1px solid var(--borda);border-radius:9px;background:var(--fundo);font-weight:600}
+#remix button:hover{border-color:var(--ac);color:var(--ac)}
+#remix button[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:transparent}
+#remix .presetsMix button{padding:5px 4px;flex:1;min-height:28px;font-size:12px}
+#bancosMix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+#bancosMix.inativo fieldset{opacity:.62}
+.pistaMix{margin:0;min-width:0;border:1px solid var(--borda);border-radius:12px;padding:9px 12px 10px}
+.pistaMix legend{color:var(--fg);font-size:15px;font-weight:650;padding:0 6px}
+.presetsMix{margin:0 0 6px}
+.controleMix{display:grid;grid-template-columns:minmax(85px,.42fr) minmax(68px,1fr) 49px;align-items:center;gap:8px;min-height:38px;font-size:13px;cursor:pointer;color:var(--fg)}
+.controleMix span{line-height:1.18;font-weight:600}
+.controleMix small{display:block;font-size:11px;color:var(--cinza);font-weight:400}
+.controleMix output{white-space:nowrap;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ac)}
+#remix input[type=range],#volumePlayer input[type=range]{margin:0;min-width:0;width:100%;height:26px;cursor:pointer;accent-color:var(--ac);touch-action:pan-y}
+#mixPrincipal{margin:6px 0}
+#mixPrincipal .controleMix{grid-template-columns:auto 1fr 43px}
+.compMix{color:var(--cinza);font-size:11px;line-height:1.25;display:block;margin-top:8px;min-height:1.2em}
+#receitaMix,#remix .infoMix,#avisoMix{margin:9px 0 0;color:var(--cinza);font-size:13px;line-height:1.4}
+#avisoMix{color:var(--ac)}
+#urlMix{width:100%;background:var(--fundo);border:1px solid var(--borda);color:var(--fg);padding:5px}
+#volumePlayer{padding:0 12px;flex:none}
+#volumePlayer label{min-height:29px;grid-template-columns:auto minmax(30px,1fr) 44px}
+#volumePlayer label span{font-size:12px}
+@container(max-width:500px){.cabMix h2{width:100%}.cabMix button{flex:1 0 auto}#remix button{font-size:12px;padding:6px}}
+@media(max-height:780px) and (min-width:811px){#remix{padding-top:5px}.controleMix{min-height:31px}.controleMix small{font-size:10px}.pistaMix{padding:5px 10px 6px}#mixPrincipal{margin:2px 0}#receitaMix,#remix .infoMix{margin-top:6px;font-size:12px}}
+@media(max-width:520px){#volumePlayer{padding:0 8px}.controleMix{min-height:41px}.pistaMix{padding:10px}}
+
+/* A alça é desenhada na borda do intervalo, nunca acima dos controles. */
+.mapa{position:relative;isolation:isolate}
+.mapa #intervalo,.mapa #faixaLoop{display:none!important}
+.arrastarTrecho{touch-action:none!important;cursor:crosshair;z-index:4}
+.trechoDestacado,.dicaTempo{display:block;position:absolute;pointer-events:none}
+.trechoDestacado{z-index:2;inset:0 auto 0 0;background:color-mix(in srgb,var(--ac) 19%,transparent)}
+.trechoDestacado i{display:block;position:absolute;top:0;bottom:0;width:2px;background:var(--ac);transform:translateX(-50%);transition:box-shadow .14s}
+.trechoDestacado i:first-child{left:0}
+.trechoDestacado i:last-child{left:100%}
+.trechoDestacado.foraEsquerda i:first-child,.trechoDestacado.foraDireita i:last-child{visibility:hidden}
+.trechoDestacado[data-borda=inicio] i:first-child,.trechoDestacado[data-borda=fim] i:last-child{width:4px;box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 28%,transparent)}
+.trechoDestacado i:after{content:'';position:absolute;top:40%;left:50%;transform:translateX(-50%);height:21%;width:8px;background:inherit;border-radius:6px}
+.dicaTempo{left:0;top:1px;z-index:5;background:var(--bg);color:var(--fg);border-radius:5px;font-size:12px;padding:3px 6px;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.mapa .soloTrecho{position:absolute;left:1%;top:2px;z-index:5;border-left:2px solid var(--ac);padding:0 6px 1px;color:var(--ac);background:var(--bg);font-size:11px;text-decoration:none;border-radius:0 4px 4px 0}
+.mapa .soloTrecho:hover{text-decoration:underline}
+.comandosTrecho,.tomEstudo,.limitesTrecho,.limitesTrecho label{display:flex;align-items:center;gap:6px}
+.comandosTrecho{margin-left:auto;flex-shrink:0}
+.tomEstudo{font-size:13px;white-space:nowrap;gap:4px;color:var(--soft)}
+#tomOriginal{margin:0;width:15px;height:15px;accent-color:var(--ac)}
+#velocidadeTrecho{font-size:13px;min-height:30px;height:auto;padding:5px 6px;color:var(--ac);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.limitesTrecho{font-size:13px;flex-wrap:wrap;color:var(--soft);margin:2px 0;line-height:1.1}
+.limitesTrecho label input{width:89px;max-width:100%;padding:5px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);font:600 13px/1.25 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;text-align:center;cursor:text}
+.limitesTrecho label input:invalid{border-color:#ff7464}
+.limitesTrecho output{font-size:12px!important;flex:1 1 90px;white-space:normal;text-align:right}
+#apagarTrecho{padding:2px 8px;line-height:1;font-size:19px;min-height:27px}
+#recorte>div:first-child,.mapa~.cab,#estudo>.cab{flex-wrap:wrap}
+#recorte .escolher{grid-template-columns:minmax(0,1fr) auto}
+#ritmo,#soloPauta,#solo{display:none!important}
+#recorte .tempos{display:none}
+#volumePlayer{background:#111314;--fg:#faf8f2;--ac:#ffda68}
+@media(max-width:560px){
+ .limitesTrecho output{display:none}
+ .limitesTrecho,.limitesTrecho label{font-size:12px;gap:4px}
+ .limitesTrecho label input{width:73px;padding:4px 2px;font-size:12px}
+ .tomEstudo{font-size:12px}
+ .comandosTrecho{gap:4px}
+ #recorte h2,#estudo>.cab h2{font-size:14px}
+}
+@media(max-width:365px){.limitesTrecho>span{display:none}.limitesTrecho label{font-size:11px}.limitesTrecho label input{width:65px;padding-inline:1px}#apagarTrecho{padding:2px 4px}.tomEstudo{font-size:11px}}
 </style>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
@@ -161,6 +286,7 @@ footer{margin-top:auto;padding-bottom:15px;gap:12px}
   <select id="rate" aria-label="Velocidade sem mudar o tom"><option value=".25">0,25×</option><option value=".4">0,4×</option><option value=".5">0,5×</option><option value=".6">0,6×</option><option value=".75">0,75×</option><option value=".85">0,85×</option><option value="1" selected>1×</option></select>
   <button id="loop" aria-pressed="false" title="Repetir compasso">↻ Compasso</button><button id="inicio" aria-pressed="false">[ Início</button><button id="termino" aria-pressed="false">Fim ]</button><button id="limpar" aria-label="Limpar trecho" disabled>×</button>
  </div>
+<div id="volumePlayer"></div>
 </section>
 <div id="painel">
 <header><div class="marca"><a class="brand" href="https://procuromusicos.org/"><svg class="mark" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -169,10 +295,10 @@ footer{margin-top:auto;padding-bottom:15px;gap:12px}
         <rect x="17.7" y="6" width="1.3" height="11.5"/>
         <ellipse cx="5.7" cy="17.4" rx="2.7" ry="2.1"/>
         <ellipse cx="16" cy="18.5" rx="2.7" ry="2.1"/>
-      </svg><span class="identity"><strong>procuromusicos.org</strong></span></a><span>/</span><a href="../">transcrições</a></div><div class="topo"><a class="versao" data-conta href="/entrar/">Entrar</a><button id="tema" aria-label="Tema claro">☀</button></div></header>
+      </svg><span class="identity"><strong>procuromusicos.org</strong></span></a><span>/</span><a href="../">transcrições</a></div><div class="topo"><span class="versao" title="Player e ajustes de som">v0.2.0</span><a class="versao" data-conta href="/entrar/">Entrar</a><button id="tema" aria-label="Tema claro">☀</button></div></header>
 <section class="intro"><p class="tipo">Quarteto de saxofones</p><h1>LOUNA’S iNTRO <small>arranjo de Gustavo</small></h1><p id="descricao">Sax soprano, dois saxes altos e sax tenor. Os dois áudios são do arranjo de Gustavo.</p></section>
 <section id="escuta" aria-label="Escolha a gravação"><div class="cab"><h2>Ouvir</h2><span id="nota"></span></div><div id="audios"></div></section>
-<nav role="tablist" aria-label="Transcrição"><button role="tab" aria-controls="partitura" id="tab-partitura" aria-selected="true">Partitura</button><button role="tab" aria-controls="estudo" id="tab-estudo" aria-selected="false" tabindex="-1">Estudo</button><button role="tab" aria-controls="arquivos" id="tab-arquivos" aria-selected="false" tabindex="-1">Arquivos</button></nav>
+<nav role="tablist" aria-label="Transcrição"><button role="tab" aria-controls="partitura" id="tab-partitura" aria-selected="true">Partitura</button><button role="tab" aria-controls="estudo" id="tab-estudo" aria-selected="false" tabindex="-1">Estudo</button><button role="tab" id="aba-remix" aria-controls="remix" aria-selected="false" tabindex="-1">Remix</button><button role="tab" aria-controls="arquivos" id="tab-arquivos" aria-selected="false" tabindex="-1">Arquivos</button></nav>
 <section id="partitura" role="tabpanel" aria-labelledby="tab-partitura">
  <div class="cab">
    <div><button id="ant" aria-label="Linha anterior">‹</button><select id="compasso" aria-label="Ir ao compasso"></select><button id="prox" aria-label="Próxima linha">›</button></div>
@@ -187,6 +313,20 @@ footer{margin-top:auto;padding-bottom:15px;gap:12px}
  <div id="atalhos"></div>
  <p id="explica"></p>
 </section>
+<section id="remix" role="tabpanel" aria-labelledby="aba-remix" data-zone="remix" hidden>
+ <div class="cabMix">
+  <h2>Remix <span id="estadoMix">Neutro</span></h2>
+  <button id="bypassMix" aria-pressed="false">Ouvir sem ajustes</button>
+  <button id="zerarMix">Zerar</button>
+  <button id="linkMix">Copiar link</button>
+ </div>
+ <div id="mixPrincipal"></div>
+ <div id="bancosMix"></div>
+ <p id="receitaMix"></p>
+ <p class="infoMix">Os ajustes valem para a sua escuta e ficam no link. O volume e o limitador de picos continuam ativos ao ouvir sem ajustes. Os arquivos para baixar conservam o som de origem.</p>
+ <output id="avisoMix" role="status"></output><input id="urlMix" readonly hidden aria-label="Link com o remix">
+</section>
+
 <section id="arquivos" role="tabpanel" aria-labelledby="tab-arquivos" hidden>
  <div class="arquivos">
   <div class="cartao"><a target="_blank" rel="noopener" href="partitura.pdf"><img src="capa.jpg" alt=""><strong>PDF ↗</strong></a><a href="partitura.pdf" download aria-label="Baixar PDF"><svg><use href="#baixar"/></svg></a></div>
@@ -197,7 +337,7 @@ footer{margin-top:auto;padding-bottom:15px;gap:12px}
 <footer><span id="status" role="status"></span><span id="data"></span></footer>
 </div>
 </main>
-<script id="config" type="application/json">{"titulo":"LOUNA’S iNTRO","credito":"arranjo de Gustavo","descricao":"Sax soprano, dois saxes altos e sax tenor. Os dois áudios são do arranjo de Gustavo.","tipo":"Quarteto de saxofones","explicacao":"Os dois MP3 seguem os mesmos 29 compassos. Em Fones E/D, o quarteto fica à esquerda e a versão STR, à direita. Em Arquivos, abra a partitura geral ou baixe a parte do seu instrumento.","data":"23/09/2023","duracao":60.708625,"onda":[78,95,98,100,95,91,95,97,99,97,99,97,95,99,98,94,98,98,94,98,101,98,97,98,95,97,96,91,88,90,102,95,105,99,95,92,105,104,105,104,104,98,115,101,95,91,95,102,100,101,100,96,98,98,98,101,101,100,99,97,97,103,100,103,104,98,99,96,91,93,93,96,101,97,99,96,98,96,101,94,90,88,93,96,96,93,100,97,97,94,96,106,104,98,98,85,98,97,113,98,98,88,103,103,100,99,94,102,96,91,95,100,102,103,98,101,100,98,96,98,94,94,99,100,93,96,99,99,98,98,100,96,92,90,95,100,94,96,100,96,99,102,93,95,93,93,95,92,89,88,96,89,87,102,90,93,89,91,91,97,94,96,92,91,91,101,98,91,87,88,90,91,94,93,90,91,86,95,98,88,96,97,92,92,95,92,96,94,96,93,95,91,93,95,88,87,92,92,92,94,92,87,95,96,93,97,100,99,101,98,95,94,97,95,98,101,85,97,90,92,107,109,105,99,88,95,91,107,106,110,114,110,109,105,107,118,111,104,90,89,89,93,99,88,75,89,83,81,83,92,94,93,96,93,99,97,97,96,98,88,94,93,89,91,93,85,90,93,79,86,91,85,87,92,104,109,110,106,110,106,109,109,110,109,109,95,100,100,96,96,98,99,97,98,99,96,91,70,47,38,59,55,35,49,60,41,54,43,57,97,76,64,70,60,69,95,71,75,65,70,77,97,68,71,65,65,82,99,65,71,73,71,67,62,65,68,75,65,68,72,74,77,79,77,57,17,12,8,6,4,2,2,1,1,0,0,0,0,0,0],"video":"","tempos":[0.0,2.0,4.0,6.0,8.0,10.0,12.0,14.0,16.0,18.0,20.0,22.0,24.0,26.0,28.0,30.0,32.0,34.0,36.0,38.0,40.0,42.0,44.0,46.0,48.0,51.999,53.999,55.999,57.999,60.708625],"linhas":[{"imagem":"linha-01.png","w":1634,"h":580,"pag":1,"de":0,"ate":6,"pontos":[[0.0,0.197726],[1.0,0.250156],[2.0,0.303757],[3.0,0.351227],[4.0,0.413945],[5.0,0.459177],[6.0,0.52696],[7.0,0.564296],[8.0,0.63223],[9.0,0.677462],[10.0,0.746252],[11.0,0.791475],[12.0,0.859267],[13.0,0.90181],[14.0,0.937831]]},{"imagem":"linha-02.png","w":1634,"h":614,"pag":1,"de":7,"ate":10,"pontos":[[14.0,0.139349],[15.0,0.214258],[16.0,0.300706],[16.167,0.319218],[16.333,0.348971],[16.5,0.373517],[16.667,0.392838],[16.833,0.422599],[17.0,0.452131],[17.167,0.47175],[17.333,0.505648],[17.5,0.534627],[17.667,0.559953],[17.833,0.580568],[18.0,0.623842],[19.0,0.693842],[20.0,0.786394],[20.5,0.830378],[21.0,0.877041],[22.0,0.937831]]},{"imagem":"linha-03.png","w":1634,"h":607,"pag":1,"de":11,"ate":13,"pontos":[[22.0,0.137188],[22.125,0.154887],[22.25,0.173412],[22.375,0.191929],[22.5,0.210445],[22.625,0.231947],[22.75,0.26431],[22.875,0.278534],[23.0,0.312431],[23.125,0.326664],[23.25,0.345807],[23.375,0.364949],[23.5,0.38633],[23.625,0.39963],[23.75,0.429323],[23.875,0.442623],[24.0,0.48067],[24.25,0.507632],[24.5,0.535419],[24.75,0.563198],[25.0,0.590977],[25.25,0.618755],[25.5,0.646534],[25.75,0.674313],[26.0,0.724803],[26.25,0.747366],[26.5,0.775145],[26.75,0.808139],[27.0,0.830711],[27.25,0.858489],[27.5,0.891484],[27.75,0.917025],[28.0,0.937831]]},{"imagem":"linha-04.png","w":1634,"h":620,"pag":2,"de":14,"ate":15,"pontos":[[28.0,0.144357],[28.25,0.170539],[28.5,0.206327],[28.75,0.233327],[29.0,0.272612],[29.25,0.296114],[29.5,0.332719],[29.75,0.358893],[30.0,0.414634],[30.083,0.425417],[30.167,0.449516],[30.25,0.478495],[30.333,0.503745],[30.417,0.519212],[30.5,0.53305],[30.583,0.557148],[30.667,0.581072],[30.75,0.603086],[30.833,0.615205],[30.917,0.644889],[31.0,0.667728],[31.083,0.679021],[31.167,0.708705],[31.25,0.734224],[31.333,0.756012],[31.417,0.778034],[31.5,0.804757],[31.583,0.827788],[31.667,0.848535],[31.75,0.869473],[31.833,0.896917],[31.917,0.925896],[32.0,0.937831]]},{"imagem":"linha-05.png","w":1634,"h":610,"pag":2,"de":16,"ate":18,"pontos":[[32.0,0.149421],[32.25,0.178628],[32.5,0.210515],[32.75,0.242402],[33.0,0.272059],[33.25,0.300968],[33.5,0.332855],[33.75,0.364742],[34.0,0.41934],[34.25,0.446011],[34.5,0.483113],[34.75,0.509784],[35.0,0.546198],[35.25,0.578782],[35.5,0.608431],[35.75,0.645236],[36.0,0.691939],[36.25,0.723825],[36.5,0.755712],[36.75,0.787599],[37.0,0.822166],[37.25,0.851381],[37.5,0.878052],[37.75,0.915155],[38.0,0.937831]]},{"imagem":"linha-06.png","w":1634,"h":645,"pag":2,"de":19,"ate":21,"pontos":[[38.0,0.143902],[38.167,0.166278],[38.333,0.197937],[38.5,0.218199],[38.667,0.248323],[38.75,0.25168],[38.833,0.268148],[39.0,0.288405],[39.167,0.315712],[39.25,0.321748],[39.333,0.33597],[39.5,0.360712],[39.667,0.38518],[39.75,0.396433],[39.833,0.402469],[40.0,0.448997],[40.25,0.472306],[40.5,0.500822],[40.75,0.532325],[41.0,0.557872],[41.167,0.580368],[41.25,0.592606],[41.333,0.610052],[41.5,0.630318],[41.667,0.649836],[41.75,0.668984],[41.833,0.672332],[42.0,0.718868],[42.25,0.742177],[42.5,0.778589],[42.75,0.802196],[43.0,0.830712],[43.25,0.85626],[43.5,0.89268],[43.75,0.916278],[44.0,0.937831]]},{"imagem":"linha-07.png","w":1634,"h":891,"pag":3,"de":22,"ate":25,"pontos":[[44.0,0.136371],[44.25,0.158635],[44.5,0.186115],[44.75,0.203164],[45.0,0.228405],[45.25,0.247692],[45.5,0.277384],[45.75,0.294433],[46.0,0.347657],[46.125,0.370129],[46.167,0.375077],[46.25,0.387654],[46.333,0.389656],[46.375,0.397582],[46.5,0.412419],[46.625,0.44419],[46.75,0.458423],[46.833,0.474349],[46.875,0.490785],[47.0,0.516035],[47.125,0.53151],[47.167,0.534827],[47.25,0.548525],[47.333,0.559237],[47.375,0.565541],[47.5,0.580387],[47.625,0.592246],[47.75,0.610069],[47.875,0.621937],[48.0,0.675161],[51.999,0.76937],[52.249,0.783738],[52.499,0.806002],[52.749,0.828266],[52.999,0.856424],[53.249,0.873472],[53.499,0.89971],[53.749,0.918001],[53.999,0.937831]]},{"imagem":"linha-08.png","w":1634,"h":928,"pag":3,"de":26,"ate":28,"pontos":[[53.999,0.149421],[54.124,0.178401],[54.249,0.18752],[54.374,0.207625],[54.499,0.217297],[54.624,0.232177],[54.749,0.247066],[54.874,0.261954],[54.999,0.283225],[55.124,0.295136],[55.249,0.316669],[55.374,0.346891],[55.499,0.370023],[55.624,0.385489],[55.749,0.3974],[55.874,0.41228],[55.999,0.458817],[56.124,0.468481],[56.249,0.483369],[56.374,0.513053],[56.499,0.522726],[56.624,0.549964],[56.749,0.560453],[56.874,0.575333],[56.999,0.598118],[57.124,0.618379],[57.249,0.642848],[57.374,0.65252],[57.499,0.682204],[57.624,0.705146],[57.749,0.733143],[57.874,0.760596],[57.999,0.805924],[58.998,0.835927],[59.498,0.869417],[59.998,0.905596],[60.708625,0.937831]]}],"gravacoes":[["Quarteto","quarteto.mp3"],["Versão STR","quarteto-str.mp3"]],"extras":[["Quarteto","quarteto.mp3"],["Versão STR","quarteto-str.mp3"],["Sax soprano","soprano.pdf"],["Sax alto 1","alto1.pdf"],["Sax alto 2","alto2.pdf"],["Sax tenor","tenor.pdf"]],"paginas":3,"rascunho":false}</script>
+<script id="config" type="application/json">{"titulo":"LOUNA’S iNTRO","credito":"arranjo de Gustavo","descricao":"Sax soprano, dois saxes altos e sax tenor. Os dois áudios são do arranjo de Gustavo.","tipo":"Quarteto de saxofones","explicacao":"Os dois MP3 seguem os mesmos 29 compassos. Em Fones E/D, o quarteto fica à esquerda e a versão STR, à direita. Em Arquivos, abra a partitura geral ou baixe a parte do seu instrumento.","data":"23/09/2023","duracao":60.708625,"onda":[78,95,98,100,95,91,95,97,99,97,99,97,95,99,98,94,98,98,94,98,101,98,97,98,95,97,96,91,88,90,102,95,105,99,95,92,105,104,105,104,104,98,115,101,95,91,95,102,100,101,100,96,98,98,98,101,101,100,99,97,97,103,100,103,104,98,99,96,91,93,93,96,101,97,99,96,98,96,101,94,90,88,93,96,96,93,100,97,97,94,96,106,104,98,98,85,98,97,113,98,98,88,103,103,100,99,94,102,96,91,95,100,102,103,98,101,100,98,96,98,94,94,99,100,93,96,99,99,98,98,100,96,92,90,95,100,94,96,100,96,99,102,93,95,93,93,95,92,89,88,96,89,87,102,90,93,89,91,91,97,94,96,92,91,91,101,98,91,87,88,90,91,94,93,90,91,86,95,98,88,96,97,92,92,95,92,96,94,96,93,95,91,93,95,88,87,92,92,92,94,92,87,95,96,93,97,100,99,101,98,95,94,97,95,98,101,85,97,90,92,107,109,105,99,88,95,91,107,106,110,114,110,109,105,107,118,111,104,90,89,89,93,99,88,75,89,83,81,83,92,94,93,96,93,99,97,97,96,98,88,94,93,89,91,93,85,90,93,79,86,91,85,87,92,104,109,110,106,110,106,109,109,110,109,109,95,100,100,96,96,98,99,97,98,99,96,91,70,47,38,59,55,35,49,60,41,54,43,57,97,76,64,70,60,69,95,71,75,65,70,77,97,68,71,65,65,82,99,65,71,73,71,67,62,65,68,75,65,68,72,74,77,79,77,57,17,12,8,6,4,2,2,1,1,0,0,0,0,0,0],"video":"","tempos":[0.0,2.0,4.0,6.0,8.0,10.0,12.0,14.0,16.0,18.0,20.0,22.0,24.0,26.0,28.0,30.0,32.0,34.0,36.0,38.0,40.0,42.0,44.0,46.0,48.0,51.999,53.999,55.999,57.999,60.708625],"linhas":[{"imagem":"linha-01.png","w":1634,"h":580,"pag":1,"de":0,"ate":6,"pontos":[[0.0,0.197726],[1.0,0.250156],[2.0,0.303757],[3.0,0.351227],[4.0,0.413945],[5.0,0.459177],[6.0,0.52696],[7.0,0.564296],[8.0,0.63223],[9.0,0.677462],[10.0,0.746252],[11.0,0.791475],[12.0,0.859267],[13.0,0.90181],[14.0,0.937831]]},{"imagem":"linha-02.png","w":1634,"h":614,"pag":1,"de":7,"ate":10,"pontos":[[14.0,0.139349],[15.0,0.214258],[16.0,0.300706],[16.167,0.319218],[16.333,0.348971],[16.5,0.373517],[16.667,0.392838],[16.833,0.422599],[17.0,0.452131],[17.167,0.47175],[17.333,0.505648],[17.5,0.534627],[17.667,0.559953],[17.833,0.580568],[18.0,0.623842],[19.0,0.693842],[20.0,0.786394],[20.5,0.830378],[21.0,0.877041],[22.0,0.937831]]},{"imagem":"linha-03.png","w":1634,"h":607,"pag":1,"de":11,"ate":13,"pontos":[[22.0,0.137188],[22.125,0.154887],[22.25,0.173412],[22.375,0.191929],[22.5,0.210445],[22.625,0.231947],[22.75,0.26431],[22.875,0.278534],[23.0,0.312431],[23.125,0.326664],[23.25,0.345807],[23.375,0.364949],[23.5,0.38633],[23.625,0.39963],[23.75,0.429323],[23.875,0.442623],[24.0,0.48067],[24.25,0.507632],[24.5,0.535419],[24.75,0.563198],[25.0,0.590977],[25.25,0.618755],[25.5,0.646534],[25.75,0.674313],[26.0,0.724803],[26.25,0.747366],[26.5,0.775145],[26.75,0.808139],[27.0,0.830711],[27.25,0.858489],[27.5,0.891484],[27.75,0.917025],[28.0,0.937831]]},{"imagem":"linha-04.png","w":1634,"h":620,"pag":2,"de":14,"ate":15,"pontos":[[28.0,0.144357],[28.25,0.170539],[28.5,0.206327],[28.75,0.233327],[29.0,0.272612],[29.25,0.296114],[29.5,0.332719],[29.75,0.358893],[30.0,0.414634],[30.083,0.425417],[30.167,0.449516],[30.25,0.478495],[30.333,0.503745],[30.417,0.519212],[30.5,0.53305],[30.583,0.557148],[30.667,0.581072],[30.75,0.603086],[30.833,0.615205],[30.917,0.644889],[31.0,0.667728],[31.083,0.679021],[31.167,0.708705],[31.25,0.734224],[31.333,0.756012],[31.417,0.778034],[31.5,0.804757],[31.583,0.827788],[31.667,0.848535],[31.75,0.869473],[31.833,0.896917],[31.917,0.925896],[32.0,0.937831]]},{"imagem":"linha-05.png","w":1634,"h":610,"pag":2,"de":16,"ate":18,"pontos":[[32.0,0.149421],[32.25,0.178628],[32.5,0.210515],[32.75,0.242402],[33.0,0.272059],[33.25,0.300968],[33.5,0.332855],[33.75,0.364742],[34.0,0.41934],[34.25,0.446011],[34.5,0.483113],[34.75,0.509784],[35.0,0.546198],[35.25,0.578782],[35.5,0.608431],[35.75,0.645236],[36.0,0.691939],[36.25,0.723825],[36.5,0.755712],[36.75,0.787599],[37.0,0.822166],[37.25,0.851381],[37.5,0.878052],[37.75,0.915155],[38.0,0.937831]]},{"imagem":"linha-06.png","w":1634,"h":645,"pag":2,"de":19,"ate":21,"pontos":[[38.0,0.143902],[38.167,0.166278],[38.333,0.197937],[38.5,0.218199],[38.667,0.248323],[38.75,0.25168],[38.833,0.268148],[39.0,0.288405],[39.167,0.315712],[39.25,0.321748],[39.333,0.33597],[39.5,0.360712],[39.667,0.38518],[39.75,0.396433],[39.833,0.402469],[40.0,0.448997],[40.25,0.472306],[40.5,0.500822],[40.75,0.532325],[41.0,0.557872],[41.167,0.580368],[41.25,0.592606],[41.333,0.610052],[41.5,0.630318],[41.667,0.649836],[41.75,0.668984],[41.833,0.672332],[42.0,0.718868],[42.25,0.742177],[42.5,0.778589],[42.75,0.802196],[43.0,0.830712],[43.25,0.85626],[43.5,0.89268],[43.75,0.916278],[44.0,0.937831]]},{"imagem":"linha-07.png","w":1634,"h":891,"pag":3,"de":22,"ate":25,"pontos":[[44.0,0.136371],[44.25,0.158635],[44.5,0.186115],[44.75,0.203164],[45.0,0.228405],[45.25,0.247692],[45.5,0.277384],[45.75,0.294433],[46.0,0.347657],[46.125,0.370129],[46.167,0.375077],[46.25,0.387654],[46.333,0.389656],[46.375,0.397582],[46.5,0.412419],[46.625,0.44419],[46.75,0.458423],[46.833,0.474349],[46.875,0.490785],[47.0,0.516035],[47.125,0.53151],[47.167,0.534827],[47.25,0.548525],[47.333,0.559237],[47.375,0.565541],[47.5,0.580387],[47.625,0.592246],[47.75,0.610069],[47.875,0.621937],[48.0,0.675161],[51.999,0.76937],[52.249,0.783738],[52.499,0.806002],[52.749,0.828266],[52.999,0.856424],[53.249,0.873472],[53.499,0.89971],[53.749,0.918001],[53.999,0.937831]]},{"imagem":"linha-08.png","w":1634,"h":928,"pag":3,"de":26,"ate":28,"pontos":[[53.999,0.149421],[54.124,0.178401],[54.249,0.18752],[54.374,0.207625],[54.499,0.217297],[54.624,0.232177],[54.749,0.247066],[54.874,0.261954],[54.999,0.283225],[55.124,0.295136],[55.249,0.316669],[55.374,0.346891],[55.499,0.370023],[55.624,0.385489],[55.749,0.3974],[55.874,0.41228],[55.999,0.458817],[56.124,0.468481],[56.249,0.483369],[56.374,0.513053],[56.499,0.522726],[56.624,0.549964],[56.749,0.560453],[56.874,0.575333],[56.999,0.598118],[57.124,0.618379],[57.249,0.642848],[57.374,0.65252],[57.499,0.682204],[57.624,0.705146],[57.749,0.733143],[57.874,0.760596],[57.999,0.805924],[58.998,0.835927],[59.498,0.869417],[59.998,0.905596],[60.708625,0.937831]]}],"gravacoes":[["Quarteto","quarteto.mp3"],["Versão STR","quarteto-str.mp3"]],"extras":[["Quarteto","quarteto.mp3"],["Versão STR","quarteto-str.mp3"],["Sax soprano","soprano.pdf"],["Sax alto 1","alto1.pdf"],["Sax alto 2","alto2.pdf"],["Sax tenor","tenor.pdf"]],"paginas":3,"rascunho":false,"id":"louna","receita":"O quarteto e a versão STR são duas mixagens completas. As regulagens agem em cada MP3, sem separar os instrumentos de uma mesma gravação."}</script>
 <script>
 'use strict'
 function relogioSaida(c){
@@ -207,6 +347,53 @@ function relogioSaida(c){
   if(pos<=agora+.003&&pos>agora-.50)return Math.min(agora,pos);
  }
  return agora-Math.min(.50,(c.baseLatency||0)+(c.outputLatency||0));
+}
+// O áudio já agendado é a referência. Oscilações momentâneas do dispositivo
+// só influenciam a velocidade da imagem. A posição das amostras não muda.
+let ultimoAjuste=-1,erroVideo=0;
+function alinharVideo(video,instante,ritmo,agora){
+ if(video.paused||video.seeking||video.ended||!Number.isFinite(instante))return;
+ if(ultimoAjuste>=0&&agora-ultimoAjuste<.105)return;
+ if(!video.muted)video.muted=true;
+ const delta=instante-video.currentTime;
+ erroVideo=ultimoAjuste<0?0:erroVideo*.74+delta*.26;
+ ultimoAjuste=agora;
+ const correcao=Math.abs(erroVideo)<.014?0:Math.max(-.10,Math.min(.10,erroVideo*.70));
+ const novo=Math.max(.25,Math.round((ritmo+correcao)*1000)/1000);
+ if(Math.abs(novo-video.playbackRate)>.002||(!correcao&&video.playbackRate!==ritmo))video.playbackRate=novo;
+}
+function prepararImagem(video,ritmo){
+ ultimoAjuste=-1;erroVideo=0;
+ video.muted=true;video.defaultMuted=true;
+ if(video.playbackRate!==ritmo)video.playbackRate=ritmo;
+}
+// As extremidades de cada execução têm rampas próprias. Encerrar uma fonte
+// em uma amostra de grande amplitude não pode criar um degrau na saída.
+function comRampa(c,destino,quando,ligar){
+ const g=c.createGain(),p=g.gain;
+ const suave=!!p.linearRampToValueAtTime&&!!p.setValueAtTime;
+ if(suave){
+  p.setValueAtTime(0,quando);
+  p.linearRampToValueAtTime(1,quando+.012);
+ }
+ g.connect(destino);
+ const no=ligar(g);
+ let encerrado=false;
+ function liberar(){try{no.stop()}catch{}try{no.disconnect()}catch{}try{g.disconnect()}catch{}}
+ function encerrar(){
+  if(encerrado)return;
+  encerrado=true;
+  if(!suave||c.state!=='running'){liberar();return}
+  const agora=c.currentTime;
+  if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(agora);
+  else{
+   const atual=p.value;
+   p.cancelScheduledValues?.(agora);p.setValueAtTime(atual,agora);
+  }
+  p.linearRampToValueAtTime(0,agora+.012);
+  setTimeout(liberar,45);
+ }
+ return {buffer:no.buffer,stop:encerrar,disconnect:encerrar,preencher:no.preencher};
 }
 let guia=null;
 function prepararGuia(b){
@@ -245,6 +432,8 @@ function esticar(c,b,para,quando,de,fator){
    if(alvo>=b.length)break;
    const pos=n===0?Math.max(0,alvo):casarOndas(guia,Math.max(0,alvo),anterior+passo,sr);
    const s=c.createBufferSource(),g=c.createGain();
+   // Comece em silêncio inclusive se o renderizador arredondar o início um quadro para trás.
+   g.gain.value=n?0:1;
    s.buffer=b;s.connect(g);g.connect(para);
    g.gain.setValueAtTime(n?0:1,inicio);
    g.gain.linearRampToValueAtTime(1,inicio+salto);
@@ -258,41 +447,388 @@ function esticar(c,b,para,quando,de,fator){
  return {buffer:b,stop(){parado=true;for(const s of partes){s.onended=null;try{s.stop()}catch{}s.disconnect()}partes.clear()},disconnect(){},preencher};
 }
 
+// A forma de onda e o espectrograma editam um único intervalo, em segundos.
+function milissegundos(t){
+ if(t===null||!Number.isFinite(t))return '';
+ const n=Math.max(0,Math.round(t*1000));
+ return Math.floor(n/60000)+':'+String(Math.floor(n/1000)%60).padStart(2,'0')+','+String(n%1000).padStart(3,'0');
+}
+function emSegundos(valor){
+ const x=String(valor).trim().match(/^(?:(\d{1,3}):)?(\d{1,4})(?:[.,](\d{1,3}))?$/);
+ if(!x||(x[1]&&+x[2]>=60))return NaN;
+ return Number(x[1]||0)*60+Number(x[2])+Number('0.'+(x[3]||0));
+}
+function montarTrechos({fim,ler,posicao,saltar,alterar,reproduzir,taxa,mudarTaxa,tom,mudarTom,onda,inicioSolo}){
+ const el=id=>document.getElementById(id),mapa=onda.closest('.mapa');
+ let selecao=null;const delegados=[];
+ const intervaloMinimo=.120;
+ const minmax=(n,mi,ma)=>Math.min(ma,Math.max(mi,n));
+ const quant=n=>Math.round(n*1000)/1000;
+ const velocidades=el('rate').cloneNode(true);
+ velocidades.id='velocidadeTrecho';velocidades.title='Velocidade de estudo';velocidades.setAttribute('aria-label',velocidades.title);
+ const controles=document.createElement('div');
+ controles.className='comandosTrecho';
+ controles.innerHTML='<label class="tomEstudo"><input type="checkbox" id="tomOriginal" checked> Tom original</label>';
+ controles.prepend(velocidades);
+ const titulo=mapa.previousElementSibling;
+ const estado=titulo.querySelector('output');
+ titulo.append(controles);
+ const dados=document.createElement('div');dados.className='limitesTrecho';
+ dados.innerHTML='<label>Início <input id="deMs" placeholder="0:00,000" autocomplete="off" spellcheck="false" aria-label="Início do trecho com milissegundos"></label><span aria-hidden="true">–</span><label>Fim <input id="ateMs" placeholder="0:00,000" autocomplete="off" spellcheck="false" aria-label="Fim do trecho com milissegundos"></label><button id="apagarTrecho" type="button" aria-label="Limpar trecho" title="Limpar trecho">×</button>';
+ if(estado)dados.append(estado);
+ mapa.after(dados);
+ if(inicioSolo){
+  const solo=document.createElement('a');solo.className='soloTrecho';solo.href='#solo';
+  solo.title='Ir à entrada em '+milissegundos(inicioSolo);solo.textContent='Entrada';
+  solo.onclick=e=>{e.preventDefault();alterar(null,null);saltar(inicioSolo)};
+  mapa.append(solo);
+ }
+ const de=el('deMs'),ate=el('ateMs'),apagar=el('apagarTrecho');
+ function atualizar(){
+  const [a,b]=ler();
+  if(document.activeElement!==de)de.value=milissegundos(a);
+  if(document.activeElement!==ate)ate.value=milissegundos(b);
+  apagar.disabled=a===null;
+  if(estado&&a!==null&&b!==null)estado.textContent=(b-a).toFixed(3).replace('.',',')+' s';
+  else if(estado)estado.textContent=a===null?'Arraste para repetir':'Defina o fim';
+  for(const {regiao,janela} of delegados){
+   const [de,ate]=janela();
+   regiao.hidden=a===null||a>ate||b!==null&&b<de;
+   if(!regiao.hidden){
+    const x=minmax(100*(a-de)/(ate-de),0,100),y=b===null?x:minmax(100*(b-de)/(ate-de),0,100);
+    regiao.style.left=x+'%';regiao.style.width=b===null?'2px':(y-x)+'%';
+    regiao.classList.toggle('foraEsquerda',a<de);
+    regiao.classList.toggle('foraDireita',b>ate||b===null);
+   }
+  }
+  for(const o of velocidades.options)o.selected=Number(o.value)===taxa();
+  el('tomOriginal').checked=tom();
+ }
+ function concluir(x,y,play=true){
+  x=quant(minmax(x,0,fim-intervaloMinimo));y=quant(minmax(y,x+intervaloMinimo,fim));
+  alterar(x,y);saltar(x);atualizar();
+  if(play)reproduzir();
+  document.dispatchEvent(new Event('pm:trecho'));
+ }
+ function validar(event){
+  const input=event.target,x=emSegundos(de.value),y=emSegundos(ate.value);
+  const valor=input===de?x:y;
+  if(!de.value.trim()&&!ate.value.trim()){apagar.click();return}
+  if(!Number.isFinite(valor)||valor<0||valor>fim||x>fim-intervaloMinimo||Number.isFinite(x+y)&&y-x<intervaloMinimo-.0001){
+   input.setCustomValidity('Use 0:31,250 e deixe pelo menos 120 ms entre o início e o fim.');
+   input.reportValidity();return;
+  }
+  for(const campo of [de,ate])campo.setCustomValidity('');
+  if(!Number.isFinite(y)){alterar(x,null);saltar(x)}
+  else concluir(Number.isFinite(x)?x:Math.max(0,Math.min(posicao(),y-.12)),y,false);
+  atualizar();
+ }
+ for(const input of [de,ate]){
+  input.onchange=validar;
+  input.oninput=()=>input.setCustomValidity('');
+  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur()}if(e.key==='Escape'){input.value=milissegundos(ler()[Number(input===ate)]);input.setCustomValidity('');input.blur()}};
+  input.onblur=()=>{if(input.validity.valid)atualizar()};
+ }
+ apagar.onclick=()=>{alterar(null,null);for(const campo of [de,ate])campo.setCustomValidity('');atualizar()};
+ velocidades.onchange=e=>{mudarTaxa(+e.target.value);atualizar()};
+ el('tomOriginal').onchange=e=>{mudarTom(e.target.checked);atualizar()};
+ function vincular(alvo,janela){
+  const bloco=alvo.parentElement;
+  const regiao=document.createElement('span'),dica=document.createElement('span');
+  regiao.className='trechoDestacado';dica.className='dicaTempo';dica.hidden=true;
+  regiao.setAttribute('aria-hidden','true');dica.setAttribute('aria-hidden','true');
+  regiao.append(document.createElement('i'),document.createElement('i'));
+  bloco.append(regiao,dica);delegados.push({regiao,janela});
+  alvo.classList.add('arrastarTrecho');
+  function ponto(e){
+   const r=alvo.getBoundingClientRect(),[li,ls]=selecao?.alvo===alvo?selecao.faixa:janela();
+   const frac=minmax((e.clientX-r.left)/Math.max(1,r.width),0,1);
+   const t=quant(li+frac*(ls-li)),[a,b]=ler();
+   const px=n=>n===null?Infinity:Math.abs(n-t)*r.width/(ls-li);
+   const esq=px(a),dir=px(b),limite=e.pointerType==='touch'?15:8;
+   const lado=b===null||Math.min(esq,dir)>limite?'':esq<=dir?'inicio':'fim';
+   const destaque=selecao?.lado||lado;
+   regiao.dataset.borda=destaque;alvo.style.cursor=destaque?'col-resize':'crosshair';
+   dica.textContent=milissegundos(t);dica.style.left=minmax(frac*100,11,89)+'%';dica.hidden=false;
+   return {t,lado};
+  }
+  function sair(){
+   dica.hidden=true;regiao.dataset.borda='';alvo.style.cursor='crosshair';
+  }
+  alvo.onpointerdown=e=>{
+   if(selecao||e.button!==0||e.isPrimary===false)return;
+   e.preventDefault();
+   const {t,lado}=ponto(e);
+   selecao={alvo,faixa:janela(),id:e.pointerId,par:ler(),x:e.clientX,lado,t,moveu:false};
+   alvo.setPointerCapture?.(e.pointerId);
+   alvo.focus({preventScroll:true});
+  };
+  function mover(e){
+   if(selecao&&selecao.alvo!==alvo)return;
+   const {t}=ponto(e);
+   if(!selecao||e.pointerId!==selecao.id)return;
+   if(!selecao.moveu&&Math.abs(e.clientX-selecao.x)<3)return;
+   selecao.moveu=true;
+   const [a,b]=selecao.par;
+   let ini=selecao.t,fim=t;
+   if(selecao.lado==='inicio'){ini=Math.min(t,b-.12);fim=b}
+   else if(selecao.lado==='fim'){ini=a;fim=Math.max(t,a+.12)}
+   else if(ini>fim)[ini,fim]=[fim,ini];
+   if(fim-ini>=intervaloMinimo-.0001){
+    selecao.nova=[quant(ini),quant(fim)];
+    alterar(...selecao.nova,true);atualizar();
+   }
+  }
+  alvo.onpointermove=mover;
+  alvo.onpointerup=e=>{
+   if(!selecao||e.pointerId!==selecao.id)return;
+   mover(e);
+   const s=selecao;selecao=null;
+   if(alvo.hasPointerCapture?.(e.pointerId))alvo.releasePointerCapture(e.pointerId);
+   if(s.nova)concluir(...s.nova);
+   else if(!s.lado)saltar(s.t);
+   sair();
+  };
+  alvo.onpointerleave=()=>{if(!selecao)sair()};
+  alvo.onlostpointercapture=alvo.onpointercancel=e=>{
+   if(selecao&&selecao.id===e.pointerId){const s=selecao;selecao=null;alterar(...s.par);sair();atualizar()}
+  };
+  atualizar();
+ }
+ vincular(onda,()=>[0,fim]);
+ return {atualizar,vincular,concluir,arrastando:()=>!!selecao};
+}
+
+'use strict';
+// O controle de nível é anterior à matriz de escuta. Fones E/D continua
+// separando as duas fontes, inclusive nas reflexões e nas mudanças de timbre.
+function criarRemix(nomes,receita=''){
+ const el=id=>document.getElementById(id),panel=el('remix');
+ const padrao=[100,0,0,0,0,0], limites=[[0,180],[-12,12],[-12,12],[-12,12],[0,30],[0,70]];
+ const rotulos=['Nível','Graves','Médios','Agudos','Sala','Compressão'];
+ const faixas=['','150 Hz','1,4 kHz','5 kHz','0,38 s','4 ms / 150 ms'];
+ const tudo=nomes.map(()=>padrao.slice());
+ const ajustes={Neutro:padrao,'Ataques':[100,-2,3,3,0,0],Corpo:[100,3,-1,-1,7,18],Suave:[100,1,0,-3,10,24]};
+ let valores=tudo.map(t=>t.slice()),volume=100,ativo=true,master,ctx,impulso;
+ const nos=[],campos=[],grupos=[];
+ const numero=(n,min,max,padrao=0)=>Number.isFinite(n)?Math.min(max,Math.max(min,Math.round(n))):padrao;
+ function ler(raw){
+  const val=String(raw||'').slice(0,180).split('_');
+  if(val.length!==nomes.length+1||!['0','1'].includes(val[0]))return null;
+  const r=val.slice(1).map(s=>s.split('.').map(Number));
+  if(r.some(s=>s.length!==6||!s.every(Number.isFinite)))return null;
+  return {ativo:val[0]==='1',valores:r.map(s=>s.map((n,j)=>numero(n,...limites[j],padrao[j])))};
+ }
+ function codificar(){
+  const v=valores.map(t=>t.join('.')).join('_');
+  return ativo&&v===tudo.map(t=>t.join('.')).join('_')?'':Number(ativo)+'_'+v;
+ }
+ function aplicar(mix='',vol=100,alterou=false){
+  const v=ler(mix);
+  ativo=v?v.ativo:true;valores=v?v.valores:tudo.map(t=>t.slice());
+  volume=numero(vol,0,300,100);
+  atualizar(alterou);
+ }
+ function emURL(u=new URL(location.href)){
+  const local=u.protocol==='file:',q=local?new URLSearchParams(u.hash.slice(1)):u.searchParams;
+  const s=codificar();
+  if(s)q.set('mix',s);else q.delete('mix');
+  if(volume!==100)q.set('volume',String(volume));else q.delete('volume');
+  if(local)u.hash=q;
+  return u;
+ }
+ function gravar(){
+  const u=emURL();if(location.href!==u.href)try{history.replaceState(history.state,'',u.href)}catch{}
+ }
+ const formatar=(n,j)=>j>=1&&j<=3?(n>0?'+':'')+n+' dB':n+'%';
+ function escrever(p,v){
+  if(!p||!ctx)return;
+  if(p.setTargetAtTime&&ctx.state==='running'){p.cancelScheduledValues(ctx.currentTime);p.setTargetAtTime(v,ctx.currentTime,.009)}
+  else p.value=v;
+ }
+ function ambiente(){
+  if(impulso)return impulso;
+  impulso=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.38),ctx.sampleRate);
+  const a=impulso.getChannelData(0);
+  // Resposta curta mono e determinística para não cruzar canais em Fones E/D.
+  let s=260926,z=0;
+  for(let i=Math.floor(ctx.sampleRate*.016);i<a.length;i++){
+   s=(Math.imul(1664525,s)+1013904223)>>>0;
+   z=.60*z+.40*(s/2147483648-1);a[i]=z*Math.exp(-5*i/a.length);
+  }
+  return impulso;
+ }
+ function controlar(n){
+  const [g,b,m,h,s,c]=ativo?valores[n.i]:padrao;
+  escrever(n.input.gain,g/100);
+  if(!n.low)return;
+  escrever(n.low.gain,b);escrever(n.mid.gain,m);escrever(n.high.gain,h);
+  if(s&&!n.room&&ctx.createConvolver){
+   n.room=ctx.createConvolver();n.room.buffer=ambiente();
+   n.wet=ctx.createGain();n.wet.gain.value=0;
+   n.high.connect(n.room);n.room.connect(n.wet);n.wet.connect(n.bus);
+  }
+  if(n.wet)escrever(n.wet.gain,s/100);
+  if(n.comp){
+   // Mistura dry/wet de compressão em caminhos sincronizados. O sinal seco
+   // fica direto quando a compressão está desligada.
+   const ligado=c>0;
+   escrever(n.comp.threshold,-14-.32*c);
+   escrever(n.comp.ratio,1+c*.065);
+   escrever(n.seco.gain,ligado?0:1);
+   escrever(n.processo.gain,ligado?Math.pow(10,(c*.065)/20):0);
+  }
+ }
+ function canal(c,entrada,indice,saida=0){
+  ctx=c;
+  const n={i:indice,input:c.createGain()};
+  entrada.connect(n.input,saida);
+  if(c.createBiquadFilter){
+   const filtro=(tipo,hz)=>{
+    const f=c.createBiquadFilter();f.type=tipo;f.frequency.value=hz;f.Q.value=.82;return f;
+   };
+   n.low=filtro('lowshelf',150);n.mid=filtro('peaking',1400);n.high=filtro('highshelf',5000);
+   n.input.connect(n.low);n.low.connect(n.mid);n.mid.connect(n.high);
+   n.bus=c.createGain();n.high.connect(n.bus);
+   if(c.createDynamicsCompressor){
+    n.comp=c.createDynamicsCompressor();
+    n.comp.attack.value=.004;n.comp.release.value=.150;n.comp.knee.value=8;
+    n.seco=c.createGain();n.processo=c.createGain();n.processo.gain.value=0;
+    n.out=c.createGain();
+    n.bus.connect(n.seco);n.seco.connect(n.out);
+    n.bus.connect(n.comp);n.comp.connect(n.processo);n.processo.connect(n.out);
+   }else n.out=n.bus;
+  }else n.out=n.input;
+  nos.push(n);controlar(n);return n.out;
+ }
+ function ligar(c,saida){
+  ctx=c;master=c.createGain();saida.connect(master);master.gain.value=volume/100;
+  // A curva é linear até 90% da escala. A pré-atenuação de 8 permite
+  // limitar transientes acima de 0 dBFS sem corte brusco nem atraso.
+  if(!c.createWaveShaper){master.connect(c.destination);return}
+  const at=c.createGain(),limit=c.createWaveShaper(),curva=new Float32Array(32769);
+  at.gain.value=1/8;
+  for(let i=0;i<curva.length;i++){
+   const v=(i/16384-1)*8,x=Math.abs(v);
+   curva[i]=x<=.90?v:Math.sign(v)*(.90+.08*Math.tanh((x-.90)/.08));
+  }
+  limit.curve=curva;
+  master.connect(at);at.connect(limit);limit.connect(c.destination);
+ }
+ function atualizar(alterou=false){
+  for(const {i,j,input,output} of campos){
+   const v=i<0?volume:valores[i][j];
+   input.value=v;output.textContent=formatar(v,j);
+   input.setAttribute('aria-valuetext',output.textContent);
+   input.style.setProperty('--progresso',100*(v-Number(input.min))/(Number(input.max)-Number(input.min))+'%');
+  }
+  grupos.forEach(({botoes,detalhe},i)=>{
+   for(const [k,bt] of Object.entries(botoes))bt.setAttribute('aria-pressed',String(ajustes[k].every((n,j)=>n===valores[i][j])));
+   const c=valores[i][5];
+   detalhe.textContent=c?'Limiar '+(-14-.32*c).toFixed(1).replace('.',',')+' dB · razão '+(1+c*.065).toFixed(1).replace('.',',')+':1 · ganho +'+(c*.065).toFixed(1).replace('.',',')+' dB':'Compressão desligada';
+  });
+  el('bypassMix').setAttribute('aria-pressed',String(!ativo));
+  el('bypassMix').textContent=ativo?'Ouvir sem ajustes':'Voltar ao remix';
+  el('bancosMix').classList.toggle('inativo',!ativo);
+  el('estadoMix').textContent=!ativo?'Sem ajustes':codificar()?'Remix ativo':'Neutro';
+  escrever(master?.gain,volume/100);nos.forEach(controlar);
+  if(alterou){
+   gravar();document.dispatchEvent(new CustomEvent('pm:remix',{detail:{mix:codificar(),volume}}));
+  }
+ }
+ const montar=(tag,x,classe,txt)=>{
+  const el=document.createElement(tag);if(classe)el.className=classe;
+  if(txt)el.textContent=txt;x.append(el);return el;
+ };
+ function slider(pai,i,j){
+  const [min,max]=i===-1?[0,300]:limites[j];
+  const label=montar('label',pai,'controleMix');
+  const texto=i===-1?'Volume':rotulos[j];
+  const titulo=montar('span',label,'',texto);
+  if(i!==-1&&faixas[j])montar('small',titulo,'',faixas[j]);
+  const input=montar('input',label),output=montar('output',label);
+  input.type='range';input.min=min;input.max=max;input.step='1';
+  input.id=i<0?(pai.id==='volumePlayer'?'volumeGeral':'volumeAba'):'mix-'+i+'-'+j;
+  input.setAttribute('aria-label',i<0?'Volume do player':nomes[i]+' · '+texto);
+  input.oninput=()=>{
+   if(i<0)volume=+input.value;
+   else{valores[i][j]=+input.value;ativo=true}
+   atualizar(true);
+  };
+  input.ondblclick=()=>{input.value=i<0?100:padrao[j];input.oninput()};
+  campos.push({i,j,input,output});
+ }
+ if(!panel)return null;
+ slider(el('volumePlayer'),-1,0);slider(el('mixPrincipal'),-1,0);
+ for(let i=0;i<nomes.length;i++){
+  const g=montar('fieldset',el('bancosMix'),'pistaMix'),botoes={};
+  montar('legend',g,'',nomes[i]);
+  const box=montar('div',g,'presetsMix');
+  for(const [titulo,v] of Object.entries(ajustes)){
+   const bt=montar('button',box,'',titulo);bt.type='button';
+   bt.onclick=()=>{valores[i]=v.slice();ativo=true;atualizar(true)};botoes[titulo]=bt;
+  }
+  for(let j=0;j<rotulos.length;j++)slider(g,i,j);
+  grupos.push({botoes,detalhe:montar('small',g,'compMix')});
+ }
+ el('receitaMix').textContent=receita;
+ el('receitaMix').hidden=!receita;
+ el('bypassMix').onclick=()=>{ativo=!ativo;atualizar(true)};
+ el('zerarMix').onclick=()=>aplicar('',100,true);
+ el('linkMix').onclick=async()=>{
+  const u=emURL();if(u.protocol!=='file:')u.hash='';
+  const box=el('urlMix');box.value=u.href;
+  try{await navigator.clipboard.writeText(u.href);el('avisoMix').textContent='Link copiado com os ajustes.'}
+  catch{box.hidden=false;box.focus();box.select();el('avisoMix').textContent='Copie o link selecionado.'}
+ };
+ el('linkMix').hidden=location.protocol==='file:';
+ const carregar=()=>{
+  const u=new URL(location.href),q=u.protocol==='file:'?new URLSearchParams(u.hash.slice(1)):u.searchParams;
+  aplicar(q.get('mix'),q.has('volume')?+q.get('volume'):100);
+ };
+ carregar();window.addEventListener('popstate',carregar);
+ return {canal,ligar,aplicar,gravar,emURL,ler,estado:()=>({mix:codificar(),volume})};
+}
+
 const $=id=>document.getElementById(id),cfg=JSON.parse($('config').textContent)
-const {duracao,tempos,linhas,gravacoes,rascunho}=cfg
+const {duracao,gravacoes,rascunho}=cfg,piano=cfg.id==='marcin',canto=cfg.id==='rosa'&&!!cfg.curva
+let {tempos,linhas}=cfg,edicao=piano?'revisada':cfg.id,somPiano='revisada'
+const remix=criarRemix(cfg.nomesMix||gravacoes.map(g=>g[0]),cfg.receita||'')
 const ctxNome=window.AudioContext||window.webkitAudioContext
+const curvaVocal=canto?montarCurva(cfg.curva):null
 const v=$('v'),controles=[...document.querySelectorAll('[role="tab"]')]
-let ctx,buffer,divisor,fonte,tempo=0,relogio=0,taxa=1,preparo,tocando=false,espera=false,quadro=0
-let a=null,b=null,repetir=-1,visual=-1,bar=-1,posicoes=[],opcao=0,medindo=false
+let ctx,tempo=0,relogio=0,taxa=1,tocando=false,espera=false,quadro=0
+let editaTrecho=null,tomOriginal=true,a=null,b=null,repetir=-1,visual=-1,bar=-1,posicoes=[],opcao=0,medindo=false
 const botoes=[],ganhos=[],paginas=[],faixa=new Image()
-const modos=gravacoes.map(([nome,arq])=>[nome,arq.split('.')[0],nome])
+const modos=piano?[['Original','original','Piano original'],['Só transcrição','transcricao','Transcrição isolada'],['Juntos','juntos','Gravação e transcrição'],['Fones E/D','fones','Esquerdo · original / Direito · transcrição']]:gravacoes.map(([nome,arq])=>[nome,arq.split('.')[0],nome])
 const dueto=gravacoes.length===2
-if(dueto)modos.push(['Juntos','juntos','Quarteto e STR juntos'],['Fones E/D','fones','Esquerdo · quarteto / Direito · STR'])
+if(canto)modos.push(['Juntos','juntos','Gravação e melodia da pauta'],['Fones E/D','fones','Esquerdo · gravação / Direito · pauta vocal'])
+if(dueto&&!piano)modos.push(['Juntos','juntos','Quarteto e STR juntos'],['Fones E/D','fones','Esquerdo · quarteto / Direito · STR'])
 function nivel(i,entrada,saida){
+ if(canto&&opcao>=4){
+  if(opcao===5)return (i===0&&saida===0||i===3&&saida===1)?.5:0
+  return entrada===saida&&(i===0||i===3)?.5:0
+ }
  if(dueto&&opcao===3)return i===saida ? .5 : 0
  if(entrada!==saida)return 0
  return dueto&&opcao===2 ? .5 : Number(i===opcao)
 }
 const tTexto=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
-const preciso=t=>tTexto(t)+','+Math.floor(t*10)%10
+const preciso=t=>milissegundos(t)
 const rotulo=rascunho?'Trecho':'Compasso'
+const rotuloBarra=i=>canto?i===0?'anacruse':i:i+1
 const sel=(bt,x)=>bt.setAttribute('aria-pressed',String(x))
 const para=()=>tocando?Math.max(0,tempo+(relogioSaida(ctx)-relogio)*taxa):tempo
 const situacao=txt=>{$('status').textContent=txt}
 const ouvir=(n,mudar=true)=>{
  if(!Number.isInteger(n)||n<0||n>=modos.length)return
  opcao=n;botoes.forEach((bt,i)=>sel(bt,i===n))
- ganhos.forEach(({p,i,entrada,saida})=>{
-  const valor=nivel(i,entrada,saida)
-  if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(ctx.currentTime)
-  else p.cancelScheduledValues(ctx.currentTime)
-  if(!tocando)p.value=valor
-  else p.linearRampToValueAtTime(valor,ctx.currentTime+.010)
- })
+ ativarCanais();antecipar()
  $('nota').textContent=modos[opcao][2]+' · '+String(taxa).replace('.',',')+'×'
- if(dueto)$('descricao').textContent=opcao===3?'Esquerdo · quarteto de saxes / Direito · versão STR. As duas faixas são do Gustavo.':cfg.descricao
+ if(dueto&&!piano)$('descricao').textContent=opcao===3?'Esquerdo · quarteto de saxes / Direito · versão STR. As duas faixas são do Gustavo.':cfg.descricao
  if(mudar){
   const url=new URL(location.href);url.searchParams.set('audio',modos[opcao][1])
+  if(piano){url.searchParams.set('versao',edicao);if(edicao==='revisada')url.searchParams.set('timbre',somPiano);else url.searchParams.delete('timbre')}
   history.replaceState(null,'',url.href)
  }
 }
@@ -301,64 +837,131 @@ function estado(){
  $('acao').textContent=s;$('play').setAttribute('aria-label',s);$('play').title=s
  $('simbolo').setAttribute('d',tocando?'M5 3H10V21H5ZM14 3H19V21H14Z':'M6 3L21 12L6 21Z')
 }
-async function preparar(){
- const hz=navigator.deviceMemory&&navigator.deviceMemory<=4?32000:44100
- const off=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,hz)
- const todas=off.createBuffer(gravacoes.length*2,Math.round(duracao*hz),hz)
- const falta=gravacoes.map((g,i)=>[g[1],i])
- async function puxar(){
-  while(falta.length){
-   const [arq,i]=falta.shift()
-   const res=await fetch(arq)
-   if(!res.ok)throw Error('áudio')
-   const som=await off.decodeAudioData(await res.arrayBuffer())
-   if(Math.abs(som.duration-duracao)>.2)throw Error('duração')
-   for(let j=0;j<2;j++)todas.copyToChannel(som.getChannelData(Math.min(som.numberOfChannels-1,j)),2*i+j)
-  }
- }
- await Promise.all([puxar(),puxar()])
- buffer=todas;prepararGuia(todas)
- situacao('Use Início e Fim para repetir um trecho.')
- return true
+// Cada fonte abre e toca de forma independente. Ao trocar de versão, os
+// próximos trechos WSOLA usam o mesmo guia do original, inclusive em mono.
+const memoriaAudios=new Map(),tocadores=new Map(),baixandoFaixa=new Map(),canais=new Map();
+const compacto=(navigator.deviceMemory||8)<=4||/iPhone|iPad|Android/i.test(navigator.userAgent);
+const taxaDecodificada=compacto?24000:44100;
+const listaAudios=piano?['original','revisada','recebida','local','editor'].map((k,i)=>[k+'.mp3',Number(i>0)]):gravacoes.map((g,i)=>[g[1],i]);
+const chaveAtual=()=>piano?((edicao==='revisada'&&somPiano==='editor'?'editor':edicao)+'.mp3'):gravacoes[Math.min(opcao,gravacoes.length-1)][1];
+const nomesAtivos=()=>canto&&opcao>=4?[gravacoes[0][1],gravacoes[3][1]]:piano?opcao===0?[gravacoes[0][1]]:opcao===1?[chaveAtual()]:[gravacoes[0][1],chaveAtual()]:dueto&&opcao>=2?listaAudios.map(item=>item[0]):[chaveAtual()];
+let fundoIniciado=false,decodificar,tentativaAudio=0;
+function prazoSom(p,ms,abortar){
+ let fim;
+ const prazo=new Promise((resolve,reject)=>{fim=setTimeout(()=>{abortar?.();reject(new Error('Áudio sem resposta.'))},ms)});
+ return Promise.race([p,prazo]).finally(()=>clearTimeout(fim));
 }
-function antecipar(){
- if(!preparo)preparo=preparar().catch(()=>{situacao('Falha ao abrir o áudio. Toque em Reproduzir para tentar de novo.');preparo=null;return false})
- return preparo
+function ativarCanais(){
+ const atual=chaveAtual();
+ const falta=nomesAtivos().some(ch=>!memoriaAudios.has(ch));
+ for(const {p,i,entrada,saida} of ganhos){
+  const nivelEfetivo=falta&&(piano||canto)?(i===0&&entrada===saida?1:0):nivel(i,entrada,saida);
+  if(p.setTargetAtTime&&ctx?.state==='running'){p.cancelScheduledValues(ctx.currentTime);p.setTargetAtTime(nivelEfetivo,ctx.currentTime,.006)}
+  else p.value=nivelEfetivo;
+ }
+ for(const [ch,{ganho,canal}] of canais){
+  const valor=Number(!piano||!canal||ch===atual);
+  if(ganho.gain.setTargetAtTime&&ctx?.state==='running')ganho.gain.setTargetAtTime(valor,ctx.currentTime,.006);
+  else ganho.gain.value=valor;
+ }
+ $('player').dataset.audios=String(memoriaAudios.size);
+ $('player').dataset.canal=falta?'pendente':atual;
+}
+function disparar(ch,agora,pos){
+ if(tocadores.has(ch)||!memoriaAudios.has(ch))return;
+ const {ganho}=canais.get(ch),b=memoriaAudios.get(ch);
+ pos=Math.max(0,Math.min(pos,b.duration-.002));
+ const n=comRampa(ctx,ganho,agora,entrada=>{
+ if(taxa===1||!tomOriginal){
+  const n=ctx.createBufferSource();n.buffer=b;if(n.playbackRate)n.playbackRate.value=taxa;n.connect(entrada);n.start(agora,pos);return n;
+ }
+ return esticar(ctx,b,entrada,agora,pos,taxa);
+ });
+ tocadores.set(ch,n);
+}
+function abrirFaixa(ch){
+ if(memoriaAudios.has(ch))return Promise.resolve(true);
+ if(baixandoFaixa.has(ch))return baixandoFaixa.get(ch);
+ const ctrl=typeof AbortController==='function'?new AbortController():null;
+ const p=prazoSom((async()=>{
+  const render=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!decodificar)decodificar=new render(2,1,taxaDecodificada);
+  const res=await fetch(ch+(cfg.revisao?'?v='+cfg.revisao:''),{signal:ctrl?.signal});
+  if(!res.ok)throw Error('Áudio indisponível.');
+  let b=await decodificar.decodeAudioData(await res.arrayBuffer());
+  if(Math.abs(b.duration-duracao)>.20||ctrl?.signal.aborted)throw Error('Duração inesperada.');
+  if(!piano&&b.numberOfChannels===1){
+   const par=decodificar.createBuffer(2,b.length,b.sampleRate);
+   for(const j of [0,1])par.copyToChannel(b.getChannelData(0),j);
+   b=par;
+  }
+  memoriaAudios.set(ch,b);
+  if(!guia||ch===listaAudios[0][0])prepararGuia(b);
+  if(ctx&&tocando)disparar(ch,ctx.currentTime+.008,tempo+(ctx.currentTime+.008-relogio)*taxa);
+  ativarCanais();
+  return true;
+ })(),10000,()=>ctrl?.abort()).catch(()=>false).finally(()=>baixandoFaixa.delete(ch));
+ baixandoFaixa.set(ch,p);return p;
+}
+async function antecipar(){
+ const id=++tentativaAudio,selecionadas=nomesAtivos();
+ if(!selecionadas.every(ch=>memoriaAudios.has(ch)))situacao('Preparando o áudio escolhido…');
+ const dados=await Promise.all(selecionadas.map(abrirFaixa));
+ if(id!==tentativaAudio)return false;
+ ativarCanais();
+ if(!dados.every(Boolean)){
+  situacao('Não consegui abrir essa faixa. Toque na versão para tentar de novo.');
+  if(!selecionadas.some(ch=>memoriaAudios.has(ch)))return false;
+ }else if($('status').textContent.includes('Preparando')||$('status').textContent.includes('essa faixa')){
+  situacao('Arraste na forma de onda para repetir um trecho.');
+ }
+ if(!fundoIniciado){
+  fundoIniciado=true;
+  (async()=>{
+   for(const [k] of listaAudios){
+    if(selecionadas.includes(k)||memoriaAudios.has(k))continue;
+    if(!await abrirFaixa(k))situacao('Uma das outras faixas não abriu. Para tentar outra vez, selecione-a.');
+   }
+  })();
+ }
+ return true;
 }
 function contexto(){
- if(ctx)return ctx
- ctx=new ctxNome()
- divisor=ctx.createChannelSplitter(gravacoes.length*2)
- const saida=ctx.createChannelMerger(2);saida.connect(ctx.destination)
- gravacoes.forEach((g,i)=>{
+ if(ctx)return ctx;
+ ctx=new ctxNome();
+ const saida=ctx.createChannelMerger(2);remix.ligar(ctx,saida);
+ const buses=gravacoes.map(()=>ctx.createGain());
+ for(const [ch,canal] of listaAudios){
+  const ganho=ctx.createGain();ganho.connect(buses[canal]);canais.set(ch,{ganho,canal});
+ }
+ buses.forEach((bus,i)=>{
+  const divisor=ctx.createChannelSplitter(piano?1:2);
+  bus.connect(divisor);
+  const esquerda=remix.canal(ctx,divisor,i,0),direita=piano?esquerda:remix.canal(ctx,divisor,i,1);
   for(let j=0;j<2;j++)for(let k=0;k<2;k++){
-   if(!dueto&&j!==k)continue
-   const ganho=ctx.createGain();ganho.gain.value=nivel(i,j,k)
-   divisor.connect(ganho,2*i+j);ganho.connect(saida,0,k)
-   ganhos.push({p:ganho.gain,i,entrada:j,saida:k})
+   if(!dueto&&!canto&&j!==k)continue;
+   const ganho=ctx.createGain();ganho.gain.value=nivel(i,j,k);
+   (j?direita:esquerda).connect(ganho);ganho.connect(saida,0,k);
+   ganhos.push({p:ganho.gain,i,entrada:j,saida:k});
   }
- })
- return ctx
+ });
+ ativarCanais();return ctx;
 }
 function cortar(){
- if(!fonte)return
- try{fonte.stop();fonte.disconnect()}catch{}
- fonte=null
+ for(const n of tocadores.values()){try{n.stop();n.disconnect()}catch{}}
+ tocadores.clear();
 }
 function iniciar(){
- cortar()
- const agora=ctx.currentTime,atraso=Math.max(0,agora-relogioSaida(ctx))
- relogio=agora-atraso
- const inicio=Math.min(buffer.duration-.001,tempo+atraso*taxa)
- if(taxa===1){
-  fonte=ctx.createBufferSource();fonte.buffer=buffer;fonte.connect(divisor);fonte.start(agora,inicio)
- }else fonte=esticar(ctx,buffer,divisor,agora,inicio,taxa)
+ cortar();
+ const agora=ctx.currentTime,atraso=Math.max(0,agora-relogioSaida(ctx));
+ relogio=agora-atraso;
+ for(const ch of memoriaAudios.keys())disparar(ch,agora,tempo+atraso*taxa);
  if(cfg.video){
-  v.playbackRate=taxa
-  if(Math.abs(v.currentTime-tempo)>.05)v.currentTime=tempo
-  if(v.paused)v.play().catch(()=>situacao('Toque no vídeo para liberar a imagem.'))
+  prepararImagem(v,taxa);
+  if(v.paused)v.play().catch(()=>situacao('Toque no vídeo para liberar a imagem.'));
  }
 }
+
 async function tocar(){
  if(espera){espera=false;estado();return}
  if(tocando){
@@ -366,7 +969,14 @@ async function tocar(){
  }
  espera=true;estado()
  try{
-  const [ok]=await Promise.all([antecipar(),contexto().resume()])
+  async function selecionada(){
+   while(espera){
+    const carga=antecipar(),id=tentativaAudio,ok=await carga
+    if(id===tentativaAudio)return ok
+   }
+   return false
+  }
+  const [ok]=await Promise.all([selecionada(),prazoSom(contexto().resume(),5500)])
   if(!espera||!ok)return
   if(tempo>=duracao-.02)tempo=a??0
   iniciar();tocando=true;animar()
@@ -391,9 +1001,9 @@ function ir(t){
 function animar(){
  if(!tocando)return
  let t=para()
- if(b!==null&&t>=b-.005){t=a;ir(t)}
+ if(!editaTrecho?.arrastando()&&b!==null&&t>=b-.005){t=a;ir(t)}
  else if(t>=duracao){tocar();return}
- if(cfg.video&&!v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-t)>.12&&t<v.duration-.07)v.currentTime=t
+ if(cfg.video&&tocando&&ctx)alinharVideo(v,t,taxa,ctx.currentTime)
  mostrar(t)
  quadro=requestAnimationFrame(animar)
 }
@@ -405,6 +1015,7 @@ function definir(ini,fim,indice=-1){
  $('limpar').disabled=a===null;$('intervalo').hidden=a===null
  $('intervalo').style.left=100*(a||0)/duracao+'%'
  $('intervalo').style.width=b===null?'3px':100*(b-a)/duracao+'%'
+ editaTrecho?.atualizar()
 }
 function posicionar(e,i){
  const li=linhas[i],r=e.currentTarget.getBoundingClientRect()
@@ -417,6 +1028,7 @@ function medir(){
  medindo=false;mostrar(para())
 }
 function mostrar(t){
+ if(curvaVocal)curvaVocal(t)
  const c=compasso(t),i=linhas.findIndex(l=>c>=l.de&&c<=l.ate),l=linhas[i]
  if(!l)return
  const x=interpolar(l.pontos,t)
@@ -426,15 +1038,15 @@ function mostrar(t){
  $('tempo').style.left=100*t/duracao+'%'
  if(c!==bar){bar=c;$('compasso').value=String(c)}
  if(i!==visual){
-  visual=i;$('linha').src=l.imagem;$('linha').alt='Partitura · '+(l.de+1)+' a '+(l.ate+1)
+  visual=i;$('linha').src=l.imagem;$('linha').alt='Partitura · '+rotuloBarra(l.de)+' a '+rotuloBarra(l.ate)
   $('papel').style.setProperty('--ratio',String(l.w/l.h))
-  $('trecho').textContent=(rascunho?'Trechos ':'Compassos ')+(l.de+1)+'–'+(l.ate+1)
+  $('trecho').textContent=(canto&&l.de===0?'Anacruse e compassos 1–'+l.ate:(rascunho?'Trechos ':'Compassos ')+rotuloBarra(l.de)+'–'+rotuloBarra(l.ate))
   $('pag').textContent='Página '+l.pag+' de '+cfg.paginas
   $('ant').disabled=!i;$('prox').disabled=i===linhas.length-1
   paginas.forEach((p,k)=>{p.classList.toggle('atual',k===i);p.lastChild.hidden=k!==i})
  }
  $('agulha').style.left=x*100+'%'
- if(cfg.video){
+ if(cfg.video&&!piano&&!canto){
   if(faixa.naturalWidth){
    const g=$('faixa').getContext('2d')
    g.drawImage(faixa,interpolar(cfg.faixa,t),0,1200,180,0,0,1200,180)
@@ -465,7 +1077,7 @@ function desenhar(){
 function tema(claro){
  document.documentElement.dataset.tema=claro?'claro':'escuro'
  $('tema').textContent=claro?'☾':'☀';$('tema').setAttribute('aria-label',claro?'Tema escuro':'Tema claro')
- desenhar()
+ desenhar();if(curvaVocal)curvaVocal(para())
 }
 $('tema').onclick=()=>{
  const novo=document.documentElement.dataset.tema!=='claro'
@@ -476,7 +1088,7 @@ try{tema(localStorage.getItem('pm-tema')==='claro')}catch{}
 for(const [i,bt] of controles.entries()){
  bt.onclick=()=>aba(i)
  bt.onkeydown=e=>{
-  const j={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key]
+  const j={ArrowLeft:(i+controles.length-1)%controles.length,ArrowRight:(i+1)%controles.length,Home:0,End:controles.length-1}[e.key]
   if(j===undefined)return
   e.preventDefault();controles[j].click();controles[j].focus()
  }
@@ -497,49 +1109,115 @@ $('termino').onclick=()=>{
 $('limpar').onclick=()=>definir(null,null)
 $('loop').textContent='↻ '+rotulo;$('loop').title='Repetir '+rotulo.toLowerCase()
 $('loop').onclick=()=>{if(repetir>=0)definir(null,null);else{const i=compasso(para());definir(tempos[i],tempos[i+1],i);ir(a)}}
-$('rate').onchange=()=>{tempo=para();taxa=+$('rate').value;if(tocando)iniciar();ouvir(opcao,false)}
+function mudarVelocidadeBiblioteca(n,original=tomOriginal){
+ if(![.25,.4,.5,.6,.75,.85,1].includes(n))return
+ tempo=para();taxa=n;tomOriginal=original
+ for(const o of $('rate').options)o.selected=Number(o.value)===taxa
+ if(tocando)iniciar()
+ $('nota').textContent=modos[opcao][2]+' · '+String(taxa).replace('.',',')+'×'
+ editaTrecho?.atualizar()
+}
+$('rate').onchange=()=>mudarVelocidadeBiblioteca(+$('rate').value)
+editaTrecho=montarTrechos({fim:duracao,ler:()=>[a,b],posicao:para,saltar:ir,alterar:(x,y)=>definir(x,y),reproduzir:()=>{if(!tocando&&!espera)tocar()},
+ taxa:()=>taxa,mudarTaxa:mudarVelocidadeBiblioteca,tom:()=>tomOriginal,mudarTom:k=>mudarVelocidadeBiblioteca(taxa,k),onda:$('buscar'),inicioSolo:piano?5.1:null})
 $('ant').onclick=()=>{if(visual>0)ir(tempos[linhas[visual-1].de])}
 $('prox').onclick=()=>{if(visual<linhas.length-1)ir(tempos[linhas[visual+1].de])}
 $('papel').onclick=e=>posicionar(e,visual)
-tempos.slice(0,-1).forEach((t,i)=>$('compasso').add(new Option(rotulo+' '+(i+1),i)))
 $('compasso').onchange=e=>ir(tempos[+e.target.value])
 modos.forEach(([nome,,descricao],i)=>{
  const bt=document.createElement('button');bt.textContent=nome;bt.title=descricao;bt.onclick=()=>ouvir(i)
  $('audios').append(bt);botoes.push(bt)
 })
+// As três edições usam o mesmo relógio. Trocar de partitura não reinicia a câmera.
+function atualizarDownloads(lista,pasta='',nomeMini='miniatura.png'){
+ const abrir=pasta+((piano||canto)&&window.navigator.pdfViewerEnabled!==true?'leitura.html':'partitura.pdf');
+ for(const a of document.querySelectorAll('#partitura .link,.cartao:first-child a:first-child'))a.href=abrir;
+ const pdf=document.querySelector('.cartao:first-child');
+ pdf.querySelector('img').src=pasta+'capa.jpg';
+ pdf.querySelector('[download]').href=pasta+'partitura.pdf';
+ const mscz=document.querySelector('.cartao:nth-child(2)');
+ mscz.querySelector('img').src=pasta+nomeMini;
+ for(const link of mscz.querySelectorAll('a'))link.href=pasta+'partitura.mscz';
+ $('extras').replaceChildren();
+ for(const [titulo,url] of lista){
+  const a=document.createElement('a');a.href=url;
+  if(url.endsWith('.pdf')){a.target='_blank';a.rel='noopener';a.textContent=titulo+' ↗'}
+  else{a.setAttribute('download','');a.textContent=titulo;a.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#baixar"/></svg>')}
+  $('extras').append(a);
+ }
+}
+function configurarEdicao(){
+ if(piano){
+  const ed=cfg.opcoes[edicao];linhas=ed.linhas;tempos=ed.tempos;cfg.paginas=ed.paginas;
+  $('descricao').textContent=ed.descricao;
+  for(const b of document.querySelectorAll('#edicoesPiano button'))sel(b,b.dataset.edicao===edicao);
+  $('somPiano').hidden=edicao!=='revisada';$('somPiano').value=somPiano;
+  if(repetir>=0)repetir=tempos.findIndex((t,i)=>Math.abs(t-a)<.025&&Math.abs(tempos[i+1]-b)<.025);
+  atualizarDownloads(ed.arquivos,edicao+'/','miniatura.jpg');
+ }else atualizarDownloads([['MIDI','partitura.mid'],['MusicXML','partitura.musicxml'],...cfg.extras]);
+ $('compasso').replaceChildren();
+ tempos.slice(0,-1).forEach((t,i)=>$('compasso').add(new Option(canto&&i===0?'Anacruse':rotulo+' '+rotuloBarra(i),i)));
+ visual=bar=-1;paginas.length=0;$('andante').replaceChildren();$('atalhos').replaceChildren();
+ linhas.forEach((li,i)=>{
+  if(!cfg.video||piano||canto){
+   const img=new Image();img.src=li.imagem;img.alt='Compassos '+rotuloBarra(li.de)+' a '+rotuloBarra(li.ate);
+   const bt=document.createElement('button');bt.append(img,document.createElement('i'));
+   bt.style.aspectRatio=String(li.w/li.h);bt.onclick=e=>posicionar(e,i);
+   $('andante').append(bt);paginas.push(bt);
+  }
+  if(i%Math.max(2,Math.ceil(linhas.length/7))===0){
+   const bt=document.createElement('button');bt.textContent=tTexto(tempos[li.de]);bt.onclick=()=>ir(tempos[li.de]);$('atalhos').append(bt);
+  }
+ });
+ medir();
+ if(piano)document.dispatchEvent(new CustomEvent('pm:edicao',{detail:{ed:edicao}}));
+}
+function trocarEdicao(k,s='revisada',url=true){
+ if(!piano||!Object.hasOwn(cfg.opcoes,k))return;
+ somPiano=k==='revisada'&&s==='editor'?'editor':'revisada';edicao=k;
+ configurarEdicao();ouvir(opcao,url);
+}
 function pelaURL(){
- const opt=new URL(location.href).searchParams.get('audio')
- ouvir(Math.max(0,modos.findIndex(g=>g[1]===opt)),false)
+ const q=new URL(location.href).searchParams;
+ if(piano){
+  edicao=Object.hasOwn(cfg.opcoes,q.get('versao'))?q.get('versao'):'revisada';
+  somPiano=edicao==='revisada'&&q.get('timbre')==='editor'?'editor':'revisada';
+ }
+ configurarEdicao();
+ const k=modos.findIndex(g=>g[1]===q.get('audio'));
+ ouvir(k>=0?k:piano?3:canto?5:0,false);
 }
-pelaURL();window.addEventListener('popstate',pelaURL)
-for(const [titulo,url] of [['MIDI','partitura.mid'],['MusicXML','partitura.musicxml'],...cfg.extras]){
- const a=document.createElement('a');a.href=url
- if(url.endsWith('.pdf')){a.target='_blank';a.rel='noopener';a.textContent=titulo+' ↗'}
- else{a.setAttribute('download','');a.textContent=titulo;a.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#baixar"/></svg>')}
- $('extras').append(a)
+if(piano){
+ document.documentElement.classList.add('piano');
+ const box=document.createElement('div');box.id='edicoesPiano';box.setAttribute('role','group');box.setAttribute('aria-label','Versão da transcrição');
+ Object.entries(cfg.opcoes).forEach(([k,q],i)=>{
+  const bt=document.createElement('button');bt.dataset.edicao=k;bt.title=q.descricao;
+  const letra=document.createElement('b');letra.textContent='ABC'[i];
+  bt.append(letra,document.createTextNode(q.titulo));box.append(bt);bt.onclick=()=>trocarEdicao(k);
+ });
+ $('descricao').before(box);
+ const som=document.createElement('select');som.id='somPiano';som.setAttribute('aria-label','Timbre da revisão');
+ som.add(new Option('Piano · MIDI tocado','revisada'));som.add(new Option('Pauta · MuseScore','editor'));
+ som.onchange=()=>trocarEdicao(edicao,som.value);
+ $('nota').before(som);
 }
+if(canto)document.documentElement.classList.add('piano','rosa');
 if(cfg.video){
- $('filme').hidden=false;v.src=cfg.video;$('filme').onclick=tocar
- faixa.onload=()=>mostrar(para());faixa.src='faixa.png'
-}else $('rolagem').hidden=false
-linhas.forEach((li,i)=>{
- const img=new Image();img.src=li.imagem;img.alt='Compassos '+(li.de+1)+' a '+(li.ate+1)
- if(!cfg.video){
-  const bt=document.createElement('button');bt.append(img,document.createElement('i'))
-  bt.style.aspectRatio=String(li.w/li.h);bt.onclick=e=>posicionar(e,i)
-  $('andante').append(bt);paginas.push(bt)
- }
- if(i%2===0){
-  const bt=document.createElement('button');bt.textContent=tTexto(tempos[li.de]);bt.onclick=()=>ir(tempos[li.de]);$('atalhos').append(bt)
- }
-})
-if(!cfg.video)new ResizeObserver(()=>{if(!medindo){medindo=true;requestAnimationFrame(medir)}}).observe($('rolagem'))
+ $('filme').hidden=false;v.muted=true;v.defaultMuted=true;v.src=cfg.video;$('filme').onclick=tocar;
+ if(!piano&&!canto){faixa.onload=()=>mostrar(para());faixa.src='faixa.png'}
+}
+if(!cfg.video||piano||canto){
+ $('rolagem').hidden=false;
+ new ResizeObserver(()=>{if(!medindo){medindo=true;requestAnimationFrame(medir)}}).observe($('rolagem'));
+}
+pelaURL();window.addEventListener('popstate',pelaURL);
+
 window.addEventListener('keydown',e=>{
- if(e.target.matches('button,a,select,input,[contenteditable]')||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.target.matches('button,a,select,input,textarea,[contenteditable]')||e.ctrlKey||e.metaKey||e.altKey)return
  if(e.key===' '){e.preventDefault();tocar()}
  if(e.key.toLowerCase()==='i')$('inicio').click()
  if(e.key.toLowerCase()==='o')$('termino').click()
 })
-estado();medir();situacao('Preparando as gravações…');antecipar()
+estado();medir()
 
 </script><script src="/conta.js" defer></script></body></html>

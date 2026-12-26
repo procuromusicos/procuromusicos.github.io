@@ -2,11 +2,11 @@
 <html lang="pt-BR" data-tema="escuro">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Rascunho automático. O sinal ? indica cifra provisória. As notas, a letra e as durações ainda precisam de revisão.">
+<meta name="description" content="Revisão da melodia cantada. As notas em laranja pedem conferência. As cifras indicam sugestões de acompanhamento.">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="https://procuromusicos.org/escola/transcri%C3%A7%C3%B5es/acalanto_da_rosa_2026_10_09/capa.jpg">
 <meta property="og:title" content="Acalanto da Rosa · Cláudio Santoro e Vinicius de Moraes">
-<meta property="og:description" content="Rascunho automático. O sinal ? indica cifra provisória. As notas, a letra e as durações ainda precisam de revisão.">
+<meta property="og:description" content="Revisão da melodia cantada. As notas em laranja pedem conferência. As cifras indicam sugestões de acompanhamento.">
 <link rel="canonical" href="https://procuromusicos.org/escola/transcri%C3%A7%C3%B5es/acalanto_da_rosa_2026_10_09/">
 <title>Acalanto da Rosa · Cláudio Santoro e Vinicius de Moraes | procuromusicos.org</title>
 <style>*{box-sizing:border-box}
@@ -142,6 +142,140 @@ footer{margin-top:auto;padding-bottom:15px;gap:12px}
 }
 @media(max-height:680px) and (orientation:portrait){.intro p{font-size:11px}#data{display:none}main{gap:4px}[role=tabpanel]{flex-basis:135px}}
 @media(orientation:landscape) and (max-height:500px){#painel{gap:5px}header{padding:2px 0}.tipo,#descricao,footer,#nota{display:none}h1{font-size:20px}#escuta .cab{display:none}#escuta #audios{grid-template-columns:repeat(auto-fit,minmax(17%,1fr))}#audios button{font-size:12px;padding:2px}nav button{padding:3px 0}#player{grid-template-rows:minmax(0,1fr) 44px 38px}#ant,#prox,#compasso,.link{padding:3px 8px}[role=tabpanel]{min-height:125px}#papel{width:min(100%,calc((100cqh - 62px)*var(--ratio,3.5)))}}
+/* Bancos comuns e rolagem sobre o vídeo na edição de piano. */
+:root{--soft:var(--suave);--fill:var(--preenchimento);--line:var(--linha)}
+#player{grid-template-rows:minmax(0,1fr) 54px 45px 30px}
+#player #volumePlayer{background:#121415;color:#faf8f2;--fg:#faf8f2;--ac:#ffda68}
+#remix{justify-content:flex-start;gap:4px;overflow:auto}
+#painel [role=tablist]{gap:clamp(6px,2.6cqw,32px);overflow-x:auto;scrollbar-width:thin}
+#painel [role=tab]{flex:none;white-space:nowrap}
+#edicoesPiano{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0 6px}
+#edicoesPiano button{display:flex;justify-content:center;align-items:center;gap:6px;font-size:clamp(12px,1.8cqw,16px);padding:7px 5px;line-height:1.1}
+#edicoesPiano b{background:var(--linha);border-radius:5px;font:700 13px/1.52 system-ui;width:21px;height:21px;flex-shrink:0}
+#edicoesPiano [aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent)}
+#edicoesPiano [aria-pressed=true] b{background:var(--ac);color:var(--on)}
+#somPiano{font-size:13px;padding:5px 7px;margin-left:auto;color:var(--fg)}
+.piano #quadro{display:flex;flex-direction:column;justify-content:center}
+.piano #rolagem{position:relative;width:100%;flex:1}
+.piano #filme{margin:0;flex:none;width:100%;height:auto;max-height:60%;display:flex;justify-content:center}
+.piano #v{object-fit:contain;max-height:100%}
+.piano #andante{gap:6px}
+.piano #painel{gap:clamp(8px,1.45vh,18px)}
+@container(max-width:625px){.piano #nota{display:none}}
+@media(max-width:800px) and (orientation:portrait),(max-width:620px){
+ #player{grid-template-rows:minmax(0,1fr) 40px 36px 26px}
+ #volumePlayer .controleMix{min-height:23px}
+ .piano #player{flex-basis:min(47dvh,380px)}
+ .piano #escuta .cab{display:flex;justify-content:end}
+ .piano #escuta .cab h2,.piano #nota{display:none}
+ .piano #somPiano{margin:0 0 4px;padding:4px;font-size:12px}
+ .piano #painel .intro p{display:none}
+ #edicoesPiano{margin:4px 0}#edicoesPiano button{font-size:11px;gap:5px;padding:5px 2px}
+ .piano #player:not(:fullscreen) #rolagem{flex:1}
+ .piano #player:not(:fullscreen) #filme{height:55%;width:auto;max-width:100%}
+ #painel nav{gap:12px}
+ #painel nav button{font-size:13px}
+ #painel #remix{min-height:168px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ #player{grid-template-rows:minmax(0,1fr) 38px 34px 25px}
+ .piano #painel{gap:4px}
+ .piano #escuta .cab{display:flex}
+ .piano #escuta h2{display:none}#somPiano{padding:3px 6px}
+}
+#painel nav{flex:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+@media(max-width:800px) and (orientation:portrait),(max-width:620px){
+  main #painel nav{min-height:32px;align-items:center;gap:clamp(9px,3.1vw,18px)}
+  main #painel nav button{flex:none;min-height:31px}
+  main #player,.piano main #player{flex:1 1 min(45dvh,390px);min-height:228px}
+  .piano #painel .intro #descricao{font-size:12px;display:block;line-height:1.21;margin-top:4px}
+  .piano #painel .intro{flex:none}
+  #painel #melodia{flex:0 0 min(205px,24dvh);min-height:132px;gap:0;justify-content:start}
+  #graficoVoz{flex:none}
+  #painel #melodia p{font-size:12px}
+}
+@media(max-height:620px) and (max-width:800px){.piano #painel .intro #descricao{display:none}}
+
+#remix,#volumePlayer{--cinza:var(--soft,var(--suave));--borda:var(--line,var(--linha));--fundo:var(--fill,var(--preenchimento));color:var(--fg);min-width:0}
+#remix{padding:10px 0 6px;max-width:100%;container-type:inline-size}
+.cabMix,.presetsMix{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cabMix h2{display:flex;gap:9px;align-items:center;font-size:17px;margin:0 auto 0 0}
+.cabMix h2 span{color:var(--ac);font-size:.78em;font-weight:500}
+#remix button{font-size:13px;line-height:1.2;min-height:32px;padding:6px 10px;border:1px solid var(--borda);border-radius:9px;background:var(--fundo);font-weight:600}
+#remix button:hover{border-color:var(--ac);color:var(--ac)}
+#remix button[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:transparent}
+#remix .presetsMix button{padding:5px 4px;flex:1;min-height:28px;font-size:12px}
+#bancosMix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+#bancosMix.inativo fieldset{opacity:.62}
+.pistaMix{margin:0;min-width:0;border:1px solid var(--borda);border-radius:12px;padding:9px 12px 10px}
+.pistaMix legend{color:var(--fg);font-size:15px;font-weight:650;padding:0 6px}
+.presetsMix{margin:0 0 6px}
+.controleMix{display:grid;grid-template-columns:minmax(85px,.42fr) minmax(68px,1fr) 49px;align-items:center;gap:8px;min-height:38px;font-size:13px;cursor:pointer;color:var(--fg)}
+.controleMix span{line-height:1.18;font-weight:600}
+.controleMix small{display:block;font-size:11px;color:var(--cinza);font-weight:400}
+.controleMix output{white-space:nowrap;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ac)}
+#remix input[type=range],#volumePlayer input[type=range]{margin:0;min-width:0;width:100%;height:26px;cursor:pointer;accent-color:var(--ac);touch-action:pan-y}
+#mixPrincipal{margin:6px 0}
+#mixPrincipal .controleMix{grid-template-columns:auto 1fr 43px}
+.compMix{color:var(--cinza);font-size:11px;line-height:1.25;display:block;margin-top:8px;min-height:1.2em}
+#receitaMix,#remix .infoMix,#avisoMix{margin:9px 0 0;color:var(--cinza);font-size:13px;line-height:1.4}
+#avisoMix{color:var(--ac)}
+#urlMix{width:100%;background:var(--fundo);border:1px solid var(--borda);color:var(--fg);padding:5px}
+#volumePlayer{padding:0 12px;flex:none}
+#volumePlayer label{min-height:29px;grid-template-columns:auto minmax(30px,1fr) 44px}
+#volumePlayer label span{font-size:12px}
+@container(max-width:500px){.cabMix h2{width:100%}.cabMix button{flex:1 0 auto}#remix button{font-size:12px;padding:6px}}
+@media(max-height:780px) and (min-width:811px){#remix{padding-top:5px}.controleMix{min-height:31px}.controleMix small{font-size:10px}.pistaMix{padding:5px 10px 6px}#mixPrincipal{margin:2px 0}#receitaMix,#remix .infoMix{margin-top:6px;font-size:12px}}
+@media(max-width:520px){#volumePlayer{padding:0 8px}.controleMix{min-height:41px}.pistaMix{padding:10px}}
+
+/* A alça é desenhada na borda do intervalo, nunca acima dos controles. */
+.mapa{position:relative;isolation:isolate}
+.mapa #intervalo,.mapa #faixaLoop{display:none!important}
+.arrastarTrecho{touch-action:none!important;cursor:crosshair;z-index:4}
+.trechoDestacado,.dicaTempo{display:block;position:absolute;pointer-events:none}
+.trechoDestacado{z-index:2;inset:0 auto 0 0;background:color-mix(in srgb,var(--ac) 19%,transparent)}
+.trechoDestacado i{display:block;position:absolute;top:0;bottom:0;width:2px;background:var(--ac);transform:translateX(-50%);transition:box-shadow .14s}
+.trechoDestacado i:first-child{left:0}
+.trechoDestacado i:last-child{left:100%}
+.trechoDestacado.foraEsquerda i:first-child,.trechoDestacado.foraDireita i:last-child{visibility:hidden}
+.trechoDestacado[data-borda=inicio] i:first-child,.trechoDestacado[data-borda=fim] i:last-child{width:4px;box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 28%,transparent)}
+.trechoDestacado i:after{content:'';position:absolute;top:40%;left:50%;transform:translateX(-50%);height:21%;width:8px;background:inherit;border-radius:6px}
+.dicaTempo{left:0;top:1px;z-index:5;background:var(--bg);color:var(--fg);border-radius:5px;font-size:12px;padding:3px 6px;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.mapa .soloTrecho{position:absolute;left:1%;top:2px;z-index:5;border-left:2px solid var(--ac);padding:0 6px 1px;color:var(--ac);background:var(--bg);font-size:11px;text-decoration:none;border-radius:0 4px 4px 0}
+.mapa .soloTrecho:hover{text-decoration:underline}
+.comandosTrecho,.tomEstudo,.limitesTrecho,.limitesTrecho label{display:flex;align-items:center;gap:6px}
+.comandosTrecho{margin-left:auto;flex-shrink:0}
+.tomEstudo{font-size:13px;white-space:nowrap;gap:4px;color:var(--soft)}
+#tomOriginal{margin:0;width:15px;height:15px;accent-color:var(--ac)}
+#velocidadeTrecho{font-size:13px;min-height:30px;height:auto;padding:5px 6px;color:var(--ac);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.limitesTrecho{font-size:13px;flex-wrap:wrap;color:var(--soft);margin:2px 0;line-height:1.1}
+.limitesTrecho label input{width:89px;max-width:100%;padding:5px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);font:600 13px/1.25 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;text-align:center;cursor:text}
+.limitesTrecho label input:invalid{border-color:#ff7464}
+.limitesTrecho output{font-size:12px!important;flex:1 1 90px;white-space:normal;text-align:right}
+#apagarTrecho{padding:2px 8px;line-height:1;font-size:19px;min-height:27px}
+#recorte>div:first-child,.mapa~.cab,#estudo>.cab{flex-wrap:wrap}
+#recorte .escolher{grid-template-columns:minmax(0,1fr) auto}
+#ritmo,#soloPauta,#solo{display:none!important}
+#recorte .tempos{display:none}
+#volumePlayer{background:#111314;--fg:#faf8f2;--ac:#ffda68}
+@media(max-width:560px){
+ .limitesTrecho output{display:none}
+ .limitesTrecho,.limitesTrecho label{font-size:12px;gap:4px}
+ .limitesTrecho label input{width:73px;padding:4px 2px;font-size:12px}
+ .tomEstudo{font-size:12px}
+ .comandosTrecho{gap:4px}
+ #recorte h2,#estudo>.cab h2{font-size:14px}
+}
+@media(max-width:365px){.limitesTrecho>span{display:none}.limitesTrecho label{font-size:11px}.limitesTrecho label input{width:65px;padding-inline:1px}#apagarTrecho{padding:2px 4px}.tomEstudo{font-size:11px}}
+.rosa #audios,.rosa #escuta #audios{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rosa .intro #descricao{font-size:14px;display:block}
+.rosa #melodia{min-height:230px;overflow:auto}
+#melodia .cab{font-size:14px}#melodia b{color:#64e2c9}#melodia strong{color:#f6ce5e}
+[data-tema=claro] #melodia b{color:#00736b}[data-tema=claro] #melodia strong{color:#9d6511}
+#graficoVoz{display:block;width:100%;height:155px;cursor:crosshair}
+#melodia p{font-size:13px;line-height:1.3;opacity:.8;margin:6px 0}
+@media(max-width:700px){.rosa #painel .intro #descricao{font-size:12px;line-height:1.2}.rosa nav{gap:9px}.rosa nav button{font-size:13px}.rosa #melodia{min-height:270px}.rosa #melodia .cab{font-size:12px}}
+
 </style>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
@@ -152,8 +286,6 @@ footer{margin-top:auto;padding-bottom:15px;gap:12px}
  <div id="quadro">
   <section id="rolagem" aria-label="Partitura rolando" hidden><div class="andante" id="andante"></div></section>
   <div id="filme" hidden>
-    <div class="etiqueta"><strong>Rascunho automático</strong><span>Cifras provisórias (?)</span></div>
-    <canvas width="1200" height="180" id="faixa" aria-label="Pauta sincronizada com a gravação"></canvas>
     <video preload="auto" id="v" muted playsinline aria-label="Gravação de Acalanto da Rosa"></video>
   </div>
  </div>
@@ -166,6 +298,7 @@ footer{margin-top:auto;padding-bottom:15px;gap:12px}
   <select id="rate" aria-label="Velocidade sem mudar o tom"><option value=".25">0,25×</option><option value=".4">0,4×</option><option value=".5">0,5×</option><option value=".6">0,6×</option><option value=".75">0,75×</option><option value=".85">0,85×</option><option value="1" selected>1×</option></select>
   <button id="loop" aria-pressed="false" title="Repetir compasso">↻ Compasso</button><button id="inicio" aria-pressed="false">[ Início</button><button id="termino" aria-pressed="false">Fim ]</button><button id="limpar" aria-label="Limpar trecho" disabled>×</button>
  </div>
+<div id="volumePlayer"></div>
 </section>
 <div id="painel">
 <header><div class="marca"><a class="brand" href="https://procuromusicos.org/"><svg class="mark" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -174,10 +307,10 @@ footer{margin-top:auto;padding-bottom:15px;gap:12px}
         <rect x="17.7" y="6" width="1.3" height="11.5"/>
         <ellipse cx="5.7" cy="17.4" rx="2.7" ry="2.1"/>
         <ellipse cx="16" cy="18.5" rx="2.7" ry="2.1"/>
-      </svg><span class="identity"><strong>procuromusicos.org</strong></span></a><span>/</span><a href="../">transcrições</a></div><div class="topo"><a class="versao" data-conta href="/entrar/">Entrar</a><button id="tema" aria-label="Tema claro">☀</button></div></header>
-<section class="intro"><p class="tipo">Canto e violão</p><h1>Acalanto da Rosa <small>Cláudio Santoro e Vinicius de Moraes</small></h1><p id="descricao">Rascunho automático. O sinal ? indica cifra provisória. As notas, a letra e as durações ainda precisam de revisão.</p></section>
+      </svg><span class="identity"><strong>procuromusicos.org</strong></span></a><span>/</span><a href="../">transcrições</a></div><div class="topo"><span class="versao" title="Revisão da linha vocal">v0.2.0</span><a class="versao" data-conta href="/entrar/">Entrar</a><button id="tema" aria-label="Tema claro">☀</button></div></header>
+<section class="intro"><p class="tipo">Canto e violão</p><h1>Acalanto da Rosa <small>Cláudio Santoro e Vinicius de Moraes</small></h1><p id="descricao">Revisão da melodia cantada. As notas em laranja pedem conferência. As cifras indicam sugestões de acompanhamento.</p></section>
 <section id="escuta" aria-label="Escolha a gravação"><div class="cab"><h2>Ouvir</h2><span id="nota"></span></div><div id="audios"></div></section>
-<nav role="tablist" aria-label="Transcrição"><button role="tab" aria-controls="partitura" id="tab-partitura" aria-selected="true">Partitura</button><button role="tab" aria-controls="estudo" id="tab-estudo" aria-selected="false" tabindex="-1">Estudo</button><button role="tab" aria-controls="arquivos" id="tab-arquivos" aria-selected="false" tabindex="-1">Arquivos</button></nav>
+<nav role="tablist" aria-label="Transcrição"><button role="tab" aria-controls="partitura" id="tab-partitura" aria-selected="true">Partitura</button><button role="tab" aria-controls="estudo" id="tab-estudo" aria-selected="false" tabindex="-1">Estudo</button><button role="tab" id="aba-remix" aria-controls="remix" aria-selected="false" tabindex="-1">Remix</button><button role="tab" aria-controls="arquivos" id="tab-arquivos" aria-selected="false" tabindex="-1">Arquivos</button></nav>
 <section id="partitura" role="tabpanel" aria-labelledby="tab-partitura">
  <div class="cab">
    <div><button id="ant" aria-label="Linha anterior">‹</button><select id="compasso" aria-label="Ir ao compasso"></select><button id="prox" aria-label="Próxima linha">›</button></div>
@@ -192,6 +325,20 @@ footer{margin-top:auto;padding-bottom:15px;gap:12px}
  <div id="atalhos"></div>
  <p id="explica"></p>
 </section>
+<section id="remix" role="tabpanel" aria-labelledby="aba-remix" data-zone="remix" hidden>
+ <div class="cabMix">
+  <h2>Remix <span id="estadoMix">Neutro</span></h2>
+  <button id="bypassMix" aria-pressed="false">Ouvir sem ajustes</button>
+  <button id="zerarMix">Zerar</button>
+  <button id="linkMix">Copiar link</button>
+ </div>
+ <div id="mixPrincipal"></div>
+ <div id="bancosMix"></div>
+ <p id="receitaMix"></p>
+ <p class="infoMix">Os ajustes valem para a sua escuta e ficam no link. O volume e o limitador de picos continuam ativos ao ouvir sem ajustes. Os arquivos para baixar conservam o som de origem.</p>
+ <output id="avisoMix" role="status"></output><input id="urlMix" readonly hidden aria-label="Link com o remix">
+</section>
+
 <section id="arquivos" role="tabpanel" aria-labelledby="tab-arquivos" hidden>
  <div class="arquivos">
   <div class="cartao"><a target="_blank" rel="noopener" href="partitura.pdf"><img src="capa.jpg" alt=""><strong>PDF ↗</strong></a><a href="partitura.pdf" download aria-label="Baixar PDF"><svg><use href="#baixar"/></svg></a></div>
@@ -202,9 +349,65 @@ footer{margin-top:auto;padding-bottom:15px;gap:12px}
 <footer><span id="status" role="status"></span><span id="data"></span></footer>
 </div>
 </main>
-<script id="config" type="application/json">{"titulo":"Acalanto da Rosa","credito":"Cláudio Santoro e Vinicius de Moraes","descricao":"Rascunho automático. O sinal ? indica cifra provisória. As notas, a letra e as durações ainda precisam de revisão.","tipo":"Canto e violão","explicacao":"A grade de quatro segundos serve para acompanhar a gravação. Ela não determina o compasso da interpretação. A voz e o violão foram separados da gravação e podem conter sons um do outro.","data":"09/10/2026","duracao":161.947625,"onda":[27,45,49,71,84,87,54,52,55,73,58,43,58,67,90,72,52,61,64,65,91,101,66,55,69,86,101,76,60,43,37,54,77,55,44,52,58,91,68,53,54,68,64,59,86,82,73,40,40,39,101,76,66,66,69,73,73,62,51,36,47,42,41,71,53,42,58,77,59,64,95,83,49,51,69,58,90,104,117,77,88,67,64,72,82,61,48,59,54,49,49,43,55,51,46,47,80,72,59,49,47,44,52,39,69,71,49,56,39,43,44,63,72,63,47,34,49,50,50,60,79,65,65,63,66,61,46,40,49,90,80,59,50,39,32,33,34,61,70,76,70,51,41,60,70,53,42,47,46,98,72,69,44,64,58,67,88,86,55,47,57,65,78,67,52,44,38,33,77,73,55,46,46,49,101,77,60,54,64,61,48,62,87,81,53,39,38,35,85,73,69,55,51,47,63,64,50,41,33,40,34,18,65,53,39,41,68,59,48,70,90,62,47,40,61,45,84,92,99,85,71,72,60,66,65,62,40,55,43,49,53,47,48,62,39,49,38,79,68,55,47,46,46,49,42,45,71,47,42,33,36,42,41,59,64,61,37,28,40,40,33,35,60,47,48,49,36,73,61,37,33,34,56,60,47,39,25,64,56,44,29,58,59,38,31,44,56,45,40,40,31,31,34,22,17,13,12,13,10,10,9,11,8,0,0,0,0,0,36,57,80,85,84,70,50,55,83,68,53,50,52,94,102,82,65,68,68,69,101,102,71,53,62,67,89,82,67,55,44,42,68,95,69,56,51,53,84,118,72,66,53,84,59,59,102,87,77,48,37,0],"video":"gravacao.mp4","tempos":[0.0,4.0,8.0,12.0,16.0,20.0,24.0,28.0,32.0,36.0,40.0,44.0,48.0,52.0,56.0,60.0,64.0,68.0,72.0,76.0,80.0,84.0,88.0,92.0,96.0,100.0,104.0,108.0,112.0,116.0,120.0,124.0,128.0,132.0,136.0,140.0,144.0,148.0,152.0,156.0,160.0,161.947625],"linhas":[{"imagem":"linha-01.png","w":1704,"h":214,"pag":1,"de":0,"ate":2,"pontos":[[0.0,0.126453],[0.25,0.166587],[0.75,0.232969],[1.25,0.236727],[1.5,0.257146],[2.5,0.306464],[2.75,0.323503],[3.0,0.351975],[3.25,0.375459],[3.5,0.388478],[4.0,0.430773],[5.0,0.477004],[5.25,0.517138],[5.75,0.564079],[6.25,0.577557],[6.5,0.601648],[7.25,0.644677],[7.5,0.669777],[7.75,0.682796],[8.0,0.737812],[8.25,0.741402],[9.0,0.780226],[9.75,0.815378],[10.25,0.846297],[10.5,0.890921],[10.75,0.8958],[11.0,0.924541],[11.25,0.949227],[11.75,0.966505],[12.0,0.985521]]},{"imagem":"linha-02.png","w":1704,"h":232,"pag":1,"de":3,"ate":6,"pontos":[[12.0,0.06731],[13.0,0.108614],[13.25,0.131317],[13.75,0.160041],[14.0,0.165789],[15.0,0.205468],[15.25,0.222276],[15.75,0.266768],[16.0,0.302855],[16.25,0.329375],[17.0,0.379868],[18.0,0.401474],[18.5,0.4231],[19.0,0.443848],[19.25,0.471258],[19.5,0.484534],[20.0,0.516077],[21.0,0.550812],[21.5,0.604433],[22.0,0.614337],[22.5,0.649071],[22.75,0.670204],[23.75,0.707469],[24.0,0.747156],[24.25,0.757952],[24.5,0.782993],[24.75,0.802206],[25.25,0.826102],[26.25,0.856422],[26.5,0.872514],[26.75,0.906268],[27.0,0.918873],[27.5,0.971612],[28.0,0.985521]]},{"imagem":"linha-03.png","w":1704,"h":212,"pag":1,"de":7,"ate":10,"pontos":[[28.0,0.07528],[28.5,0.096615],[29.25,0.130437],[29.5,0.150332],[29.75,0.18472],[30.5,0.208277],[31.25,0.240768],[32.0,0.285394],[32.25,0.303262],[32.5,0.33148],[32.75,0.347057],[33.0,0.37713],[33.25,0.391613],[33.75,0.412245],[34.0,0.44438],[35.5,0.484449],[35.75,0.532097],[36.0,0.546153],[36.5,0.570863],[36.75,0.595256],[37.25,0.619698],[37.5,0.644352],[38.5,0.687492],[38.75,0.696751],[39.0,0.731275],[39.25,0.744179],[39.5,0.764073],[40.0,0.797557],[41.0,0.840082],[41.25,0.856763],[42.0,0.885877],[42.25,0.948561],[43.25,0.96053],[44.0,0.985521]]},{"imagem":"linha-04.png","w":1704,"h":218,"pag":1,"de":11,"ate":14,"pontos":[[44.0,0.06731],[45.0,0.111093],[45.25,0.127901],[45.75,0.175123],[46.25,0.232327],[47.0,0.251181],[47.75,0.286488],[48.0,0.314826],[48.5,0.337226],[48.75,0.370988],[49.0,0.403745],[49.75,0.435435],[51.75,0.487769],[52.0,0.524093],[52.25,0.556785],[52.75,0.591686],[53.25,0.609674],[53.5,0.640385],[53.75,0.667853],[54.0,0.682138],[54.25,0.703635],[55.0,0.731853],[55.5,0.761801],[55.75,0.782303],[56.0,0.811385],[56.75,0.849595],[57.25,0.867623],[57.5,0.887931],[57.75,0.902853],[59.75,0.966439],[60.0,0.985521]]},{"imagem":"linha-05.png","w":1704,"h":211,"pag":1,"de":15,"ate":18,"pontos":[[60.0,0.070182],[60.75,0.160822],[62.25,0.168783],[63.25,0.204909],[63.5,0.229805],[63.75,0.254459],[64.0,0.283972],[64.25,0.300024],[64.5,0.316077],[65.0,0.346512],[65.75,0.370984],[66.0,0.389435],[66.5,0.410822],[67.0,0.434901],[67.25,0.450954],[67.5,0.467014],[67.75,0.483067],[68.0,0.517582],[68.25,0.533634],[68.5,0.549687],[68.75,0.56574],[69.0,0.598291],[69.25,0.61777],[70.0,0.644485],[71.5,0.686905],[71.75,0.706809],[72.0,0.741381],[72.25,0.769854],[72.5,0.780904],[72.75,0.809377],[73.0,0.825587],[73.75,0.856522],[74.0,0.868495],[74.25,0.884547],[74.5,0.909443],[74.75,0.921685],[75.0,0.95066],[75.25,0.962495],[76.0,0.985521]]},{"imagem":"linha-06.png","w":1704,"h":222,"pag":1,"de":19,"ate":22,"pontos":[[76.0,0.06731],[77.0,0.105828],[77.5,0.13827],[77.75,0.15032],[78.25,0.181531],[78.5,0.194005],[79.5,0.233322],[79.75,0.258218],[80.0,0.293001],[80.25,0.306389],[80.75,0.332607],[81.25,0.362487],[82.75,0.412804],[83.0,0.429611],[83.5,0.477516],[84.0,0.500692],[84.75,0.54264],[85.25,0.563774],[85.5,0.587664],[85.75,0.616323],[86.0,0.626389],[86.5,0.6576],[87.0,0.682886],[87.25,0.713904],[87.75,0.728486],[88.0,0.763001],[88.5,0.796988],[88.75,0.809557],[89.5,0.847807],[89.75,0.890641],[90.25,0.892469],[91.0,0.930884],[91.25,0.940296],[91.75,0.971506],[92.0,0.985521]]},{"imagem":"linha-07.png","w":1704,"h":228,"pag":1,"de":23,"ate":26,"pontos":[[92.0,0.06731],[92.5,0.105461],[92.75,0.11358],[93.25,0.141432],[93.75,0.165784],[94.0,0.190428],[95.0,0.221463],[95.25,0.238271],[95.75,0.279885],[96.0,0.303338],[96.5,0.333883],[96.75,0.345904],[97.0,0.374377],[97.25,0.396468],[97.75,0.421819],[98.75,0.455131],[99.0,0.508857],[99.75,0.512404],[100.0,0.54678],[100.75,0.584373],[101.75,0.613799],[102.0,0.631124],[102.25,0.663429],[102.5,0.676326],[102.75,0.69622],[103.25,0.726626],[104.0,0.761998],[104.25,0.79047],[104.5,0.814036],[105.25,0.839224],[105.5,0.883775],[106.5,0.907251],[106.75,0.92398],[107.75,0.966439],[108.0,0.985521]]},{"imagem":"linha-08.png","w":1704,"h":222,"pag":1,"de":27,"ate":29,"pontos":[[108.0,0.071618],[108.5,0.101901],[109.25,0.159235],[109.5,0.166176],[109.75,0.216439],[110.5,0.237409],[110.75,0.261803],[111.25,0.288511],[111.5,0.32014],[111.75,0.330797],[112.0,0.379566],[112.25,0.392431],[112.5,0.418465],[112.75,0.443127],[113.0,0.471628],[113.5,0.491272],[113.75,0.523946],[114.75,0.568248],[115.0,0.588547],[115.5,0.617993],[115.75,0.63901],[116.0,0.674274],[116.5,0.716289],[116.75,0.74166],[117.0,0.765551],[117.25,0.791604],[117.5,0.804312],[117.75,0.825455],[118.0,0.85763],[118.5,0.88194],[119.0,0.92162],[119.5,0.945361],[119.75,0.975609],[120.0,0.985521]]},{"imagem":"linha-09.png","w":1704,"h":208,"pag":1,"de":30,"ate":35,"pontos":[[120.0,0.070982],[120.75,0.09435],[121.25,0.122822],[121.5,0.146109],[122.0,0.171523],[122.25,0.184389],[122.5,0.214501],[122.75,0.22083],[123.25,0.245834],[124.0,0.280871],[125.0,0.312861],[125.25,0.390074],[127.75,0.4092],[128.0,0.445263],[132.0,0.528914],[136.0,0.612574],[138.0,0.659767],[138.5,0.686207],[139.0,0.718982],[139.5,0.735312],[139.75,0.749531],[140.0,0.787717],[140.75,0.815165],[141.0,0.825304],[141.25,0.853768],[141.5,0.873662],[141.75,0.88407],[142.0,0.898289],[142.5,0.923293],[143.25,0.946955],[143.5,0.967627],[144.0,0.985521]]},{"imagem":"linha-10.png","w":1704,"h":185,"pag":1,"de":36,"ate":40,"pontos":[[144.0,0.06731],[144.5,0.088347],[144.75,0.10236],[145.0,0.116381],[145.25,0.130403],[145.5,0.144416],[145.75,0.158437],[146.0,0.172459],[146.25,0.186472],[146.5,0.200493],[146.75,0.218186],[147.5,0.241167],[147.75,0.255189],[148.0,0.289704],[149.0,0.321543],[149.25,0.336554],[149.75,0.365026],[150.0,0.388488],[150.5,0.408186],[151.25,0.431176],[151.5,0.445189],[151.75,0.45921],[152.0,0.493725],[152.25,0.522197],[152.5,0.542091],[153.0,0.559309],[153.5,0.580337],[154.0,0.601365],[154.25,0.615378],[154.5,0.629266],[155.0,0.656518],[155.25,0.667253],[155.75,0.695725],[156.0,0.72523],[157.0,0.765857],[157.25,0.781672],[157.75,0.798889],[158.25,0.819917],[158.75,0.840945],[159.75,0.876636],[160.0,0.911209],[160.25,0.939681],[160.5,0.951569],[161.947625,0.985523]]}],"gravacoes":[["Original","original.m4a"],["Voz","voz.m4a"],["Violão","violao.m4a"],["Só transcrição","transcricao.mp3"]],"extras":[["Voz","voz.m4a"],["Violão","violao.m4a"],["Gravação","gravacao.mp4"],["Transcrição","transcricao.mp3"]],"paginas":1,"rascunho":true,"faixa":[[0.0,0],[4.0,314.578],[8.0,812.048],[12.0,1335.483],[16.0,1806.99],[20.0,2292.693],[24.0,2764.2],[28.0,3311.216],[32.0,3767.012],[36.0,4272.478],[40.0,4799.577],[44.0,5249.342],[48.0,5704.055],[52.0,6106.872],[56.0,6654.121],[60.0,7056.937],[64.0,7530.547],[68.0,8077.843],[72.0,8559.463],[76.0,9122.748],[80.0,9594.255],[84.0,10039.937],[88.0,10567.299],[92.0,11070.816],[96.0,11572.215],[100.0,12069.686],[104.0,12543.296],[108.0,13036.838],[112.0,13560.288],[116.0,14107.305],[120.0,14678.445],[124.0,15181.901],[128.0,15593.857],[132.0,15808.803],[136.0,16023.75],[140.0,16430.449],[144.0,16953.898],[148.0,17541.059],[152.0,18038.53],[156.0,18372],[160.0,18372],[161.947625,18372]]}</script>
+<script id="config" type="application/json">{"titulo":"Acalanto da Rosa","credito":"Cláudio Santoro e Vinicius de Moraes","descricao":"Revisão da melodia cantada. As notas em laranja pedem conferência. As cifras indicam sugestões de acompanhamento.","tipo":"Canto e violão","explicacao":"A voz tem liberdade de tempo. A escrita agrupa quatro pulsos e segue o rubato da gravação. Em Fones E/D, a gravação fica à esquerda e a pauta vocal à direita. A separação de voz e violão pode deixar resíduos.","data":"09/10/2026","duracao":161.947625,"onda":[27,45,49,71,84,87,54,52,55,73,58,43,58,67,90,72,52,61,64,65,91,101,66,55,69,86,101,76,60,43,37,54,77,55,44,52,58,91,68,53,54,68,64,59,86,82,73,40,40,39,101,76,66,66,69,73,73,62,51,36,47,42,41,71,53,42,58,77,59,64,95,83,49,51,69,58,90,104,117,77,88,67,64,72,82,61,48,59,54,49,49,43,55,51,46,47,80,72,59,49,47,44,52,39,69,71,49,56,39,43,44,63,72,63,47,34,49,50,50,60,79,65,65,63,66,61,46,40,49,90,80,59,50,39,32,33,34,61,70,76,70,51,41,60,70,53,42,47,46,98,72,69,44,64,58,67,88,86,55,47,57,65,78,67,52,44,38,33,77,73,55,46,46,49,101,77,60,54,64,61,48,62,87,81,53,39,38,35,85,73,69,55,51,47,63,64,50,41,33,40,34,18,65,53,39,41,68,59,48,70,90,62,47,40,61,45,84,92,99,85,71,72,60,66,65,62,40,55,43,49,53,47,48,62,39,49,38,79,68,55,47,46,46,49,42,45,71,47,42,33,36,42,41,59,64,61,37,28,40,40,33,35,60,47,48,49,36,73,61,37,33,34,56,60,47,39,25,64,56,44,29,58,59,38,31,44,56,45,40,40,31,31,34,22,17,13,12,13,10,10,9,11,8,0,0,0,0,0,36,57,80,85,84,70,50,55,83,68,53,50,52,94,102,82,65,68,68,69,101,102,71,53,62,67,89,82,67,55,44,42,68,95,69,56,51,53,84,118,72,66,53,84,59,59,102,87,77,48,37,0],"video":"gravacao.mp4","tempos":[0.0,1.39,3.61,6.315,8.85,11.67,13.83,16.89,19.47,22.42,25.21,28.17,31.1,33.99,36.46,39.44,42.22,45.1,46.91,49.85,52.33,54.86,57.76,61.82,64.2,67.04,69.92,72.86,75.36,78.32,81.28,84.62,87.66,90.94,93.9,97.08,99.645,102.42,105.37,108.4,110.7,113.79,116.56,119.77,122.64,126.75,131.16,134.94,139.356,141.736,144.576,147.456,150.396,152.896,155.856,158.816,161.947625],"linhas":[{"imagem":"linha-01.png","w":1634,"h":225,"pag":1,"de":0,"ate":4,"pontos":[[0.0,0.152795],[0.268,0.198439],[0.836,0.270506],[1.39,0.304185],[2.71,0.344237],[3.08,0.385532],[3.61,0.443233],[5.04,0.475463],[5.42,0.526021],[5.81,0.560729],[6.005,0.588344],[6.315,0.631595],[7.37,0.691141],[7.78,0.725369],[8.16,0.759211],[8.85,0.815832],[10.23,0.847023],[10.67,0.892659],[11.13,0.942804],[11.67,0.963833]]},{"imagem":"linha-02.png","w":1634,"h":249,"pag":1,"de":5,"ate":8,"pontos":[[11.67,0.094434],[12.97,0.155091],[13.37,0.215557],[13.83,0.292796],[15.15,0.341776],[15.89,0.409443],[16.26,0.473696],[16.89,0.525746],[17.96,0.587376],[18.3,0.600815],[18.64,0.640592],[19.0,0.688491],[19.47,0.762513],[21.03,0.809879],[21.56,0.867008],[22.0,0.919108],[22.42,0.963832]]},{"imagem":"linha-03.png","w":1634,"h":228,"pag":1,"de":9,"ate":12,"pontos":[[22.42,0.094742],[23.62,0.148877],[24.08,0.19543],[24.3,0.235746],[24.51,0.268825],[25.21,0.340691],[26.35,0.383446],[26.8,0.43169],[27.12,0.47118],[27.67,0.522281],[28.17,0.576338],[29.26,0.635765],[29.77,0.682564],[30.55,0.72772],[31.1,0.785154],[32.31,0.831465],[32.92,0.888499],[33.62,0.924405],[33.99,0.963833]]},{"imagem":"linha-04.png","w":1634,"h":216,"pag":1,"de":13,"ate":16,"pontos":[[33.99,0.102667],[35.77,0.173533],[36.19,0.224417],[36.46,0.288714],[37.54,0.346552],[38.9,0.407889],[39.01,0.471014],[39.44,0.539957],[39.88,0.59785],[41.35,0.669906],[42.22,0.739511],[42.61,0.793894],[43.36,0.853477],[44.43,0.91675],[45.1,0.963833]]},{"imagem":"linha-05.png","w":1634,"h":232,"pag":1,"de":17,"ate":20,"pontos":[[45.1,0.091918],[45.82,0.176518],[46.26,0.25536],[46.91,0.329897],[48.78,0.404606],[49.13,0.460823],[49.85,0.547514],[50.77,0.614162],[51.72,0.678637],[52.33,0.762092],[52.86,0.833885],[53.68,0.900744],[54.86,0.963832]]},{"imagem":"linha-06.png","w":1634,"h":219,"pag":1,"de":21,"ate":24,"pontos":[[54.86,0.095978],[55.74,0.157376],[56.8,0.218714],[57.34,0.269352],[57.76,0.337153],[59.84,0.389656],[60.7,0.445952],[61.35,0.503269],[61.82,0.56084],[63.4,0.624871],[63.78,0.682358],[64.2,0.750943],[65.62,0.809331],[66.16,0.870051],[66.57,0.92072],[67.04,0.963833]]},{"imagem":"linha-07.png","w":1634,"h":218,"pag":1,"de":25,"ate":28,"pontos":[[67.04,0.093045],[68.434,0.157324],[68.78,0.208954],[69.21,0.258328],[69.92,0.326201],[71.16,0.38758],[71.78,0.44447],[72.38,0.492607],[72.86,0.559348],[74.15,0.623628],[74.7,0.681321],[75.36,0.75012],[76.93,0.808748],[77.42,0.869673],[77.85,0.920532],[78.32,0.963832]]},{"imagem":"linha-08.png","w":1634,"h":245,"pag":2,"de":29,"ate":32,"pontos":[[78.32,0.093045],[79.56,0.148465],[79.96,0.16518],[80.36,0.195074],[80.76,0.241707],[81.28,0.295326],[82.84,0.347863],[83.57,0.39808],[84.1,0.44325],[84.62,0.499313],[85.99,0.553448],[86.47,0.600002],[86.69,0.640317],[86.98,0.673396],[87.66,0.745253],[88.68,0.788017],[89.46,0.836261],[89.85,0.875743],[90.31,0.926852],[90.94,0.963833]]},{"imagem":"linha-09.png","w":1634,"h":225,"pag":2,"de":33,"ate":36,"pontos":[[90.94,0.092736],[91.91,0.161614],[92.71,0.215935],[93.34,0.269521],[93.9,0.334494],[95.12,0.390239],[95.92,0.454811],[96.7,0.499148],[97.08,0.573105],[98.99,0.640866],[99.36,0.689425],[99.645,0.751398],[100.79,0.806638],[101.71,0.865067],[102.16,0.925868],[102.42,0.963833]]},{"imagem":"linha-10.png","w":1634,"h":214,"pag":2,"de":37,"ate":40,"pontos":[[102.42,0.100901],[102.9,0.162199],[104.5,0.238071],[105.37,0.311089],[105.83,0.368517],[106.7,0.431513],[107.73,0.498431],[108.4,0.565177],[109.29,0.645575],[109.82,0.72066],[110.7,0.791458],[112.58,0.861673],[112.96,0.914537],[113.79,0.963832]]},{"imagem":"linha-11.png","w":1634,"h":231,"pag":2,"de":41,"ate":43,"pontos":[[113.79,0.106287],[114.88,0.197876],[115.81,0.28729],[116.56,0.394082],[117.16,0.48922],[118.015,0.579423],[119.77,0.688962],[120.4,0.784202],[121.53,0.881707],[122.64,0.963833]]},{"imagem":"linha-12.png","w":1634,"h":236,"pag":2,"de":44,"ate":47,"pontos":[[122.64,0.10169],[124.71,0.199748],[126.75,0.319808],[128.47,0.427638],[131.16,0.547707],[134.94,0.68456],[138.652,0.803802],[138.886,0.885077],[139.356,0.963833]]},{"imagem":"linha-13.png","w":1634,"h":220,"pag":2,"de":48,"ate":51,"pontos":[[139.356,0.093045],[140.936,0.157324],[141.316,0.215017],[141.736,0.283816],[143.156,0.342436],[143.696,0.403361],[144.106,0.454228],[144.576,0.514906],[145.97,0.579185],[146.316,0.630815],[146.746,0.680189],[147.456,0.748062],[148.696,0.80945],[149.316,0.866331],[149.916,0.914477],[150.396,0.963832]]},{"imagem":"linha-14.png","w":1634,"h":220,"pag":2,"de":52,"ate":55,"pontos":[[150.396,0.093045],[151.686,0.164666],[152.236,0.228911],[152.896,0.304271],[154.466,0.370232],[154.956,0.437718],[155.386,0.494434],[155.856,0.560969],[157.096,0.632581],[157.496,0.656527],[157.896,0.69365],[158.296,0.75319],[158.816,0.819726],[160.376,0.889285],[161.947625,0.963833]]}],"gravacoes":[["Original","original.m4a"],["Voz","voz.m4a"],["Violão","violao.m4a"],["Só transcrição","transcricao.mp3"]],"extras":[["Voz","voz.m4a"],["Violão","violao.m4a"],["Gravação","gravacao.mp4"],["Transcrição","transcricao.mp3"]],"paginas":2,"rascunho":false,"curva":{"passo":0.02,"cents":38.0,"voz":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,6746,6761,6745,6697,6697,6688,6682,6711,6733,6700,6676,6631,6653,6660,6701,6753,6762,6726,6665,6654,6662,6691,6705,6695,6667,6668,6666,6663,6701,6960,6978,6975,6922,6857,6869,6883,6961,6976,6959,6920,6896,6882,6919,6960,6996,6996,7003,6974,6897,6912,0,6890,0,6929,6956,6998,6996,7075,7112,7112,7126,7132,7138,7133,7154,7123,7071,7072,7087,7104,7161,7151,7169,7152,7054,7066,7075,7125,7160,7193,7157,7133,7040,7039,7042,7107,7175,7174,7162,7147,7041,7049,7068,7108,7179,7179,7132,7092,7039,7021,7058,7120,7185,7181,7145,7108,7055,7044,7066,7117,7173,7155,7157,7050,7029,7044,7084,7156,7140,7130,7051,6988,6964,6956,6963,6921,6855,6861,6882,6925,6948,6934,6935,6875,6878,6903,6922,6954,6950,6909,6872,6827,6741,6754,6741,6735,6729,6719,6744,6746,6744,6700,6684,6685,6694,6709,0,7053,0,7100,7141,7118,0,0,7164,0,7045,0,0,0,6382,6374,6431,6397,6387,6363,6361,6363,6383,6429,6429,6389,6354,6334,6328,6372,6463,6500,6487,6440,6376,6332,6348,6356,6451,6458,6464,6393,6332,6326,6377,6445,6485,6495,6464,6364,6318,6331,6370,6430,6443,6433,6371,6314,6304,6340,6382,6438,6452,6429,6341,6332,6341,6431,6533,6509,6453,6356,6363,6398,6476,6464,6367,6356,6426,6431,6397,6430,6431,6427,6409,6425,6427,6427,6407,6411,0,0,0,6371,6375,0,0,0,0,5570,5683,5778,5855,5958,6033,6031,6005,5980,5962,5983,6031,6055,6026,6006,0,6008,6016,5979,5997,6051,6123,6202,6218,6202,6179,6170,6184,6190,6201,6209,6101,5977,5905,5818,5808,5836,5926,5959,6017,6088,6141,6186,6190,6223,6240,6240,6303,6310,6338,6346,6353,6347,6353,6349,6372,6415,6436,6414,6395,6342,6344,6335,6371,6450,6485,6475,6404,6377,6360,6364,6443,6495,6484,6447,6372,6334,6333,6361,6459,6504,6504,6463,6329,6328,6312,6393,6482,6472,6462,6389,6354,6377,6423,6454,6445,6363,6363,6345,6358,6478,6721,6735,6762,6756,6720,6706,6707,6765,6735,6735,6678,6692,6689,6726,6695,0,6401,6402,0,0,0,0,0,6447,6477,6473,6486,6450,6425,6395,6405,6403,6382,6379,6387,6383,6326,6299,6263,6272,6276,6222,6154,6097,6047,6004,5987,0,6029,6054,6062,6183,6196,6219,6188,6160,6167,6179,6208,6180,6048,6049,6051,6000,0,0,6198,6222,0,0,0,0,5972,6049,6108,6189,6232,6249,6270,6263,6285,6331,6359,6383,6383,6359,6329,6341,6335,6373,6494,6505,6452,6353,6338,6308,6325,6363,6470,6471,6422,6348,6358,6344,6397,6447,6456,6398,6347,6312,6310,6376,6377,6474,6445,6375,6338,6316,6369,6399,6458,6448,6419,6323,6319,6353,6454,6457,6452,6378,6386,6382,6377,6404,6413,6430,6422,6435,6418,6395,6416,6431,6434,0,6431,6407,0,6370,6375,0,0,6395,6383,6361,6358,0,0,6379,6363,6368,6368,0,6373,0,6696,6753,6755,6712,6708,6704,6697,6681,6690,6691,6706,6704,6708,6714,6728,6746,6746,6711,6667,0,6663,6723,6779,6793,6914,6983,6963,6919,6888,6880,6881,6911,6920,6924,6866,6844,6853,6865,6910,6931,6870,6826,6822,6848,6867,6877,6907,6938,6933,6922,6943,7024,7054,7080,7112,7110,7079,7057,7082,7121,7116,7157,7136,7105,7076,7048,7070,7095,7144,7149,7117,7100,7044,7025,7053,7084,7149,7134,7102,7036,7012,7013,7069,7138,7164,7177,7131,7058,7012,7022,7067,7128,7141,7147,7119,7074,7055,7060,7106,7147,7130,7111,7082,7055,7047,7061,7068,7084,7060,7011,6959,6963,6953,6975,6949,6874,6841,6858,6851,6879,6894,6889,6885,6860,6883,6896,6876,6897,6876,6835,6810,6833,6813,6789,6759,6744,6749,6737,6727,6703,6714,6717,6729,6752,6740,6746,6728,6717,6723,6693,6666,6676,6689,6741,6754,6756,6711,0,0,6140,6105,6201,6256,6255,6371,6402,6377,6343,6330,6345,6350,6376,6435,6468,6461,6375,6358,6348,6358,6441,6472,6459,6381,6321,6319,6357,6384,6451,6462,6435,6379,6348,6367,6395,6460,6463,6460,6381,6343,6357,6342,6357,6455,6474,6453,6407,6319,6335,6354,6389,6470,6462,6406,6332,6317,6361,6385,6451,6444,6375,6340,6323,6328,6323,0,0,6357,6356,6323,6346,6359,0,0,0,0,6382,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6381,0,0,0,0,0,0,5840,5887,5928,5924,5887,5890,5928,6011,6037,6062,6013,5893,5860,5898,5940,5939,5967,6000,6066,6184,6227,6230,6204,6194,6198,6169,6238,6239,6235,6219,6165,6183,6192,6194,6211,6207,6234,6187,6137,6074,6107,6173,6163,6203,6183,6204,6204,6222,6218,6286,6281,6326,6354,6361,6388,6390,6344,6300,6304,6313,6374,6443,6448,6376,6315,6288,6286,6316,6400,6430,6434,6400,6339,6316,6336,6359,6405,6443,6450,6430,6369,6342,6352,6369,6425,6433,6448,6412,6349,6319,6340,6340,6351,6369,6378,6336,6321,6347,6360,6349,0,6180,0,5901,5890,5863,0,0,6242,6281,6303,6274,6253,6179,6186,6209,6236,6241,6243,6231,6200,6216,6223,6280,6290,6272,6266,6200,6203,0,6177,6224,0,0,0,0,0,6688,6718,6708,6698,6700,6704,6714,6738,6774,6712,6705,6659,6624,6607,6600,6602,6585,6575,6493,6465,6409,6419,6428,6424,6424,6390,6357,6377,0,0,6401,6415,6417,6394,6378,6387,6390,6364,6331,6338,6349,6411,6450,6448,0,0,6058,6028,6037,6214,6258,6267,6251,6168,6120,6121,6199,6274,6332,6305,6254,6173,6139,6128,6181,6232,6274,6267,6171,6139,6141,6149,6213,6248,6277,6266,6227,6140,6102,6107,6193,6274,6316,6287,6251,6130,6079,6114,6167,6257,6286,6271,6206,6105,6079,6068,0,6300,6325,6313,6267,6122,6049,6058,0,6252,6263,6269,6250,6243,0,6259,6243,6236,0,6208,6208,6209,6223,6246,0,6249,6242,6259,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5463,5511,5559,5600,5616,5625,5582,5587,5621,5672,5706,5695,5696,5627,5628,5660,5639,0,0,0,0,0,0,5742,5763,5890,5925,5925,5900,5903,5920,5917,0,0,0,0,0,0,0,0,0,0,0,5679,5684,5692,5802,5874,5934,5949,5961,5948,5958,5971,5988,6019,6033,6013,5987,5967,5991,6044,6065,6083,6071,6020,5973,5927,5960,6015,6058,6067,6060,6015,5948,5949,5989,6049,6096,6066,6016,5953,5922,5940,6032,6085,6095,6086,6028,5968,5961,5986,6074,6101,6090,6038,5974,5958,5957,6080,6125,6145,6020,0,0,0,0,6253,6260,6253,6193,6191,6206,6255,6241,6246,6206,6173,6208,6288,6304,6318,0,6316,6331,6344,0,6365,6372,6340,6300,6254,6234,6297,6358,6342,6329,6284,6268,6297,6352,6384,6396,6319,0,0,0,6327,0,6799,6784,6754,6689,6658,6657,6710,6721,6733,6710,6668,6655,6628,6676,6705,6780,6787,6777,6767,6770,6748,6731,6720,6686,6704,6701,6733,6740,6740,6712,6731,6757,6783,6816,6867,6888,6910,6918,6943,6998,7063,7091,7088,7062,6982,6976,7021,7016,7038,7028,6993,6977,7054,7057,7074,7050,7042,7063,7021,7051,7033,7060,7056,7056,7047,7042,7048,7040,6996,6966,6986,7033,7066,7071,7064,7027,6953,6957,6972,7069,7129,7124,7082,7047,6962,6955,6965,7025,7068,7040,7043,7053,7048,7043,7068,7096,0,0,0,0,0,6976,7070,0,0,0,0,0,0,0,0,0,0,0,7010,0,6871,6867,6900,6893,6966,6984,6954,6948,6923,6887,6892,6886,6882,6880,6831,6772,6777,6782,6765,6778,6749,6730,6705,6697,6733,6749,6760,6719,6731,6698,6706,6695,6682,6704,6734,6720,6675,0,6740,0,6718,0,0,0,0,0,6392,0,6544,6535,6474,6454,6437,6472,6491,6510,6502,0,6514,6449,6471,6511,6501,6486,6478,0,6365,6357,6378,6376,6347,6337,6312,6367,6403,6444,6439,6391,6333,6328,6329,6375,6447,6459,6431,6424,6307,6295,6314,6366,6422,6477,6458,6396,6342,6318,6332,6372,6461,6472,6478,6411,6321,6306,6330,6399,6456,6460,6477,6395,6338,6331,6354,6423,6485,6482,6360,6325,6297,6297,6312,6306,6322,6270,6212,6211,6206,6233,6262,6244,6246,6202,0,0,6362,6295,0,6205,6232,6234,6208,6181,6166,6158,6162,6208,6205,6188,6144,6060,6062,6032,6052,6055,6046,6039,6033,5995,5974,6019,6052,6045,6005,5995,6036,6046,6039,6046,6004,5964,5984,6043,6091,6094,6058,6007,6006,6011,6051,6049,6023,6025,6048,6061,6049,6051,6057,6222,6250,6236,6208,6151,6128,6155,6177,6197,6218,6189,6195,6241,6272,6271,6254,6164,6125,6090,6122,6191,6197,6191,6193,6184,6205,6229,6252,6243,6267,6273,6326,6351,6403,6405,6371,6336,6286,6285,6329,6364,6419,6428,6389,6329,6315,6317,6319,6377,6405,6394,6365,6335,6301,6309,6341,6399,6454,6447,6398,6337,6322,6307,6338,6405,6451,6441,6358,6315,6300,6315,6370,6418,6447,6404,6341,6328,6326,6368,6423,6437,6375,6334,6361,6399,6397,6435,6432,6440,6435,6432,6425,6420,6432,6441,6423,6456,6439,0,7101,7117,7139,7133,7118,7125,7128,7125,7115,0,0,0,6460,6427,6416,0,0,6437,0,6730,6733,6732,6748,6781,6780,6792,6748,6664,6651,6655,6699,6742,6749,6735,6687,6682,6674,6703,6768,6791,6761,6727,6682,6681,6726,6757,6771,6770,6778,6783,6832,6836,6896,6969,7053,7080,7121,7172,7173,7215,7204,7210,7198,0,0,0,0,0,0,0,7267,7246,7224,7222,7242,7230,7206,7194,7200,7227,7261,7270,7272,7257,7238,7212,7200,7171,7218,7284,7292,7272,7211,7169,7168,7183,7250,7324,7330,7295,7255,7191,7171,7193,7266,7319,7331,7300,7228,7152,7131,7140,7235,7283,7312,7291,7241,7151,7184,7170,7235,7306,7311,7289,7227,7159,7158,7199,7252,7302,7318,7289,7210,7177,7155,7201,7274,7307,7316,7250,7153,7159,7151,7219,7278,7282,7264,7203,7184,7219,7252,7291,7297,7275,7268,7272,7226,7267,7278,7290,7278,0,0,6740,6772,6779,6743,6716,6706,6712,6738,6775,6713,6691,6671,6656,6707,6787,6808,6782,6711,6652,6613,6667,6752,6808,6807,6712,6651,0,6640,6646,6689,6788,6868,6934,6983,7098,7164,7171,7163,7147,0,7139,7177,7178,0,0,7201,7209,7214,7224,7238,7204,7200,7214,7256,7240,7262,7238,7220,7215,7200,7233,7229,7218,7231,7234,7199,7224,7207,7255,7262,7279,7256,7216,7194,7216,7229,7169,7169,7245,7262,7249,7252,7219,7243,7229,7269,7272,7262,7268,7229,7162,7156,7238,7272,7299,7265,7215,7135,7156,7173,7249,7304,7347,7337,7288,7226,7160,7170,7258,7306,7334,7325,7293,0,7162,7169,7255,7303,7324,7326,7234,7177,7166,7236,7291,7323,7335,7268,7256,7215,7255,7291,7293,7297,7290,7293,7293,7294,7330,7338,7291,7271,7258,7294,7297,7262,7254,7266,7277,7267,7274,7253,7251,7258,7269,7280,7298,7297,7238,7246,7137,7126,7072,7077,7121,7143,7138,7126,7076,7060,7040,7042,7043,7049,7020,6947,6932,6953,6973,6969,0,0,7071,7048,7046,0,7042,7036,7059,7053,0,0,6894,6919,6956,6898,6857,6825,6825,6864,6889,6886,6865,6850,6860,6853,6861,6903,6887,6837,6800,6782,6792,6825,6865,6875,6879,6818,6803,6777,6787,6839,6870,6867,6852,6829,6791,6805,6787,6863,6881,6895,6873,6801,6777,6761,6802,6858,6897,6910,6883,6832,6736,6751,6782,6860,6921,6905,6867,6798,6776,6752,6827,6849,6896,6888,6862,6790,6741,6749,6800,6837,6852,6869,6863,6791,6768,6777,6837,6862,6858,6815,6810,6753,6742,6779,6798,6760,6718,6674,6650,6654,6658,6683,6687,6687,6670,6625,0,6537,6603,6602,6617,6596,6625,6594,6608,6598,6591,6606,6600,6640,6639,6651,6655,6647,6628,6581,6582,6605,6596,6600,6606,6602,6620,6573,0,6812,6802,6822,6807,0,7069,7092,7085,7099,7139,7171,7158,7140,7128,7137,7133,7131,7118,7095,7057,7035,6977,6968,6953,6929,6893,6893,6867,6863,6873,6852,6879,6920,6908,6911,0,0,6816,6822,6843,6853,6843,6825,6804,6801,6802,0,0,0,0,0,6879,0,6867,0,6859,0,0,6807,6515,6545,6561,6603,6624,6607,6597,6564,6595,6638,6656,6665,6673,6618,6577,6592,6632,6696,6764,6772,6697,6632,6598,6581,6624,6686,6706,6672,6653,6602,6572,6562,6672,6736,6728,6708,6651,6609,6574,6633,6689,6715,6710,6664,6599,6572,6577,6678,6717,6718,6698,6642,6631,6584,6591,6621,6650,6632,6633,6618,6595,6611,6630,6654,6653,6646,6600,6601,6624,6643,6677,6699,6679,6613,6573,6568,6624,6677,6748,6712,6693,0,6583,6636,6686,6683,6659,6605,6594,6624,6606,6624,6614,6610,6610,6615,6612,6621,6626,6621,6628,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6239,6342,6367,6376,6379,6395,6424,6458,6442,6459,6391,6412,6410,6406,6411,0,0,0,0,0,6548,0,6658,6734,6735,6665,6635,6632,6632,6663,6665,6669,6625,6629,6673,6687,6707,6682,6471,6418,6447,6476,0,0,6021,6058,6191,6336,6452,6543,6586,6593,6600,6651,6706,6718,6767,6797,6791,6768,6763,6763,6801,6841,6828,6802,6748,6728,6744,6805,6856,6858,6848,6784,6698,6690,6682,6772,6815,6853,6821,6773,6710,6695,6738,6802,6853,6853,6829,6749,6715,6697,6733,6808,6854,6845,6802,6748,6683,6694,6697,0,6859,6857,6833,6787,6712,6744,6802,6834,6831,6849,6808,6764,6743,6798,6877,6903,6890,6818,6782,6770,6761,6799,6873,6857,6833,6782,6785,6783,6896,6949,0,6847,0,0,0,0,0,0,0,0,0,0,0,0,6536,6535,6562,6580,6548,6568,6608,6647,6635,6628,6580,6534,6517,6537,6562,6553,6513,6483,6394,6393,6405,6411,6417,6398,6371,6326,6329,6362,0,6366,6378,6390,6424,6420,6416,6390,6391,6366,6360,6360,6444,6456,6429,6400,6410,6394,6414,0,0,0,0,0,0,5852,5881,5956,6071,6101,6095,6069,6025,6001,6008,6054,6094,6140,6102,6048,6009,6000,6036,6062,6162,6173,6142,6041,6014,6023,6018,6059,6202,6170,6171,6063,6020,5986,6014,6054,6140,6172,6120,6060,6032,5981,5992,6081,6161,6162,6137,6080,6042,6020,6054,6137,6167,6149,6088,6036,5974,5989,6061,6091,6075,6083,6043,6031,6047,6093,6138,6136,6111,6045,6000,5995,6048,6110,6125,6137,6099,6045,5976,5953,6029,6130,6128,6108,6075,6006,5986,6046,6092,6134,6111,6070,0,6069,6102,6125,6127,6101,6087,6079,6035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5526,5560,5555,5563,5656,5710,5704,5662,5641,5672,5688,5742,5727,5685,5663,5681,5742,5746,5729,5657,5672,5734,5758,0,5746,5727,5717,0,0,5840,5886,5898,5898,5873,5867,5865,5867,5922,5995,5995,5934,5868,5867,5908,5962,5962,0,5890,5893,5917,0,0,0,0,0,0,0,0,0,5583,5654,5762,5825,5903,5897,5929,5955,5983,6001,6044,6085,6101,6065,6044,6010,6027,6074,6145,6165,6139,6072,6003,5973,5988,6044,6114,6163,6173,6110,6032,6001,5981,6062,6145,6193,6181,6115,5999,5955,5970,6060,6120,6177,6151,6085,5992,5968,5970,6039,6130,6166,6132,6087,6014,5983,6011,6066,6172,6166,6146,6073,6019,5978,6039,6086,6131,6150,6085,6032,5950,5969,5982,6011,5982,5971,5909,5873,5878,5895,5911,5922,5909,5886,5877,5893,5896,5872,5877,5872,5936,5950,5938,5915,5863,5852,5863,5936,5969,5964,5929,5843,5814,5838,5902,5953,5962,5962,5918,5904,5949,6060,0,6444,6440,6414,6361,6363,6366,6410,6452,6444,6455,6374,6345,6352,6376,6432,6473,6456,6364,6334,6302,6294,6345,6403,6446,6420,6379,6340,6333,6310,6365,6445,6470,6432,6409,6369,6364,6370,6412,6417,6419,6417,6399,6303,0,6291,6315,6385,6406,6434,0,6732,6723,6711,6689,6663,6658,6697,6749,6757,6784,6729,6663,6676,6680,6741,6770,6758,6765,6684,6675,6652,6642,6645,6626,6596,6558,6562,6530,6497,6501,6473,6453,6458,6414,6408,6374,6392,6363,6237,6257,0,0,0,0,0,0,0,5953,5960,6031,0,6274,6374,6406,6410,6363,6333,6355,6369,6378,6453,6447,6426,6372,6335,6317,6339,6384,6427,6452,6434,6359,6342,6325,6346,6378,6435,6495,6456,6407,6357,6317,6320,6363,6434,6469,6461,6449,6357,6309,6279,6338,6368,6451,6477,6431,6374,6339,6317,6372,6401,6462,6436,6406,6366,6336,6325,6373,6398,6479,6473,6411,6350,6317,6325,6355,6370,6359,6367,6341,6354,6355,6348,6347,6389,6457,6471,6472,6337,6321,6304,6386,6394,6431,6455,6430,6363,6342,6311,6336,6380,6495,6500,6447,6360,6322,6334,6350,6441,6473,6436,6365,6277,6274,6350,6342,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6661,6669,6677,6669,6693,6704,6710,6692,6716,6710,6697,6721,6702,6736,6695,6721,6678,6674,6669,6713,6741,6738,6734,6702,6694,6697,6695,6741,6717,6708,6722,6713,6745,6721,0,6932,6938,6919,6893,6874,6869,6913,6951,6958,6908,6868,6877,6858,6925,6918,6927,6910,6900,6908,6943,6968,6966,6960,6981,6983,7033,7068,7124,7156,7137,7093,7069,7081,7081,7074,7113,7143,7129,7134,7078,7047,7044,7065,7143,7179,7186,7135,7058,7036,7020,7078,7136,7156,7156,7145,7066,7053,7047,7082,7166,7214,7173,7151,7051,7011,7046,7081,7171,7191,7220,7131,7047,7046,7048,7082,7174,7176,7182,7105,7042,7039,7049,7127,7173,7200,7192,7091,7041,7029,7075,7126,7185,7186,7155,7071,7019,7040,7062,7117,7126,7083,7037,6933,6892,6957,6949,6927,6896,6846,6841,6860,6883,6910,6899,6860,6827,6764,6775,6774,6781,6738,6734,6731,6719,6723,6720,6686,6651,6657,6668,6678,6727,6720,6712,6677,6676,6679,6733,6719,6695,6658,6528,0,6297,6339,6371,6411,6396,6380,6354,6309,6361,6394,6451,6445,6450,6390,6333,6321,6374,6417,6486,6491,6486,6389,6344,6342,6355,6433,6472,6435,6403,6374,6306,6321,6362,6462,6481,6471,6431,6346,6290,6319,6356,6401,6418,6424,6355,6291,6286,6324,6366,6420,6417,6401,6354,6293,6279,6315,6377,6464,6437,6418,6359,6297,6313,6371,6460,6466,6403,6310,6356,0,6391,6404,6397,6390,6386,6376,6419,6384,6403,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5946,5999,5985,5968,5898,5878,5951,6012,6050,6037,5991,5937,5921,5950,6035,6048,6053,5978,5941,5951,0,6210,6263,6235,6195,6174,6147,6184,6195,6223,6210,6187,6181,0,6194,6191,6190,6172,6193,6192,6230,6249,6261,6251,6264,6290,6329,6371,6384,6399,6363,6362,6348,6383,6393,6469,6455,6431,6353,6321,6341,6350,6392,6472,6460,6448,6327,6330,6326,6352,6388,6437,6408,6376,6324,6335,6352,6355,6450,6446,6442,6376,6342,6324,6336,6439,6480,6451,6419,6351,6307,6319,6341,6409,6432,6440,6376,6327,6347,6341,6400,6451,6454,6421,6385,6360,6384,6450,6460,6456,6433,6450,6493,0,0,6798,6772,6701,6666,6670,6698,6751,6738,6697,6655,6620,6604,6632,6631,6574,6495,6411,6410,6426,6440,6459,6444,6393,6371,6366,6404,6405,6403,6369,6296,6281,6315,6368,6358,6359,6295,6263,6186,6183,6209,6254,6242,6178,6134,6135,6143,6197,6250,6256,6218,6162,6147,6181,6209,6235,6246,6186,6106,6093,6161,6215,6219,6187,6107,6063,6112,6140,6171,6167,6180,6240,6273,6303,6312,6299,6293,6341,6367,6427,6456,6418,6356,6317,6303,6350,6385,6479,6470,6447,6335,6264,6269,6345,6399,6433,6460,6419,6325,6249,6272,6361,6388,6427,6439,6394,6333,6279,6295,6316,6439,6467,6448,6401,6299,6291,6306,6371,6441,6499,6451,6353,6256,6264,6406,6400,6439,6427,6376,6339,6239,6258,6371,6402,6416,6376,6319,6297,6283,6336,6361,6348,6358,6348,6367,6362,6372,6290,6288,6337,6352,6334,6264,6258,6264,0,0,0,0,0,0,0,0,0,0,6414,6657,6686,6701,6716,6735,6725,6743,6731,6701,6710,6678,6708,6703,6697,6697,6694,6685,6697,6718,6746,6704,6705,6701,6717,6731,6721,6691,6688,6680,6894,6940,6944,6898,6855,6850,6866,6924,6934,6943,6919,6866,6868,6902,6900,6885,6885,6877,6847,6859,6894,6933,6921,6929,6930,6938,7008,7075,7128,7175,7155,7126,7076,7020,7033,7069,7067,7128,7127,7143,7065,7050,7038,7075,7136,7186,7182,7158,7075,7023,7023,7055,7099,7139,7146,7155,7066,7034,7049,7054,7124,7140,7146,7124,7091,7034,7044,7071,7115,7145,7167,7169,7072,6969,6983,7038,7066,7140,7154,7144,7047,6989,6993,7118,7138,7150,7160,7089,6999,6982,6976,7013,7048,7018,6954,6883,6861,6902,6952,6960,6972,6947,6887,6875,6867,6874,6952,6960,6905,6881,6827,6830,6852,6867,6870,6859,6824,6765,6747,6763,6763,6769,6774,6740,6694,6689,6720,6756,6759,6785,6753,6655,6664,6655,6664,6710,6710,6694,6696,6681,6677,6693,6699,6694,6689,6702,6746,6721,6665,0,6247,6213,6244,6308,6362,6376,6372,6378,6331,6326,6349,6395,6400,6385,6375,6323,6316,6338,6401,6433,6451,6399,6373,6286,6279,6326,6397,6455,6467,6445,6382,6330,6302,6326,6411,6453,6463,6435,6391,6318,6325,6346,6409,6468,6468,6439,6361,6334,6318,6361,6435,6467,6454,6406,6383,6302,6340,6388,6443,6479,6449,6366,6289,6275,6336,6462,6473,6456,6375,6354,6366,6469,6458,6382,6357,6395,6430,6422,6425,6453,6425,6419,6444,6416,6415,6423,6423,6424,6420,6431,6395,6391,6409,6414,6406,6418,6380,6373,6324,6325,6315,0,0,0,0,5815,5884,5924,5950,5969,5961,5961,5976,6018,6011,5998,5998,5995,6001,6014,5983,5974,6016,6042,6216,6216,6204,6161,6129,6137,6154,6221,6249,6258,6207,6166,6169,0,6202,6216,6174,6147,6154,6186,6213,6253,6261,6271,6272,6274,6323,6366,6385,6410,6377,6369,6362,6403,6467,6500,6517,6462,6360,6324,6350,6370,6482,6517,6523,6465,6307,6299,6332,6369,6444,6463,6415,6321,6284,6306,6369,6425,6456,6449,6434,6322,6314,6345,6390,6460,6481,0,0,0,6366,6351,6422,6489,6479,6405,6339,6331,6343,6395,6458,6456,6453,6318,6301,6280,6325,6323,6349,6283,6238,6196,6187,6250,6268,6267,6261,6227,6206,6167,6147,6147,6167,6204,6217,6226,6161,6131,6136,6164,6195,6237,6237,6182,6151,6178,6221,6203,6187,6197,6182,6189,0,0,0,0,6701,6686,6687,6704,6751,6762,6733,6683,6680,6716,6739,6737,6750,6707,6633,6636,6639,6638,6624,6577,6535,6471,6472,6467,6490,6471,6480,6457,6427,6405,6418,6425,6427,6368,6348,6332,6372,6456,6455,6478,6448,6362,6373,6388,6467,6526,6515,6436,0,0,0,6066,6133,6204,6230,6257,6164,6127,6108,6176,6235,6257,6236,6183,6114,6077,6063,6158,6249,6256,6267,6185,6110,6045,6058,6124,6211,6227,6224,6173,6131,6062,6084,6131,6201,6218,6220,6170,6102,6067,6059,6124,6193,6259,6247,6234,6131,6084,6080,6068,6073,0,6265,6236,6174,6118,6067,6075,6081,6241,6264,6251,6180,6088,6046,6028,6036,6016,0,0,6049,6050,0,6047,0,5978,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5418,5489,5572,5634,5642,5629,5585,5596,5679,5712,5719,5727,5689,5665,5643,5652,5709,5739,5727,5663,5657,5690,5708,0,0,0,0,0,0,0,0,5906,5925,5917,5870,5852,5892,5887,5899,0,5883,5893,0,0,0,0,0,0,0,0,0,0,5447,5443,5471,5559,5624,5716,5827,5869,5873,5923,5904,5914,5956,6004,6023,6032,5989,5952,5914,5955,5954,6014,6054,6024,5961,5925,5922,5982,6027,6066,6074,6018,5938,5922,5919,5986,6052,6073,6056,6015,5892,5886,5916,6040,6040,6057,6018,5951,5886,5904,5993,6075,6067,6048,5980,5937,5953,6046,6066,6059,6034,6005,5976,5962,6028,6050,6051,6018,0,0,0,6041,0,6194,6193,6180,6156,6148,6143,6199,6199,6223,6187,6180,6184,6188,6191,6193,6172,6179,6181,0,6095,0,0,0,6285,6272,6298,6276,6242,6232,6242,6286,6324,6345,6359,6289,6280,6254,6284,6327,6333,6329,6283,0,0,6346,6312,6334,0,6714,6715,6707,6679,6661,6664,6684,6706,6708,6708,6730,6742,6722,6665,6630,6624,6646,6694,6786,6786,6760,6725,6699,6690,6717,6766,6737,6738,6738,6751,6799,6819,6832,6824,6822,6832,6879,6945,6971,7033,7016,6989,6969,6983,7055,7065,7092,7078,7031,6982,7001,7065,7064,7034,7010,6984,6974,7059,7073,7038,7027,7009,6884,6860,0,7041,7047,7040,7022,7003,6981,7040,7060,7019,6975,6970,6978,6976,7057,7094,7069,7074,7005,6963,6953,7016,7063,7023,6954,6949,6866,0,0,0,0,0,0,0,0,7032,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6950,6940,6894,6840,6854,6868,6894,6895,6860,6848,6832,6816,6793,6776,6780,6789,6751,6761,6757,6737,6718,6718,6732,6721,6734,6724,6700,6717,6707,6704,6700,6717,6731,6695,6714,0,0,0,0,0,0,0,0,0,0,0,0,0,6565,6593,0,0,0,0,0,0,0,0,0,6703,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6293,0,6330,6327,6349,6390,6408,6401,6351,6321,6307,6333,6368,6454,6452,6428,6334,6324,6337,6341,6381,6421,6406,6365,6330,6336,6376,6382,6416,6393,6376,6352,6342,6341,6368,6384,6375,6338,6319,6260,6272,6296,6311,6273,0,6378,6271,0,6251,6213,6197,6215,6184,6191,6186,0,6347,6345,6377,6322,6326,0,6211,6212,6205,6212,6215,6179,6180,6189,6189,6172,6171,6183,6158,6045,5973,0,5580,5456,5368,5293,5246,5198,5201,5257,5372,5457,5627,5735,5863,5958,6003,5989,5968,5942,5963,5973,6030,6044,6045,6014,5981,5974,6002,6025,6029,6029,6033,5979,5984,5990,6047,6046,0,0,0,0,0,6229,6235,6289,6275,6228,6157,6164,6210,6236,6271,6246,6213,6186,6188,6240,6270,6271,6271,6195,6166,6170,6169,6193,6221,6248,6252,6257,6260,6305,6348,6364,6378,6368,6343,6360,6352,6369,6422,6417,6417,6363,6331,6322,6346,6370,6442,6444,6397,6354,6307,6306,6336,6356,6450,6463,6427,6395,6309,6275,6293,6368,6457,6471,6454,6382,6288,6273,6265,6348,6407,6430,6394,6324,6255,6270,6309,6382,6442,6396,6348,6318,6288,6279,6361,6444,6421,6383,6286,6279,6292,0,6290,6405,6399,6418,6411,6424,6413,6398,6397,6405,6401,6406,6398,6417,6410,6391,6425,6414,6409,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6425,6611,6651,6643,6642,6653,6657,6693,6736,6722,6732,6702,6716,6708,6732,6761,6750,6721,6660,6652,6668,6727,6755,6756,6707,6681,6642,6677,6705,6774,6756,6724,6673,6669,6714,6746,6790,6769,6785,6794,6831,6915,6964,6996,7051,7072,7124,7168,7201,7223,7188,0,0,0,0,0,0,0,0,0,0,7248,7267,7275,7260,7258,7265,7192,7173,7159,7176,7226,7235,7234,7259,7219,7184,7186,7177,7225,7247,7244,7232,7188,7171,7171,7195,7252,7255,7233,7214,7160,7131,7137,7221,7279,7289,7272,7224,7150,7153,7151,7208,7267,7290,7287,7230,7148,7144,7168,7214,7277,7290,7296,7237,7142,7138,7161,7235,7278,7280,7241,7168,7149,7139,7188,7246,7244,7243,7230,7156,7139,7197,7239,7282,7293,7195,7165,7161,7242,7328,7336,7329,7283,7296,7274,7292,7272,7265,7267,7259,7264,7263,7248,0,6728,6728,6734,6738,6673,6665,6680,6705,6728,6709,6666,6631,6634,6635,6721,6732,6719,6663,6630,6616,6678,6704,6691,6665,6634,0,6657,6654,6677,6771,6837,6900,6943,7024,7076,7120,7169,7159,7150,7178,7150,7144,0,0,7169,7181,7195,7206,7185,7181,7041,7027,7036,0,7216,0,7264,7204,7189,7184,7200,7232,7249,7241,7219,7161,7162,7198,7257,7269,7268,7228,7166,7143,7158,7213,7233,7223,7143,7156,7231,7226,7212,7199,7199,7208,7245,7247,7224,7274,7281,7277,7290,7252,7197,7179,7198,7254,7255,7284,7211,7165,7172,7169,7214,7279,7284,7261,7233,7181,7142,7168,7202,7255,7297,7297,7254,7144,7150,7154,7224,7296,7270,7260,7230,7168,7161,7246,7267,7250,7255,7276,7237,7257,7273,7267,7276,7321,7299,7308,7318,7281,7298,7242,7243,7261,7293,7302,0,7212,0,7239,0,7246,0,0,7255,7242,7263,7270,7196,7146,7071,7060,7039,7018,6996,7009,7036,7042,7047,7036,6987,6971,7011,7030,6983,6980,6962,6882,6888,6884,6894,6880,0,7027,7034,0,0,7012,7020,7016,7023,0,0,6812,6817,6823,6833,6789,6762,6791,6808,6842,6848,6829,6824,6837,6828,6833,6854,6841,6822,6794,6799,6804,6837,6828,6826,6829,6781,6788,6779,6815,6852,6860,6858,6830,6782,6778,6794,6797,6858,6848,6858,6819,6747,6744,6763,6821,6879,6866,6835,6776,6752,6768,6793,6838,6855,6874,6827,6803,6768,6790,6856,6901,6878,6870,6790,6736,6729,6739,6800,6858,6846,6813,6778,6743,6759,6802,6807,6820,6819,6779,6688,6689,6678,6710,6684,6670,6643,6632,6633,6662,6672,6656,6636,6605,6606,6611,6622,6609,6606,6574,6559,6599,6600,6609,6590,6590,6624,6617,6641,6624,6647,6654,6612,6601,6655,6686,6682,6650,6647,6652,6657,0,6819,6794,6812,6805,6801,6806,6815,0,7212,7229,7214,7186,7147,7156,7136,7163,7178,7183,7152,7102,7070,7079,7078,7071,7040,6972,6875,6875,6867,6881,6892,6865,6844,6818,6799,6865,6861,6845,6861,6935,6916,6900,6883,6889,6859,6834,6824,6806,6776,6790,6828,6817,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6629,6649,6665,6595,6559,6549,6593,6665,6718,6689,6650,6559,6539,6572,6629,6676,6693,6656,6605,6555,6554,6695,6712,6733,6705,6644,6618,6639,6693,6695,6696,6688,6610,6585,6596,6614,6640,6677,6668,6606,6588,6589,6609,6668,6668,6668,6660,6644,6648,6606,6616,6667,6661,6668,6680,6644,6579,6598,6608,6664,6697,6673,6647,6608,6598,6605,6608,6637,6641,6677,6692,6672,6593,6608,6639,6674,6667,6627,6600,6615,6614,6605,6594,6604,6607,6607,6614,6608,6611,6628,6634,6641,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5182,5318,5461,5610,5791,5899,0,6134,6208,6258,6324,6369,6386,6433,6424,6441,6423,6435,6428,6430,6440,6434,6400,0,0,0,0,0,0,6475,0,0,6727,6732,6738,6685,6640,6642,6658,6662,6664,6665,6644,6624,6621,6633,6655,6639,6600,6622,6592,6667,6660,6661,6639,0,0,0,6654,0,0,0,5984,6094,6194,6310,6368,6448,6477,6511,6556,6565,6607,6646,6688,6710,6754,6763,6771,6793,6800,6776,6737,6739,6745,6792,6860,6861,6836,6767,6730,6720,6738,6799,6871,6886,6869,6796,6731,6709,6728,6801,6883,6864,6831,6776,6735,6722,6743,6820,6906,6892,6873,6830,6779,6774,6762,6849,6852,6843,6820,6775,6735,6739,6793,6829,6871,6858,6840,6778,6741,6747,6787,6849,6868,6881,6825,6771,6754,6734,6768,6789,6775,6775,6775,6781,6783,6765,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6581,6597,6606,6592,6589,6578,6628,6643,6645,6609,6568,6542,6547,6592,6589,6583,6557,6499,6464,6473,6452,6433,6431,6414,6409,6408,6469,6458,0,6485,6565,6562,0,6355,6356,6375,6370,6350,6361,6361,6400,6450,6461,6465,6443,6413,6417,6431,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5824,5861,6002,6088,6121,6105,6100,6064,6064,6071,6076,6113,6119,6088,6070,6052,6056,6031,6113,6192,6142,6099,6054,5996,5995,6033,6150,6197,6177,6080,6027,5995,5990,6068,6173,6168,6150,6065,6028,6032,6026,6078,6163,6167,6139,6060,6046,6071,6086,6174,6184,6155,6046,6010,5970,6043,6075,6096,6104,6067,6051,6068,6122,6164,6152,6115,6062,6035,6066,6122,6162,6130,6091,6029,6010,6022,6067,6181,6164,6127,6066,6034,6038,6049,6152,6192,6175,6157,6045,6050,6049,6163,6175,6075,6016,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5395,5481,5549,5590,5581,5577,5583,5631,5759,5810,5803,5758,5721,5665,5683,5755,5766,5762,5720,5642,5626,5654,5683,5664,0,0,0,0,0,0,0,5793,5814,5846,5864,5854,5827,5816,5824,5911,5970,5967,5943,5875,5861,5915,5977,5980,5973,0,5932,5963,0,0,0,0,0,0,0,0,0,0,0,0,5529,5541,5676,5808,5894,6030,6060,6109,6096,6110,6142,6183,6160,6123,6030,5993,5995,6036,6124,6190,6161,6112,6009,6004,6018,6075,6148,6181,6153,6053,6019,6010,6021,6061,6177,6202,6150,6132,6052,6056,6060,6125,6178,6180,6133,6056,6027,6025,6081,6169,6226,6212,6134,6046,6027,6042,6099,6139,6152,6139,6090,6047,6063,6054,6131,6192,6167,6135,6098,6060,6039,6083,6072,6146,6147,6097,6065,6088,6062,6068,6115,6147,6152,6112,6074,6090,6084,6097,6088,6090,6100,6155,6179,6225,6256,6274,6313,6373,6438,6447,6453,6399,6367,6375,6394,6432,6436,6428,6380,6394,6393,6404,6427,6410,6396,6411,6398,6384,6387,6406,6447,6475,6456,6426,6399,6382,6362,6356,6401,6406,6431,6417,6440,6423,6418,6370,6373,6404,6446,6441,6449,6425,6395,6383,6373,6482,6465,6469,6434,6394,6354,6375,6377,6419,6431,6421,6377,6355,6351,6338,6346,6372,6365,6355,6360,6321,6340,6324,6325,6279,6264,6270,6262,6282,6260,6272,6273,6270,6217,0,6300,0,0,0,0,0,0,0,0,6054,6212,6257,6276,6251,6217,6211,6221,6255,6235,6232,6219,6195,6196,6245,6321,6323,6313,6265,6214,6200,6240,6292,6303,6296,6275,6268,6209,6207,6245,0,0,0,0,0,0,0,0,0,0,0,0,0,5940,5989,6064,6097,6155,6193,6210,6223,6236,6272,6260,6303,6324,6331,6378,6410,6456,6446,6442,6420,6372,6369,6347,6363,6407,6471,6478,6439,6391,6345,6326,6361,6379,6435,6447,6452,6404,6374,6379,6363,6394,6471,6470,6454,6443,6398,6387,6381,6375,6380,6433,6457,6423,6421,6397,6355,6374,6411,6460,6464,6432,6391,6349,6366,6376,6373,6443,6439,6450,6415,6387,6365,6371,6440,6469,6468,6465,6449,6395,6402,6397,6412,6418,6433,6462,6433,6406,6378,6390,6400,6449,6450,6452,6412,6363,6376,6369,6411,6417,6430,6427,6378,6371,6365,6379,6438,6457,6467,6427,6383,6380,6384,6433,6451,6447,6443,6424,6404,6381,6397,6402,6431,6426,6436,6439,6385,6355,6373,6365,6408,6423,6428,6452,6427,6360,6383,6373,6413,6390,6415,6369,6360,6361,6362,6361,6396,6402,6419,6420,6401,6409,6390,6386,6398,6408,6415,6451,6429,6417,6400,6393,6402,6421,6456,6451,6454,6439,6423,6397,6386,6377,6435,6439,6468,6463,6461,6399,6368,6372,6388,6439,6449,6459,6468,6414,6382,6376,6389,6410,6447,6443,6423,6384,6365,6367,6378,6426,6424,6429,6421,6390,6375,6393,6382,6419,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6674,6757,6743,6729,6714,6689,6683,6707,6733,6744,6701,6703,6717,6733,6739,6910,6944,6943,6930,6905,6866,6873,6912,6942,6952,6910,6877,6863,6890,6930,6930,6909,6903,6904,6897,6959,6960,6965,6969,6968,6994,7053,7061,7127,7149,7140,7103,7086,7070,7062,7072,7137,7146,7139,7133,7070,7035,7055,7089,7134,7174,7179,7116,7061,7020,7047,7066,7142,7180,7180,7145,7045,7051,7053,7115,7191,7213,7189,7142,7041,7005,7046,7122,7174,7221,7209,7095,7037,7026,7061,7115,7161,7175,7178,7090,7043,7050,7053,7126,7199,7197,7170,7089,7034,7029,7068,7145,7191,7174,7136,7039,7021,7048,7060,7129,7124,7086,6986,0,6911,6954,6931,6923,6888,6829,6859,6872,6905,6897,6902,6852,6814,6775,6772,6775,6751,6738,6712,6729,6694,6730,6743,6702,6652,6652,6650,6707,6716,6723,6702,6675,6681,6721,6736,6724,6675,6637,6523,6310,6295,6340,6372,6414,6419,6364,6336,6321,6355,6377,6437,6451,6414,6369,6322,6340,6358,6439,6485,6498,6456,6365,6335,6342,6380,6462,6478,6443,6402,6349,6311,6318,6351,6448,6470,6470,6407,6334,6283,6306,6367,6431,6414,6396,6357,6280,6294,6349,6400,6426,6431,6385,6346,6292,6302,6321,6378,6449,6447,6382,6342,6296,6313,6364,6441,6442,6367,6313,6373,6387,6381,6329,6332,6376,6387,0,0,0,6388,0,0,0,6301,6284,6323,0,0,0,0,0,0,0,0,0,0,5945,5988,6004,5938,5892,5888,5972,6017,6031,6022,6000,5940,5934,5962,6043,6054,6041,5993,5945,5960,6148,6225,6258,6268,6202,6145,6153,6173,6209,6231,6198,6192,6169,6193,6196,6178,6169,6157,6180,6238,6223,6233,6249,6259,6275,6281,6314,6366,6384,6384,6378,6354,6346,6367,6424,6467,6470,6434,6347,6333,6344,6363,6396,6460,6467,6427,6330,6337,6312,6367,6408,6422,6407,6385,6341,6340,6353,6393,6459,6442,6440,6366,6332,6340,6370,6442,6470,6459,6414,6334,6308,6319,6377,6406,6444,6431,6387,6341,6336,6338,6399,6449,6439,6375,6348,6340,6392,6459,6473,6437,6426,6448,6490,0,6755,6771,6760,6689,6672,6689,6708,6750,6721,6690,6637,6608,6625,6633,6606,6577,6468,6410,6394,6398,6445,6452,6413,6394,6348,6365,6394,6410,6399,6357,6304,6279,6329,6369,6385,6343,6283,6256,6191,6193,6229,6245,6248,6195,6131,6113,6177,6225,6260,6234,6194,6150,6150,6184,6222,6222,6221,6148,6110,6132,6175,6212,6198,6176,6078,6085,6117,6134,6169,6173,6204,6223,6279,6304,6311,6304,6303,6330,6371,6436,6458,6395,6342,6307,6310,6352,6405,6473,6463,6450,6302,6276,6276,6359,6432,6440,6456,6399,6280,6261,6286,6358,6399,6443,6429,6362,6329,6284,6279,6374,6434,6469,6443,6386,6292,6280,6306,6398,6456,6486,6462,6329,6271,6257,6414,6418,6421,6427,6398,6349,6219,6268,6377,6414,6410,6341,6304,6294,6321,6339,6356,6344,6355,6361,6370,6369,6372,6273,6331,6345,6379,6351,6264,6254,6261,6303,6334,0,0,0,0,0,0,6258,0,0,6655,6673,6684,6700,6724,6727,6715,6728,6701,6682,6677,6688,6707,6696,6688,6684,6684,6713,6726,6735,6710,6720,6720,6722,6745,6705,6686,6691,6712,6887,6953,6954,6903,6863,6856,6882,6921,6954,6942,6880,6860,6866,6915,6912,6890,6882,6869,6855,6866,6882,6926,6927,6920,6941,6967,7015,7064,7150,7171,7146,7142,7075,7017,7017,7074,7090,7121,7135,7126,7081,7047,7054,7071,7137,7174,7160,7146,7061,7027,7042,7051,7079,7146,7134,7118,7065,7042,7020,7069,7105,7138,7136,7125,7061,7042,7044,7084,7125,7141,7162,7143,7054,6981,0,7031,7087,7139,7152,7137,7048,6983,7035,7133,7139,7156,7157,7064,6968,6965,7000,7000,7043,7033,6950,6865,6873,6911,6937,6970,6952,6939,6898,6858,6856,6902,6956,6919,6913,6866,6822,6817,6842,6875,6862,6863,6805,6771,6750,6739,6773,6765,6774,6717,6689,6695,6719,6746,6771,6756,6725,6677,6651,6647,6699,6714,6723,6686,6691,6689,6703,6688,6679,6682,6690,6726,6735,6718,6665,6359,6228,6196,6248,6325,6367,6389,6379,6357,6324,6331,6354,6395,6400,6393,6333,6294,6301,6356,6405,6431,6466,6396,6361,6290,6279,6335,6406,6464,6458,6458,6378,6319,6295,6318,6419,6462,6462,6439,6379,6321,6327,6360,6437,6468,6464,6437,6372,6320,6337,6398,6442,6470,6459,6395,6345,6291,6343,6380,6432,6473,6421,6318,6286,6283,6344,6459,6458,6439,6385,6346,6381,6462,6419,6377,6373,6399,6415,6411,6452,6444,6442,6452,6440,6429,6427,6414,6433,6414,6431,6431,6411,6420,6434,6430,6428,6414,6401,6398,6357,6371,0,0,0,0,0,5845,5902,5948,5939,5964,5958,5972,5996,6016,6010,6012,6026,6018,6017,5999,5997,5985,5998,0,6216,6227,6208,6164,6125,6135,6172,6207,6249,6249,6183,6176,6166,6210,6216,6211,6171,6155,6167,6177,6228,6273,6272,6261,6255,6275,6341,6368,6396,6407,6400,6367,6364,6408,6498,6523,6509,6467,6318,6331,6357,6399,6509,6531,6505,0,6276,6285,6353,6374,6478,6456,6425,6303,6272,6295,6373,6429,6445,6448,6463,6314,6290,6341,6383,6464,6483,0,0,6340,6329,6361,6427,6506,6479,6409,6343,6354,6364,6383,6463,6469,6373,6331,6293,6293,6336,6333,6354,6299,6220,6174,6212,6280,6281,6273,6263,6235,6203,6159,6135,6130,6181,6218,6250,6239,6169,6113,6115,6169,6191,6244,6228,6164,6161,6188,6210,6189,6185,6171,6184,0,0,0,6740,6697,6683,6682,6678,6712,6741,6751,6724,6685,6683,6683,6744,6756,6757,6676,6624,6625,6630,6635,6602,6555,6522,6490,6475,6471,6490,6492,6456,6457,6444,6414,6428,6446,6409,6362,6335,6318,6381,6467,6478,6458,6446,6372,6356,6375,6502,6538,6517,6449,0,0,0,6050,6148,6238,6231,6235,6155,6120,6133,6177,6254,6244,6247,6167,6082,6075,6049,6182,6241,6254,6258,6171,6101,6078,6062,6159,6234,6227,6235,6168,6097,6083,6091,6137,6228,6226,6213,6152,6109,6085,6105,6146,6229,6252,6246,6192,6101,6067,6076,6067,6057,6216,6273,6238,6153,6077,6059,6070,6078,6240,6278,6254,6161,6099,6051,6036,0,6245,6250,6219,6213,6268,6359,6369,6391,0,6228,6242,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"notas":[[0.268,0.836,67,0],[0.836,1.39,69,0],[1.39,2.71,71,0],[2.71,3.08,69,0],[3.08,3.61,67,0],[3.61,5.04,64,0],[5.42,5.81,60,0],[5.81,6.005,62,0],[6.005,6.315,60,1],[6.315,7.37,64,0],[7.37,7.78,67,0],[7.78,8.16,64,0],[8.16,8.85,62,0],[8.85,10.23,64,0],[10.67,11.13,67,0],[11.13,11.67,69,0],[11.67,12.97,71,0],[12.97,13.37,69,0],[13.37,13.83,67,0],[13.83,15.15,64,0],[15.89,16.26,60,0],[16.26,16.89,62,0],[16.89,17.96,64,0],[17.96,18.64,62,0],[18.64,19.0,67,0],[19.0,19.47,64,0],[19.47,21.03,62,0],[21.56,22.0,57,1],[22.0,22.42,59,0],[22.42,23.62,60,0],[23.62,24.08,62,0],[24.08,24.3,63,0],[24.3,24.51,63,0],[24.51,25.21,67,0],[25.21,26.35,70,0],[26.8,27.12,69,0],[27.12,27.67,67,0],[27.67,28.17,64,1],[28.17,29.26,64,0],[29.26,29.77,62,0],[29.77,30.55,60,0],[30.55,31.1,62,0],[31.1,32.31,64,0],[32.92,33.62,67,0],[33.62,33.99,72,1],[33.99,35.77,72,0],[35.77,36.19,67,0],[36.19,36.46,67,1],[36.46,37.54,72,0],[37.54,38.9,72,0],[39.01,39.44,70,1],[39.44,39.88,70,1],[39.88,41.35,68,0],[41.35,42.22,66,0],[42.22,42.61,71,0],[42.61,43.36,68,0],[43.36,44.43,66,0],[44.43,45.1,66,0],[45.82,46.26,64,0],[46.26,46.91,66,1],[46.91,48.78,68,0],[48.78,49.13,66,0],[49.13,49.85,64,0],[49.85,50.77,61,0],[50.77,51.72,61,0],[52.33,52.86,57,0],[52.86,53.68,59,0],[53.68,54.86,61,0],[54.86,55.74,59,0],[55.74,56.8,64,0],[56.8,57.34,67,0],[57.34,57.76,64,0],[57.76,59.84,64,0],[60.7,61.35,67,0],[61.35,61.82,69,0],[61.82,63.4,71,0],[63.4,63.78,69,0],[63.78,64.2,67,0],[64.2,65.62,64,0],[66.16,66.57,60,0],[66.57,67.04,62,0],[67.04,68.434,64,0],[68.434,68.78,67,0],[68.78,69.21,64,0],[69.21,69.92,62,0],[69.92,71.16,64,0],[71.78,72.38,67,0],[72.38,72.86,69,0],[72.86,74.15,71,0],[74.15,74.7,69,0],[74.7,75.36,67,0],[75.36,76.93,64,0],[77.42,77.85,60,0],[77.85,78.32,62,0],[78.32,79.56,64,0],[79.56,80.36,62,0],[80.36,80.76,67,0],[80.76,81.28,64,0],[81.28,82.84,62,0],[83.57,84.1,57,1],[84.1,84.62,59,0],[84.62,85.99,60,0],[85.99,86.47,62,0],[86.47,86.69,63,0],[86.69,86.98,63,0],[86.98,87.66,67,0],[87.66,88.68,70,0],[89.46,89.85,69,0],[89.85,90.31,67,0],[90.31,90.94,65,1],[90.94,91.91,64,0],[91.91,92.71,62,0],[92.71,93.34,60,0],[93.34,93.9,62,0],[93.9,95.12,64,0],[95.92,96.7,67,0],[96.7,97.08,72,1],[97.08,98.99,72,0],[98.99,99.36,67,0],[99.36,99.645,67,1],[99.645,100.79,72,0],[100.79,101.71,72,0],[102.16,102.42,70,1],[102.42,102.9,70,1],[102.9,104.5,68,0],[104.5,105.37,66,0],[105.37,105.83,71,0],[105.83,106.7,68,0],[106.7,107.73,66,0],[107.73,108.4,66,0],[109.29,109.82,64,0],[109.82,110.7,66,1],[110.7,112.58,68,0],[112.58,112.96,66,0],[112.96,113.79,64,0],[113.79,114.88,61,0],[114.88,115.81,61,0],[116.56,117.16,57,0],[117.16,118.015,59,0],[118.015,119.77,61,0],[119.77,120.4,64,0],[120.4,121.53,64,1],[121.53,122.64,62,0],[122.64,124.71,64,0],[124.71,126.75,64,0],[138.6519,138.8864,67,0],[138.8864,139.3564,69,0],[139.3564,140.9364,71,0],[140.9364,141.3164,69,0],[141.3164,141.7364,67,0],[141.7364,143.1564,64,0],[143.6964,144.1064,60,0],[144.1064,144.5764,62,0],[144.5764,145.9704,64,0],[145.9704,146.3164,67,0],[146.3164,146.7464,64,0],[146.7464,147.4564,62,0],[147.4564,148.6964,64,0],[149.3164,149.9164,67,0],[149.9164,150.3964,69,0],[150.3964,151.6864,71,0],[151.6864,152.2364,69,0],[152.2364,152.8964,67,0],[152.8964,154.4664,64,0],[154.9564,155.3864,60,0],[155.3864,155.8564,62,0],[155.8564,157.0964,64,0],[157.0964,157.8964,62,0],[157.8964,158.2964,67,0],[158.2964,158.8164,64,0],[158.8164,160.3764,62,0]]},"revisao":"0.2.0","id":"rosa","receita":"A flauta do MuseScore toca apenas a melodia, com a afinação mediana da voz (+38 cents). O violão está perto de +59 cents na leitura em Dó. As cifras ficam mudas. Na gravação, a voz e o violão foram separados e podem ter vazamentos."}</script>
 <script>
 'use strict'
+// Compara o traço medido na voz isolada com cada altura sustentada da edição.
+function montarCurva(c){
+ const raiz=document.createElement('section'),b=document.createElement('button')
+ raiz.id='melodia';raiz.setAttribute('role','tabpanel');raiz.setAttribute('aria-labelledby','aba-melodia');raiz.hidden=true
+ b.id='aba-melodia';b.textContent='Melodia';b.tabIndex=-1;b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.setAttribute('aria-controls',raiz.id)
+ $('aba-remix').before(b);$('remix').before(raiz)
+ raiz.innerHTML='<div class="cab"><span><b>Voz medida</b> · <strong>Notas da pauta</strong></span><output id="tomVoz"></output></div><canvas id="graficoVoz" aria-label="Altura de cada nota. Toque para ir ao instante. Use as setas para andar um segundo." tabindex="0"></canvas><p>O traço mostra o vibrato e as mudanças de altura. As barras em laranja indicam notas incertas. As lacunas do traço aparecem onde a leitura da voz ficou instável ou houve silêncio.</p>'
+ const tela=$('graficoVoz'),g=tela.getContext('2d'),letras=['Dó','Dó♯','Ré','Mi♭','Mi','Fá','Fá♯','Sol','Sol♯','Lá','Si♭','Si']
+ let ini=0,fim=0
+ const nota=n=>letras[n%12]+(Math.floor(n/12)-1)
+ function desenharTom(t){
+  if(raiz.hidden||!g||!tela.clientWidth)return
+  const w=tela.clientWidth,h=Math.max(115,Math.min(258,raiz.clientHeight-95)),r=Math.min(3,window.devicePixelRatio||1)
+  if(tela.width!==Math.floor(w*r)||tela.height!==Math.floor(h*r)){tela.width=w*r;tela.height=h*r;tela.style.height=h+'px'}
+  const claro=document.documentElement.dataset.tema==='claro'
+  g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h)
+  const d=w>=550?10:6
+  ini=Math.max(0,Math.min(t-d*.38,duracao-d));fim=ini+d
+  const x=s=>41+(s-ini)/d*(w-49),y=p=>9+(74-p)/19*(h-31)
+  g.font='11px system-ui';g.textBaseline='middle'
+  for(const p of [57,60,64,67,71]){
+   g.fillStyle=claro?'#625957':'#bebebd';g.fillText(nota(p),3,y(p))
+   g.fillStyle=claro?'#34201320':'#ffffff22';g.fillRect(41,y(p),w-49,.75)
+  }
+  for(let j=Math.ceil(ini);j<fim;j++){
+   g.fillStyle=claro?'#37291018':'#ffffff0e';g.fillRect(x(j),6,1,h-25)
+   if(x(j)<w-19){g.fillStyle=claro?'#615856':'#ababab';g.fillText(tTexto(j),x(j)-10,h-9)}
+  }
+  g.save();g.beginPath();g.rect(41,0,w-49,h-18);g.clip()
+  let rotulo=''
+  for(const [a,z,p,incerta]of c.notas){
+   if(a>fim||z<ini)continue
+   g.fillStyle=incerta?'#e17b39':claro?'#ad7310':'#f6ce5e'
+   g.fillRect(x(a)+.5,y(p)-2.7,Math.max(1,x(z)-x(a)-1),5.4)
+   if(t>=a&&t<z)rotulo=nota(p)+(incerta?' (?)':'')
+  }
+  g.lineWidth=1.5;g.strokeStyle=claro?'#00736b':'#64e2c9';g.beginPath()
+  let anterior=0
+  for(let i=Math.floor(ini/c.passo);i<c.voz.length&&i*c.passo<=fim;i++){
+   const altura=c.voz[i]/100
+   if(altura<54||altura>75){anterior=0;continue}
+   if(!anterior||Math.abs(altura-anterior)>2)g.moveTo(x(i*c.passo),y(altura))
+   else g.lineTo(x(i*c.passo),y(altura))
+   anterior=altura
+  }
+  g.stroke();g.restore()
+  g.fillStyle=claro?'#241b17':'#ffffff';g.fillRect(x(t),5,1.2,h-24)
+  $('tomVoz').textContent=rotulo+' · '+tTexto(t)
+ }
+ tela.onclick=e=>ir(ini+(fim-ini)*Math.min(1,Math.max(0,(e.clientX-tela.getBoundingClientRect().left-41)/(tela.clientWidth-49))))
+ tela.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();ir(para()+(e.key==='ArrowLeft'?-1:1))}}
+ b.addEventListener('click',()=>requestAnimationFrame(()=>desenharTom(para())))
+ new ResizeObserver(()=>desenharTom(para())).observe(raiz)
+ return desenharTom
+}
+
 function relogioSaida(c){
  const agora=c.currentTime,t=c.getOutputTimestamp?.();
  if(t?.performanceTime>0&&t.contextTime>0&&performance.now()-t.performanceTime<80){
@@ -212,6 +415,53 @@ function relogioSaida(c){
   if(pos<=agora+.003&&pos>agora-.50)return Math.min(agora,pos);
  }
  return agora-Math.min(.50,(c.baseLatency||0)+(c.outputLatency||0));
+}
+// O áudio já agendado é a referência. Oscilações momentâneas do dispositivo
+// só influenciam a velocidade da imagem. A posição das amostras não muda.
+let ultimoAjuste=-1,erroVideo=0;
+function alinharVideo(video,instante,ritmo,agora){
+ if(video.paused||video.seeking||video.ended||!Number.isFinite(instante))return;
+ if(ultimoAjuste>=0&&agora-ultimoAjuste<.105)return;
+ if(!video.muted)video.muted=true;
+ const delta=instante-video.currentTime;
+ erroVideo=ultimoAjuste<0?0:erroVideo*.74+delta*.26;
+ ultimoAjuste=agora;
+ const correcao=Math.abs(erroVideo)<.014?0:Math.max(-.10,Math.min(.10,erroVideo*.70));
+ const novo=Math.max(.25,Math.round((ritmo+correcao)*1000)/1000);
+ if(Math.abs(novo-video.playbackRate)>.002||(!correcao&&video.playbackRate!==ritmo))video.playbackRate=novo;
+}
+function prepararImagem(video,ritmo){
+ ultimoAjuste=-1;erroVideo=0;
+ video.muted=true;video.defaultMuted=true;
+ if(video.playbackRate!==ritmo)video.playbackRate=ritmo;
+}
+// As extremidades de cada execução têm rampas próprias. Encerrar uma fonte
+// em uma amostra de grande amplitude não pode criar um degrau na saída.
+function comRampa(c,destino,quando,ligar){
+ const g=c.createGain(),p=g.gain;
+ const suave=!!p.linearRampToValueAtTime&&!!p.setValueAtTime;
+ if(suave){
+  p.setValueAtTime(0,quando);
+  p.linearRampToValueAtTime(1,quando+.012);
+ }
+ g.connect(destino);
+ const no=ligar(g);
+ let encerrado=false;
+ function liberar(){try{no.stop()}catch{}try{no.disconnect()}catch{}try{g.disconnect()}catch{}}
+ function encerrar(){
+  if(encerrado)return;
+  encerrado=true;
+  if(!suave||c.state!=='running'){liberar();return}
+  const agora=c.currentTime;
+  if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(agora);
+  else{
+   const atual=p.value;
+   p.cancelScheduledValues?.(agora);p.setValueAtTime(atual,agora);
+  }
+  p.linearRampToValueAtTime(0,agora+.012);
+  setTimeout(liberar,45);
+ }
+ return {buffer:no.buffer,stop:encerrar,disconnect:encerrar,preencher:no.preencher};
 }
 let guia=null;
 function prepararGuia(b){
@@ -250,6 +500,8 @@ function esticar(c,b,para,quando,de,fator){
    if(alvo>=b.length)break;
    const pos=n===0?Math.max(0,alvo):casarOndas(guia,Math.max(0,alvo),anterior+passo,sr);
    const s=c.createBufferSource(),g=c.createGain();
+   // Comece em silêncio inclusive se o renderizador arredondar o início um quadro para trás.
+   g.gain.value=n?0:1;
    s.buffer=b;s.connect(g);g.connect(para);
    g.gain.setValueAtTime(n?0:1,inicio);
    g.gain.linearRampToValueAtTime(1,inicio+salto);
@@ -263,41 +515,388 @@ function esticar(c,b,para,quando,de,fator){
  return {buffer:b,stop(){parado=true;for(const s of partes){s.onended=null;try{s.stop()}catch{}s.disconnect()}partes.clear()},disconnect(){},preencher};
 }
 
+// A forma de onda e o espectrograma editam um único intervalo, em segundos.
+function milissegundos(t){
+ if(t===null||!Number.isFinite(t))return '';
+ const n=Math.max(0,Math.round(t*1000));
+ return Math.floor(n/60000)+':'+String(Math.floor(n/1000)%60).padStart(2,'0')+','+String(n%1000).padStart(3,'0');
+}
+function emSegundos(valor){
+ const x=String(valor).trim().match(/^(?:(\d{1,3}):)?(\d{1,4})(?:[.,](\d{1,3}))?$/);
+ if(!x||(x[1]&&+x[2]>=60))return NaN;
+ return Number(x[1]||0)*60+Number(x[2])+Number('0.'+(x[3]||0));
+}
+function montarTrechos({fim,ler,posicao,saltar,alterar,reproduzir,taxa,mudarTaxa,tom,mudarTom,onda,inicioSolo}){
+ const el=id=>document.getElementById(id),mapa=onda.closest('.mapa');
+ let selecao=null;const delegados=[];
+ const intervaloMinimo=.120;
+ const minmax=(n,mi,ma)=>Math.min(ma,Math.max(mi,n));
+ const quant=n=>Math.round(n*1000)/1000;
+ const velocidades=el('rate').cloneNode(true);
+ velocidades.id='velocidadeTrecho';velocidades.title='Velocidade de estudo';velocidades.setAttribute('aria-label',velocidades.title);
+ const controles=document.createElement('div');
+ controles.className='comandosTrecho';
+ controles.innerHTML='<label class="tomEstudo"><input type="checkbox" id="tomOriginal" checked> Tom original</label>';
+ controles.prepend(velocidades);
+ const titulo=mapa.previousElementSibling;
+ const estado=titulo.querySelector('output');
+ titulo.append(controles);
+ const dados=document.createElement('div');dados.className='limitesTrecho';
+ dados.innerHTML='<label>Início <input id="deMs" placeholder="0:00,000" autocomplete="off" spellcheck="false" aria-label="Início do trecho com milissegundos"></label><span aria-hidden="true">–</span><label>Fim <input id="ateMs" placeholder="0:00,000" autocomplete="off" spellcheck="false" aria-label="Fim do trecho com milissegundos"></label><button id="apagarTrecho" type="button" aria-label="Limpar trecho" title="Limpar trecho">×</button>';
+ if(estado)dados.append(estado);
+ mapa.after(dados);
+ if(inicioSolo){
+  const solo=document.createElement('a');solo.className='soloTrecho';solo.href='#solo';
+  solo.title='Ir à entrada em '+milissegundos(inicioSolo);solo.textContent='Entrada';
+  solo.onclick=e=>{e.preventDefault();alterar(null,null);saltar(inicioSolo)};
+  mapa.append(solo);
+ }
+ const de=el('deMs'),ate=el('ateMs'),apagar=el('apagarTrecho');
+ function atualizar(){
+  const [a,b]=ler();
+  if(document.activeElement!==de)de.value=milissegundos(a);
+  if(document.activeElement!==ate)ate.value=milissegundos(b);
+  apagar.disabled=a===null;
+  if(estado&&a!==null&&b!==null)estado.textContent=(b-a).toFixed(3).replace('.',',')+' s';
+  else if(estado)estado.textContent=a===null?'Arraste para repetir':'Defina o fim';
+  for(const {regiao,janela} of delegados){
+   const [de,ate]=janela();
+   regiao.hidden=a===null||a>ate||b!==null&&b<de;
+   if(!regiao.hidden){
+    const x=minmax(100*(a-de)/(ate-de),0,100),y=b===null?x:minmax(100*(b-de)/(ate-de),0,100);
+    regiao.style.left=x+'%';regiao.style.width=b===null?'2px':(y-x)+'%';
+    regiao.classList.toggle('foraEsquerda',a<de);
+    regiao.classList.toggle('foraDireita',b>ate||b===null);
+   }
+  }
+  for(const o of velocidades.options)o.selected=Number(o.value)===taxa();
+  el('tomOriginal').checked=tom();
+ }
+ function concluir(x,y,play=true){
+  x=quant(minmax(x,0,fim-intervaloMinimo));y=quant(minmax(y,x+intervaloMinimo,fim));
+  alterar(x,y);saltar(x);atualizar();
+  if(play)reproduzir();
+  document.dispatchEvent(new Event('pm:trecho'));
+ }
+ function validar(event){
+  const input=event.target,x=emSegundos(de.value),y=emSegundos(ate.value);
+  const valor=input===de?x:y;
+  if(!de.value.trim()&&!ate.value.trim()){apagar.click();return}
+  if(!Number.isFinite(valor)||valor<0||valor>fim||x>fim-intervaloMinimo||Number.isFinite(x+y)&&y-x<intervaloMinimo-.0001){
+   input.setCustomValidity('Use 0:31,250 e deixe pelo menos 120 ms entre o início e o fim.');
+   input.reportValidity();return;
+  }
+  for(const campo of [de,ate])campo.setCustomValidity('');
+  if(!Number.isFinite(y)){alterar(x,null);saltar(x)}
+  else concluir(Number.isFinite(x)?x:Math.max(0,Math.min(posicao(),y-.12)),y,false);
+  atualizar();
+ }
+ for(const input of [de,ate]){
+  input.onchange=validar;
+  input.oninput=()=>input.setCustomValidity('');
+  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur()}if(e.key==='Escape'){input.value=milissegundos(ler()[Number(input===ate)]);input.setCustomValidity('');input.blur()}};
+  input.onblur=()=>{if(input.validity.valid)atualizar()};
+ }
+ apagar.onclick=()=>{alterar(null,null);for(const campo of [de,ate])campo.setCustomValidity('');atualizar()};
+ velocidades.onchange=e=>{mudarTaxa(+e.target.value);atualizar()};
+ el('tomOriginal').onchange=e=>{mudarTom(e.target.checked);atualizar()};
+ function vincular(alvo,janela){
+  const bloco=alvo.parentElement;
+  const regiao=document.createElement('span'),dica=document.createElement('span');
+  regiao.className='trechoDestacado';dica.className='dicaTempo';dica.hidden=true;
+  regiao.setAttribute('aria-hidden','true');dica.setAttribute('aria-hidden','true');
+  regiao.append(document.createElement('i'),document.createElement('i'));
+  bloco.append(regiao,dica);delegados.push({regiao,janela});
+  alvo.classList.add('arrastarTrecho');
+  function ponto(e){
+   const r=alvo.getBoundingClientRect(),[li,ls]=selecao?.alvo===alvo?selecao.faixa:janela();
+   const frac=minmax((e.clientX-r.left)/Math.max(1,r.width),0,1);
+   const t=quant(li+frac*(ls-li)),[a,b]=ler();
+   const px=n=>n===null?Infinity:Math.abs(n-t)*r.width/(ls-li);
+   const esq=px(a),dir=px(b),limite=e.pointerType==='touch'?15:8;
+   const lado=b===null||Math.min(esq,dir)>limite?'':esq<=dir?'inicio':'fim';
+   const destaque=selecao?.lado||lado;
+   regiao.dataset.borda=destaque;alvo.style.cursor=destaque?'col-resize':'crosshair';
+   dica.textContent=milissegundos(t);dica.style.left=minmax(frac*100,11,89)+'%';dica.hidden=false;
+   return {t,lado};
+  }
+  function sair(){
+   dica.hidden=true;regiao.dataset.borda='';alvo.style.cursor='crosshair';
+  }
+  alvo.onpointerdown=e=>{
+   if(selecao||e.button!==0||e.isPrimary===false)return;
+   e.preventDefault();
+   const {t,lado}=ponto(e);
+   selecao={alvo,faixa:janela(),id:e.pointerId,par:ler(),x:e.clientX,lado,t,moveu:false};
+   alvo.setPointerCapture?.(e.pointerId);
+   alvo.focus({preventScroll:true});
+  };
+  function mover(e){
+   if(selecao&&selecao.alvo!==alvo)return;
+   const {t}=ponto(e);
+   if(!selecao||e.pointerId!==selecao.id)return;
+   if(!selecao.moveu&&Math.abs(e.clientX-selecao.x)<3)return;
+   selecao.moveu=true;
+   const [a,b]=selecao.par;
+   let ini=selecao.t,fim=t;
+   if(selecao.lado==='inicio'){ini=Math.min(t,b-.12);fim=b}
+   else if(selecao.lado==='fim'){ini=a;fim=Math.max(t,a+.12)}
+   else if(ini>fim)[ini,fim]=[fim,ini];
+   if(fim-ini>=intervaloMinimo-.0001){
+    selecao.nova=[quant(ini),quant(fim)];
+    alterar(...selecao.nova,true);atualizar();
+   }
+  }
+  alvo.onpointermove=mover;
+  alvo.onpointerup=e=>{
+   if(!selecao||e.pointerId!==selecao.id)return;
+   mover(e);
+   const s=selecao;selecao=null;
+   if(alvo.hasPointerCapture?.(e.pointerId))alvo.releasePointerCapture(e.pointerId);
+   if(s.nova)concluir(...s.nova);
+   else if(!s.lado)saltar(s.t);
+   sair();
+  };
+  alvo.onpointerleave=()=>{if(!selecao)sair()};
+  alvo.onlostpointercapture=alvo.onpointercancel=e=>{
+   if(selecao&&selecao.id===e.pointerId){const s=selecao;selecao=null;alterar(...s.par);sair();atualizar()}
+  };
+  atualizar();
+ }
+ vincular(onda,()=>[0,fim]);
+ return {atualizar,vincular,concluir,arrastando:()=>!!selecao};
+}
+
+'use strict';
+// O controle de nível é anterior à matriz de escuta. Fones E/D continua
+// separando as duas fontes, inclusive nas reflexões e nas mudanças de timbre.
+function criarRemix(nomes,receita=''){
+ const el=id=>document.getElementById(id),panel=el('remix');
+ const padrao=[100,0,0,0,0,0], limites=[[0,180],[-12,12],[-12,12],[-12,12],[0,30],[0,70]];
+ const rotulos=['Nível','Graves','Médios','Agudos','Sala','Compressão'];
+ const faixas=['','150 Hz','1,4 kHz','5 kHz','0,38 s','4 ms / 150 ms'];
+ const tudo=nomes.map(()=>padrao.slice());
+ const ajustes={Neutro:padrao,'Ataques':[100,-2,3,3,0,0],Corpo:[100,3,-1,-1,7,18],Suave:[100,1,0,-3,10,24]};
+ let valores=tudo.map(t=>t.slice()),volume=100,ativo=true,master,ctx,impulso;
+ const nos=[],campos=[],grupos=[];
+ const numero=(n,min,max,padrao=0)=>Number.isFinite(n)?Math.min(max,Math.max(min,Math.round(n))):padrao;
+ function ler(raw){
+  const val=String(raw||'').slice(0,180).split('_');
+  if(val.length!==nomes.length+1||!['0','1'].includes(val[0]))return null;
+  const r=val.slice(1).map(s=>s.split('.').map(Number));
+  if(r.some(s=>s.length!==6||!s.every(Number.isFinite)))return null;
+  return {ativo:val[0]==='1',valores:r.map(s=>s.map((n,j)=>numero(n,...limites[j],padrao[j])))};
+ }
+ function codificar(){
+  const v=valores.map(t=>t.join('.')).join('_');
+  return ativo&&v===tudo.map(t=>t.join('.')).join('_')?'':Number(ativo)+'_'+v;
+ }
+ function aplicar(mix='',vol=100,alterou=false){
+  const v=ler(mix);
+  ativo=v?v.ativo:true;valores=v?v.valores:tudo.map(t=>t.slice());
+  volume=numero(vol,0,300,100);
+  atualizar(alterou);
+ }
+ function emURL(u=new URL(location.href)){
+  const local=u.protocol==='file:',q=local?new URLSearchParams(u.hash.slice(1)):u.searchParams;
+  const s=codificar();
+  if(s)q.set('mix',s);else q.delete('mix');
+  if(volume!==100)q.set('volume',String(volume));else q.delete('volume');
+  if(local)u.hash=q;
+  return u;
+ }
+ function gravar(){
+  const u=emURL();if(location.href!==u.href)try{history.replaceState(history.state,'',u.href)}catch{}
+ }
+ const formatar=(n,j)=>j>=1&&j<=3?(n>0?'+':'')+n+' dB':n+'%';
+ function escrever(p,v){
+  if(!p||!ctx)return;
+  if(p.setTargetAtTime&&ctx.state==='running'){p.cancelScheduledValues(ctx.currentTime);p.setTargetAtTime(v,ctx.currentTime,.009)}
+  else p.value=v;
+ }
+ function ambiente(){
+  if(impulso)return impulso;
+  impulso=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.38),ctx.sampleRate);
+  const a=impulso.getChannelData(0);
+  // Resposta curta mono e determinística para não cruzar canais em Fones E/D.
+  let s=260926,z=0;
+  for(let i=Math.floor(ctx.sampleRate*.016);i<a.length;i++){
+   s=(Math.imul(1664525,s)+1013904223)>>>0;
+   z=.60*z+.40*(s/2147483648-1);a[i]=z*Math.exp(-5*i/a.length);
+  }
+  return impulso;
+ }
+ function controlar(n){
+  const [g,b,m,h,s,c]=ativo?valores[n.i]:padrao;
+  escrever(n.input.gain,g/100);
+  if(!n.low)return;
+  escrever(n.low.gain,b);escrever(n.mid.gain,m);escrever(n.high.gain,h);
+  if(s&&!n.room&&ctx.createConvolver){
+   n.room=ctx.createConvolver();n.room.buffer=ambiente();
+   n.wet=ctx.createGain();n.wet.gain.value=0;
+   n.high.connect(n.room);n.room.connect(n.wet);n.wet.connect(n.bus);
+  }
+  if(n.wet)escrever(n.wet.gain,s/100);
+  if(n.comp){
+   // Mistura dry/wet de compressão em caminhos sincronizados. O sinal seco
+   // fica direto quando a compressão está desligada.
+   const ligado=c>0;
+   escrever(n.comp.threshold,-14-.32*c);
+   escrever(n.comp.ratio,1+c*.065);
+   escrever(n.seco.gain,ligado?0:1);
+   escrever(n.processo.gain,ligado?Math.pow(10,(c*.065)/20):0);
+  }
+ }
+ function canal(c,entrada,indice,saida=0){
+  ctx=c;
+  const n={i:indice,input:c.createGain()};
+  entrada.connect(n.input,saida);
+  if(c.createBiquadFilter){
+   const filtro=(tipo,hz)=>{
+    const f=c.createBiquadFilter();f.type=tipo;f.frequency.value=hz;f.Q.value=.82;return f;
+   };
+   n.low=filtro('lowshelf',150);n.mid=filtro('peaking',1400);n.high=filtro('highshelf',5000);
+   n.input.connect(n.low);n.low.connect(n.mid);n.mid.connect(n.high);
+   n.bus=c.createGain();n.high.connect(n.bus);
+   if(c.createDynamicsCompressor){
+    n.comp=c.createDynamicsCompressor();
+    n.comp.attack.value=.004;n.comp.release.value=.150;n.comp.knee.value=8;
+    n.seco=c.createGain();n.processo=c.createGain();n.processo.gain.value=0;
+    n.out=c.createGain();
+    n.bus.connect(n.seco);n.seco.connect(n.out);
+    n.bus.connect(n.comp);n.comp.connect(n.processo);n.processo.connect(n.out);
+   }else n.out=n.bus;
+  }else n.out=n.input;
+  nos.push(n);controlar(n);return n.out;
+ }
+ function ligar(c,saida){
+  ctx=c;master=c.createGain();saida.connect(master);master.gain.value=volume/100;
+  // A curva é linear até 90% da escala. A pré-atenuação de 8 permite
+  // limitar transientes acima de 0 dBFS sem corte brusco nem atraso.
+  if(!c.createWaveShaper){master.connect(c.destination);return}
+  const at=c.createGain(),limit=c.createWaveShaper(),curva=new Float32Array(32769);
+  at.gain.value=1/8;
+  for(let i=0;i<curva.length;i++){
+   const v=(i/16384-1)*8,x=Math.abs(v);
+   curva[i]=x<=.90?v:Math.sign(v)*(.90+.08*Math.tanh((x-.90)/.08));
+  }
+  limit.curve=curva;
+  master.connect(at);at.connect(limit);limit.connect(c.destination);
+ }
+ function atualizar(alterou=false){
+  for(const {i,j,input,output} of campos){
+   const v=i<0?volume:valores[i][j];
+   input.value=v;output.textContent=formatar(v,j);
+   input.setAttribute('aria-valuetext',output.textContent);
+   input.style.setProperty('--progresso',100*(v-Number(input.min))/(Number(input.max)-Number(input.min))+'%');
+  }
+  grupos.forEach(({botoes,detalhe},i)=>{
+   for(const [k,bt] of Object.entries(botoes))bt.setAttribute('aria-pressed',String(ajustes[k].every((n,j)=>n===valores[i][j])));
+   const c=valores[i][5];
+   detalhe.textContent=c?'Limiar '+(-14-.32*c).toFixed(1).replace('.',',')+' dB · razão '+(1+c*.065).toFixed(1).replace('.',',')+':1 · ganho +'+(c*.065).toFixed(1).replace('.',',')+' dB':'Compressão desligada';
+  });
+  el('bypassMix').setAttribute('aria-pressed',String(!ativo));
+  el('bypassMix').textContent=ativo?'Ouvir sem ajustes':'Voltar ao remix';
+  el('bancosMix').classList.toggle('inativo',!ativo);
+  el('estadoMix').textContent=!ativo?'Sem ajustes':codificar()?'Remix ativo':'Neutro';
+  escrever(master?.gain,volume/100);nos.forEach(controlar);
+  if(alterou){
+   gravar();document.dispatchEvent(new CustomEvent('pm:remix',{detail:{mix:codificar(),volume}}));
+  }
+ }
+ const montar=(tag,x,classe,txt)=>{
+  const el=document.createElement(tag);if(classe)el.className=classe;
+  if(txt)el.textContent=txt;x.append(el);return el;
+ };
+ function slider(pai,i,j){
+  const [min,max]=i===-1?[0,300]:limites[j];
+  const label=montar('label',pai,'controleMix');
+  const texto=i===-1?'Volume':rotulos[j];
+  const titulo=montar('span',label,'',texto);
+  if(i!==-1&&faixas[j])montar('small',titulo,'',faixas[j]);
+  const input=montar('input',label),output=montar('output',label);
+  input.type='range';input.min=min;input.max=max;input.step='1';
+  input.id=i<0?(pai.id==='volumePlayer'?'volumeGeral':'volumeAba'):'mix-'+i+'-'+j;
+  input.setAttribute('aria-label',i<0?'Volume do player':nomes[i]+' · '+texto);
+  input.oninput=()=>{
+   if(i<0)volume=+input.value;
+   else{valores[i][j]=+input.value;ativo=true}
+   atualizar(true);
+  };
+  input.ondblclick=()=>{input.value=i<0?100:padrao[j];input.oninput()};
+  campos.push({i,j,input,output});
+ }
+ if(!panel)return null;
+ slider(el('volumePlayer'),-1,0);slider(el('mixPrincipal'),-1,0);
+ for(let i=0;i<nomes.length;i++){
+  const g=montar('fieldset',el('bancosMix'),'pistaMix'),botoes={};
+  montar('legend',g,'',nomes[i]);
+  const box=montar('div',g,'presetsMix');
+  for(const [titulo,v] of Object.entries(ajustes)){
+   const bt=montar('button',box,'',titulo);bt.type='button';
+   bt.onclick=()=>{valores[i]=v.slice();ativo=true;atualizar(true)};botoes[titulo]=bt;
+  }
+  for(let j=0;j<rotulos.length;j++)slider(g,i,j);
+  grupos.push({botoes,detalhe:montar('small',g,'compMix')});
+ }
+ el('receitaMix').textContent=receita;
+ el('receitaMix').hidden=!receita;
+ el('bypassMix').onclick=()=>{ativo=!ativo;atualizar(true)};
+ el('zerarMix').onclick=()=>aplicar('',100,true);
+ el('linkMix').onclick=async()=>{
+  const u=emURL();if(u.protocol!=='file:')u.hash='';
+  const box=el('urlMix');box.value=u.href;
+  try{await navigator.clipboard.writeText(u.href);el('avisoMix').textContent='Link copiado com os ajustes.'}
+  catch{box.hidden=false;box.focus();box.select();el('avisoMix').textContent='Copie o link selecionado.'}
+ };
+ el('linkMix').hidden=location.protocol==='file:';
+ const carregar=()=>{
+  const u=new URL(location.href),q=u.protocol==='file:'?new URLSearchParams(u.hash.slice(1)):u.searchParams;
+  aplicar(q.get('mix'),q.has('volume')?+q.get('volume'):100);
+ };
+ carregar();window.addEventListener('popstate',carregar);
+ return {canal,ligar,aplicar,gravar,emURL,ler,estado:()=>({mix:codificar(),volume})};
+}
+
 const $=id=>document.getElementById(id),cfg=JSON.parse($('config').textContent)
-const {duracao,tempos,linhas,gravacoes,rascunho}=cfg
+const {duracao,gravacoes,rascunho}=cfg,piano=cfg.id==='marcin',canto=cfg.id==='rosa'&&!!cfg.curva
+let {tempos,linhas}=cfg,edicao=piano?'revisada':cfg.id,somPiano='revisada'
+const remix=criarRemix(cfg.nomesMix||gravacoes.map(g=>g[0]),cfg.receita||'')
 const ctxNome=window.AudioContext||window.webkitAudioContext
+const curvaVocal=canto?montarCurva(cfg.curva):null
 const v=$('v'),controles=[...document.querySelectorAll('[role="tab"]')]
-let ctx,buffer,divisor,fonte,tempo=0,relogio=0,taxa=1,preparo,tocando=false,espera=false,quadro=0
-let a=null,b=null,repetir=-1,visual=-1,bar=-1,posicoes=[],opcao=0,medindo=false
+let ctx,tempo=0,relogio=0,taxa=1,tocando=false,espera=false,quadro=0
+let editaTrecho=null,tomOriginal=true,a=null,b=null,repetir=-1,visual=-1,bar=-1,posicoes=[],opcao=0,medindo=false
 const botoes=[],ganhos=[],paginas=[],faixa=new Image()
-const modos=gravacoes.map(([nome,arq])=>[nome,arq.split('.')[0],nome])
+const modos=piano?[['Original','original','Piano original'],['Só transcrição','transcricao','Transcrição isolada'],['Juntos','juntos','Gravação e transcrição'],['Fones E/D','fones','Esquerdo · original / Direito · transcrição']]:gravacoes.map(([nome,arq])=>[nome,arq.split('.')[0],nome])
 const dueto=gravacoes.length===2
-if(dueto)modos.push(['Juntos','juntos','Quarteto e STR juntos'],['Fones E/D','fones','Esquerdo · quarteto / Direito · STR'])
+if(canto)modos.push(['Juntos','juntos','Gravação e melodia da pauta'],['Fones E/D','fones','Esquerdo · gravação / Direito · pauta vocal'])
+if(dueto&&!piano)modos.push(['Juntos','juntos','Quarteto e STR juntos'],['Fones E/D','fones','Esquerdo · quarteto / Direito · STR'])
 function nivel(i,entrada,saida){
+ if(canto&&opcao>=4){
+  if(opcao===5)return (i===0&&saida===0||i===3&&saida===1)?.5:0
+  return entrada===saida&&(i===0||i===3)?.5:0
+ }
  if(dueto&&opcao===3)return i===saida ? .5 : 0
  if(entrada!==saida)return 0
  return dueto&&opcao===2 ? .5 : Number(i===opcao)
 }
 const tTexto=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
-const preciso=t=>tTexto(t)+','+Math.floor(t*10)%10
+const preciso=t=>milissegundos(t)
 const rotulo=rascunho?'Trecho':'Compasso'
+const rotuloBarra=i=>canto?i===0?'anacruse':i:i+1
 const sel=(bt,x)=>bt.setAttribute('aria-pressed',String(x))
 const para=()=>tocando?Math.max(0,tempo+(relogioSaida(ctx)-relogio)*taxa):tempo
 const situacao=txt=>{$('status').textContent=txt}
 const ouvir=(n,mudar=true)=>{
  if(!Number.isInteger(n)||n<0||n>=modos.length)return
  opcao=n;botoes.forEach((bt,i)=>sel(bt,i===n))
- ganhos.forEach(({p,i,entrada,saida})=>{
-  const valor=nivel(i,entrada,saida)
-  if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(ctx.currentTime)
-  else p.cancelScheduledValues(ctx.currentTime)
-  if(!tocando)p.value=valor
-  else p.linearRampToValueAtTime(valor,ctx.currentTime+.010)
- })
+ ativarCanais();antecipar()
  $('nota').textContent=modos[opcao][2]+' · '+String(taxa).replace('.',',')+'×'
- if(dueto)$('descricao').textContent=opcao===3?'Esquerdo · quarteto de saxes / Direito · versão STR. As duas faixas são do Gustavo.':cfg.descricao
+ if(dueto&&!piano)$('descricao').textContent=opcao===3?'Esquerdo · quarteto de saxes / Direito · versão STR. As duas faixas são do Gustavo.':cfg.descricao
  if(mudar){
   const url=new URL(location.href);url.searchParams.set('audio',modos[opcao][1])
+  if(piano){url.searchParams.set('versao',edicao);if(edicao==='revisada')url.searchParams.set('timbre',somPiano);else url.searchParams.delete('timbre')}
   history.replaceState(null,'',url.href)
  }
 }
@@ -306,64 +905,131 @@ function estado(){
  $('acao').textContent=s;$('play').setAttribute('aria-label',s);$('play').title=s
  $('simbolo').setAttribute('d',tocando?'M5 3H10V21H5ZM14 3H19V21H14Z':'M6 3L21 12L6 21Z')
 }
-async function preparar(){
- const hz=navigator.deviceMemory&&navigator.deviceMemory<=4?32000:44100
- const off=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,hz)
- const todas=off.createBuffer(gravacoes.length*2,Math.round(duracao*hz),hz)
- const falta=gravacoes.map((g,i)=>[g[1],i])
- async function puxar(){
-  while(falta.length){
-   const [arq,i]=falta.shift()
-   const res=await fetch(arq)
-   if(!res.ok)throw Error('áudio')
-   const som=await off.decodeAudioData(await res.arrayBuffer())
-   if(Math.abs(som.duration-duracao)>.2)throw Error('duração')
-   for(let j=0;j<2;j++)todas.copyToChannel(som.getChannelData(Math.min(som.numberOfChannels-1,j)),2*i+j)
-  }
- }
- await Promise.all([puxar(),puxar()])
- buffer=todas;prepararGuia(todas)
- situacao('Use Início e Fim para repetir um trecho.')
- return true
+// Cada fonte abre e toca de forma independente. Ao trocar de versão, os
+// próximos trechos WSOLA usam o mesmo guia do original, inclusive em mono.
+const memoriaAudios=new Map(),tocadores=new Map(),baixandoFaixa=new Map(),canais=new Map();
+const compacto=(navigator.deviceMemory||8)<=4||/iPhone|iPad|Android/i.test(navigator.userAgent);
+const taxaDecodificada=compacto?24000:44100;
+const listaAudios=piano?['original','revisada','recebida','local','editor'].map((k,i)=>[k+'.mp3',Number(i>0)]):gravacoes.map((g,i)=>[g[1],i]);
+const chaveAtual=()=>piano?((edicao==='revisada'&&somPiano==='editor'?'editor':edicao)+'.mp3'):gravacoes[Math.min(opcao,gravacoes.length-1)][1];
+const nomesAtivos=()=>canto&&opcao>=4?[gravacoes[0][1],gravacoes[3][1]]:piano?opcao===0?[gravacoes[0][1]]:opcao===1?[chaveAtual()]:[gravacoes[0][1],chaveAtual()]:dueto&&opcao>=2?listaAudios.map(item=>item[0]):[chaveAtual()];
+let fundoIniciado=false,decodificar,tentativaAudio=0;
+function prazoSom(p,ms,abortar){
+ let fim;
+ const prazo=new Promise((resolve,reject)=>{fim=setTimeout(()=>{abortar?.();reject(new Error('Áudio sem resposta.'))},ms)});
+ return Promise.race([p,prazo]).finally(()=>clearTimeout(fim));
 }
-function antecipar(){
- if(!preparo)preparo=preparar().catch(()=>{situacao('Falha ao abrir o áudio. Toque em Reproduzir para tentar de novo.');preparo=null;return false})
- return preparo
+function ativarCanais(){
+ const atual=chaveAtual();
+ const falta=nomesAtivos().some(ch=>!memoriaAudios.has(ch));
+ for(const {p,i,entrada,saida} of ganhos){
+  const nivelEfetivo=falta&&(piano||canto)?(i===0&&entrada===saida?1:0):nivel(i,entrada,saida);
+  if(p.setTargetAtTime&&ctx?.state==='running'){p.cancelScheduledValues(ctx.currentTime);p.setTargetAtTime(nivelEfetivo,ctx.currentTime,.006)}
+  else p.value=nivelEfetivo;
+ }
+ for(const [ch,{ganho,canal}] of canais){
+  const valor=Number(!piano||!canal||ch===atual);
+  if(ganho.gain.setTargetAtTime&&ctx?.state==='running')ganho.gain.setTargetAtTime(valor,ctx.currentTime,.006);
+  else ganho.gain.value=valor;
+ }
+ $('player').dataset.audios=String(memoriaAudios.size);
+ $('player').dataset.canal=falta?'pendente':atual;
+}
+function disparar(ch,agora,pos){
+ if(tocadores.has(ch)||!memoriaAudios.has(ch))return;
+ const {ganho}=canais.get(ch),b=memoriaAudios.get(ch);
+ pos=Math.max(0,Math.min(pos,b.duration-.002));
+ const n=comRampa(ctx,ganho,agora,entrada=>{
+ if(taxa===1||!tomOriginal){
+  const n=ctx.createBufferSource();n.buffer=b;if(n.playbackRate)n.playbackRate.value=taxa;n.connect(entrada);n.start(agora,pos);return n;
+ }
+ return esticar(ctx,b,entrada,agora,pos,taxa);
+ });
+ tocadores.set(ch,n);
+}
+function abrirFaixa(ch){
+ if(memoriaAudios.has(ch))return Promise.resolve(true);
+ if(baixandoFaixa.has(ch))return baixandoFaixa.get(ch);
+ const ctrl=typeof AbortController==='function'?new AbortController():null;
+ const p=prazoSom((async()=>{
+  const render=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!decodificar)decodificar=new render(2,1,taxaDecodificada);
+  const res=await fetch(ch+(cfg.revisao?'?v='+cfg.revisao:''),{signal:ctrl?.signal});
+  if(!res.ok)throw Error('Áudio indisponível.');
+  let b=await decodificar.decodeAudioData(await res.arrayBuffer());
+  if(Math.abs(b.duration-duracao)>.20||ctrl?.signal.aborted)throw Error('Duração inesperada.');
+  if(!piano&&b.numberOfChannels===1){
+   const par=decodificar.createBuffer(2,b.length,b.sampleRate);
+   for(const j of [0,1])par.copyToChannel(b.getChannelData(0),j);
+   b=par;
+  }
+  memoriaAudios.set(ch,b);
+  if(!guia||ch===listaAudios[0][0])prepararGuia(b);
+  if(ctx&&tocando)disparar(ch,ctx.currentTime+.008,tempo+(ctx.currentTime+.008-relogio)*taxa);
+  ativarCanais();
+  return true;
+ })(),10000,()=>ctrl?.abort()).catch(()=>false).finally(()=>baixandoFaixa.delete(ch));
+ baixandoFaixa.set(ch,p);return p;
+}
+async function antecipar(){
+ const id=++tentativaAudio,selecionadas=nomesAtivos();
+ if(!selecionadas.every(ch=>memoriaAudios.has(ch)))situacao('Preparando o áudio escolhido…');
+ const dados=await Promise.all(selecionadas.map(abrirFaixa));
+ if(id!==tentativaAudio)return false;
+ ativarCanais();
+ if(!dados.every(Boolean)){
+  situacao('Não consegui abrir essa faixa. Toque na versão para tentar de novo.');
+  if(!selecionadas.some(ch=>memoriaAudios.has(ch)))return false;
+ }else if($('status').textContent.includes('Preparando')||$('status').textContent.includes('essa faixa')){
+  situacao('Arraste na forma de onda para repetir um trecho.');
+ }
+ if(!fundoIniciado){
+  fundoIniciado=true;
+  (async()=>{
+   for(const [k] of listaAudios){
+    if(selecionadas.includes(k)||memoriaAudios.has(k))continue;
+    if(!await abrirFaixa(k))situacao('Uma das outras faixas não abriu. Para tentar outra vez, selecione-a.');
+   }
+  })();
+ }
+ return true;
 }
 function contexto(){
- if(ctx)return ctx
- ctx=new ctxNome()
- divisor=ctx.createChannelSplitter(gravacoes.length*2)
- const saida=ctx.createChannelMerger(2);saida.connect(ctx.destination)
- gravacoes.forEach((g,i)=>{
+ if(ctx)return ctx;
+ ctx=new ctxNome();
+ const saida=ctx.createChannelMerger(2);remix.ligar(ctx,saida);
+ const buses=gravacoes.map(()=>ctx.createGain());
+ for(const [ch,canal] of listaAudios){
+  const ganho=ctx.createGain();ganho.connect(buses[canal]);canais.set(ch,{ganho,canal});
+ }
+ buses.forEach((bus,i)=>{
+  const divisor=ctx.createChannelSplitter(piano?1:2);
+  bus.connect(divisor);
+  const esquerda=remix.canal(ctx,divisor,i,0),direita=piano?esquerda:remix.canal(ctx,divisor,i,1);
   for(let j=0;j<2;j++)for(let k=0;k<2;k++){
-   if(!dueto&&j!==k)continue
-   const ganho=ctx.createGain();ganho.gain.value=nivel(i,j,k)
-   divisor.connect(ganho,2*i+j);ganho.connect(saida,0,k)
-   ganhos.push({p:ganho.gain,i,entrada:j,saida:k})
+   if(!dueto&&!canto&&j!==k)continue;
+   const ganho=ctx.createGain();ganho.gain.value=nivel(i,j,k);
+   (j?direita:esquerda).connect(ganho);ganho.connect(saida,0,k);
+   ganhos.push({p:ganho.gain,i,entrada:j,saida:k});
   }
- })
- return ctx
+ });
+ ativarCanais();return ctx;
 }
 function cortar(){
- if(!fonte)return
- try{fonte.stop();fonte.disconnect()}catch{}
- fonte=null
+ for(const n of tocadores.values()){try{n.stop();n.disconnect()}catch{}}
+ tocadores.clear();
 }
 function iniciar(){
- cortar()
- const agora=ctx.currentTime,atraso=Math.max(0,agora-relogioSaida(ctx))
- relogio=agora-atraso
- const inicio=Math.min(buffer.duration-.001,tempo+atraso*taxa)
- if(taxa===1){
-  fonte=ctx.createBufferSource();fonte.buffer=buffer;fonte.connect(divisor);fonte.start(agora,inicio)
- }else fonte=esticar(ctx,buffer,divisor,agora,inicio,taxa)
+ cortar();
+ const agora=ctx.currentTime,atraso=Math.max(0,agora-relogioSaida(ctx));
+ relogio=agora-atraso;
+ for(const ch of memoriaAudios.keys())disparar(ch,agora,tempo+atraso*taxa);
  if(cfg.video){
-  v.playbackRate=taxa
-  if(Math.abs(v.currentTime-tempo)>.05)v.currentTime=tempo
-  if(v.paused)v.play().catch(()=>situacao('Toque no vídeo para liberar a imagem.'))
+  prepararImagem(v,taxa);
+  if(v.paused)v.play().catch(()=>situacao('Toque no vídeo para liberar a imagem.'));
  }
 }
+
 async function tocar(){
  if(espera){espera=false;estado();return}
  if(tocando){
@@ -371,7 +1037,14 @@ async function tocar(){
  }
  espera=true;estado()
  try{
-  const [ok]=await Promise.all([antecipar(),contexto().resume()])
+  async function selecionada(){
+   while(espera){
+    const carga=antecipar(),id=tentativaAudio,ok=await carga
+    if(id===tentativaAudio)return ok
+   }
+   return false
+  }
+  const [ok]=await Promise.all([selecionada(),prazoSom(contexto().resume(),5500)])
   if(!espera||!ok)return
   if(tempo>=duracao-.02)tempo=a??0
   iniciar();tocando=true;animar()
@@ -396,9 +1069,9 @@ function ir(t){
 function animar(){
  if(!tocando)return
  let t=para()
- if(b!==null&&t>=b-.005){t=a;ir(t)}
+ if(!editaTrecho?.arrastando()&&b!==null&&t>=b-.005){t=a;ir(t)}
  else if(t>=duracao){tocar();return}
- if(cfg.video&&!v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-t)>.12&&t<v.duration-.07)v.currentTime=t
+ if(cfg.video&&tocando&&ctx)alinharVideo(v,t,taxa,ctx.currentTime)
  mostrar(t)
  quadro=requestAnimationFrame(animar)
 }
@@ -410,6 +1083,7 @@ function definir(ini,fim,indice=-1){
  $('limpar').disabled=a===null;$('intervalo').hidden=a===null
  $('intervalo').style.left=100*(a||0)/duracao+'%'
  $('intervalo').style.width=b===null?'3px':100*(b-a)/duracao+'%'
+ editaTrecho?.atualizar()
 }
 function posicionar(e,i){
  const li=linhas[i],r=e.currentTarget.getBoundingClientRect()
@@ -422,6 +1096,7 @@ function medir(){
  medindo=false;mostrar(para())
 }
 function mostrar(t){
+ if(curvaVocal)curvaVocal(t)
  const c=compasso(t),i=linhas.findIndex(l=>c>=l.de&&c<=l.ate),l=linhas[i]
  if(!l)return
  const x=interpolar(l.pontos,t)
@@ -431,15 +1106,15 @@ function mostrar(t){
  $('tempo').style.left=100*t/duracao+'%'
  if(c!==bar){bar=c;$('compasso').value=String(c)}
  if(i!==visual){
-  visual=i;$('linha').src=l.imagem;$('linha').alt='Partitura · '+(l.de+1)+' a '+(l.ate+1)
+  visual=i;$('linha').src=l.imagem;$('linha').alt='Partitura · '+rotuloBarra(l.de)+' a '+rotuloBarra(l.ate)
   $('papel').style.setProperty('--ratio',String(l.w/l.h))
-  $('trecho').textContent=(rascunho?'Trechos ':'Compassos ')+(l.de+1)+'–'+(l.ate+1)
+  $('trecho').textContent=(canto&&l.de===0?'Anacruse e compassos 1–'+l.ate:(rascunho?'Trechos ':'Compassos ')+rotuloBarra(l.de)+'–'+rotuloBarra(l.ate))
   $('pag').textContent='Página '+l.pag+' de '+cfg.paginas
   $('ant').disabled=!i;$('prox').disabled=i===linhas.length-1
   paginas.forEach((p,k)=>{p.classList.toggle('atual',k===i);p.lastChild.hidden=k!==i})
  }
  $('agulha').style.left=x*100+'%'
- if(cfg.video){
+ if(cfg.video&&!piano&&!canto){
   if(faixa.naturalWidth){
    const g=$('faixa').getContext('2d')
    g.drawImage(faixa,interpolar(cfg.faixa,t),0,1200,180,0,0,1200,180)
@@ -470,7 +1145,7 @@ function desenhar(){
 function tema(claro){
  document.documentElement.dataset.tema=claro?'claro':'escuro'
  $('tema').textContent=claro?'☾':'☀';$('tema').setAttribute('aria-label',claro?'Tema escuro':'Tema claro')
- desenhar()
+ desenhar();if(curvaVocal)curvaVocal(para())
 }
 $('tema').onclick=()=>{
  const novo=document.documentElement.dataset.tema!=='claro'
@@ -481,7 +1156,7 @@ try{tema(localStorage.getItem('pm-tema')==='claro')}catch{}
 for(const [i,bt] of controles.entries()){
  bt.onclick=()=>aba(i)
  bt.onkeydown=e=>{
-  const j={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key]
+  const j={ArrowLeft:(i+controles.length-1)%controles.length,ArrowRight:(i+1)%controles.length,Home:0,End:controles.length-1}[e.key]
   if(j===undefined)return
   e.preventDefault();controles[j].click();controles[j].focus()
  }
@@ -502,49 +1177,115 @@ $('termino').onclick=()=>{
 $('limpar').onclick=()=>definir(null,null)
 $('loop').textContent='↻ '+rotulo;$('loop').title='Repetir '+rotulo.toLowerCase()
 $('loop').onclick=()=>{if(repetir>=0)definir(null,null);else{const i=compasso(para());definir(tempos[i],tempos[i+1],i);ir(a)}}
-$('rate').onchange=()=>{tempo=para();taxa=+$('rate').value;if(tocando)iniciar();ouvir(opcao,false)}
+function mudarVelocidadeBiblioteca(n,original=tomOriginal){
+ if(![.25,.4,.5,.6,.75,.85,1].includes(n))return
+ tempo=para();taxa=n;tomOriginal=original
+ for(const o of $('rate').options)o.selected=Number(o.value)===taxa
+ if(tocando)iniciar()
+ $('nota').textContent=modos[opcao][2]+' · '+String(taxa).replace('.',',')+'×'
+ editaTrecho?.atualizar()
+}
+$('rate').onchange=()=>mudarVelocidadeBiblioteca(+$('rate').value)
+editaTrecho=montarTrechos({fim:duracao,ler:()=>[a,b],posicao:para,saltar:ir,alterar:(x,y)=>definir(x,y),reproduzir:()=>{if(!tocando&&!espera)tocar()},
+ taxa:()=>taxa,mudarTaxa:mudarVelocidadeBiblioteca,tom:()=>tomOriginal,mudarTom:k=>mudarVelocidadeBiblioteca(taxa,k),onda:$('buscar'),inicioSolo:piano?5.1:null})
 $('ant').onclick=()=>{if(visual>0)ir(tempos[linhas[visual-1].de])}
 $('prox').onclick=()=>{if(visual<linhas.length-1)ir(tempos[linhas[visual+1].de])}
 $('papel').onclick=e=>posicionar(e,visual)
-tempos.slice(0,-1).forEach((t,i)=>$('compasso').add(new Option(rotulo+' '+(i+1),i)))
 $('compasso').onchange=e=>ir(tempos[+e.target.value])
 modos.forEach(([nome,,descricao],i)=>{
  const bt=document.createElement('button');bt.textContent=nome;bt.title=descricao;bt.onclick=()=>ouvir(i)
  $('audios').append(bt);botoes.push(bt)
 })
+// As três edições usam o mesmo relógio. Trocar de partitura não reinicia a câmera.
+function atualizarDownloads(lista,pasta='',nomeMini='miniatura.png'){
+ const abrir=pasta+((piano||canto)&&window.navigator.pdfViewerEnabled!==true?'leitura.html':'partitura.pdf');
+ for(const a of document.querySelectorAll('#partitura .link,.cartao:first-child a:first-child'))a.href=abrir;
+ const pdf=document.querySelector('.cartao:first-child');
+ pdf.querySelector('img').src=pasta+'capa.jpg';
+ pdf.querySelector('[download]').href=pasta+'partitura.pdf';
+ const mscz=document.querySelector('.cartao:nth-child(2)');
+ mscz.querySelector('img').src=pasta+nomeMini;
+ for(const link of mscz.querySelectorAll('a'))link.href=pasta+'partitura.mscz';
+ $('extras').replaceChildren();
+ for(const [titulo,url] of lista){
+  const a=document.createElement('a');a.href=url;
+  if(url.endsWith('.pdf')){a.target='_blank';a.rel='noopener';a.textContent=titulo+' ↗'}
+  else{a.setAttribute('download','');a.textContent=titulo;a.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#baixar"/></svg>')}
+  $('extras').append(a);
+ }
+}
+function configurarEdicao(){
+ if(piano){
+  const ed=cfg.opcoes[edicao];linhas=ed.linhas;tempos=ed.tempos;cfg.paginas=ed.paginas;
+  $('descricao').textContent=ed.descricao;
+  for(const b of document.querySelectorAll('#edicoesPiano button'))sel(b,b.dataset.edicao===edicao);
+  $('somPiano').hidden=edicao!=='revisada';$('somPiano').value=somPiano;
+  if(repetir>=0)repetir=tempos.findIndex((t,i)=>Math.abs(t-a)<.025&&Math.abs(tempos[i+1]-b)<.025);
+  atualizarDownloads(ed.arquivos,edicao+'/','miniatura.jpg');
+ }else atualizarDownloads([['MIDI','partitura.mid'],['MusicXML','partitura.musicxml'],...cfg.extras]);
+ $('compasso').replaceChildren();
+ tempos.slice(0,-1).forEach((t,i)=>$('compasso').add(new Option(canto&&i===0?'Anacruse':rotulo+' '+rotuloBarra(i),i)));
+ visual=bar=-1;paginas.length=0;$('andante').replaceChildren();$('atalhos').replaceChildren();
+ linhas.forEach((li,i)=>{
+  if(!cfg.video||piano||canto){
+   const img=new Image();img.src=li.imagem;img.alt='Compassos '+rotuloBarra(li.de)+' a '+rotuloBarra(li.ate);
+   const bt=document.createElement('button');bt.append(img,document.createElement('i'));
+   bt.style.aspectRatio=String(li.w/li.h);bt.onclick=e=>posicionar(e,i);
+   $('andante').append(bt);paginas.push(bt);
+  }
+  if(i%Math.max(2,Math.ceil(linhas.length/7))===0){
+   const bt=document.createElement('button');bt.textContent=tTexto(tempos[li.de]);bt.onclick=()=>ir(tempos[li.de]);$('atalhos').append(bt);
+  }
+ });
+ medir();
+ if(piano)document.dispatchEvent(new CustomEvent('pm:edicao',{detail:{ed:edicao}}));
+}
+function trocarEdicao(k,s='revisada',url=true){
+ if(!piano||!Object.hasOwn(cfg.opcoes,k))return;
+ somPiano=k==='revisada'&&s==='editor'?'editor':'revisada';edicao=k;
+ configurarEdicao();ouvir(opcao,url);
+}
 function pelaURL(){
- const opt=new URL(location.href).searchParams.get('audio')
- ouvir(Math.max(0,modos.findIndex(g=>g[1]===opt)),false)
+ const q=new URL(location.href).searchParams;
+ if(piano){
+  edicao=Object.hasOwn(cfg.opcoes,q.get('versao'))?q.get('versao'):'revisada';
+  somPiano=edicao==='revisada'&&q.get('timbre')==='editor'?'editor':'revisada';
+ }
+ configurarEdicao();
+ const k=modos.findIndex(g=>g[1]===q.get('audio'));
+ ouvir(k>=0?k:piano?3:canto?5:0,false);
 }
-pelaURL();window.addEventListener('popstate',pelaURL)
-for(const [titulo,url] of [['MIDI','partitura.mid'],['MusicXML','partitura.musicxml'],...cfg.extras]){
- const a=document.createElement('a');a.href=url
- if(url.endsWith('.pdf')){a.target='_blank';a.rel='noopener';a.textContent=titulo+' ↗'}
- else{a.setAttribute('download','');a.textContent=titulo;a.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#baixar"/></svg>')}
- $('extras').append(a)
+if(piano){
+ document.documentElement.classList.add('piano');
+ const box=document.createElement('div');box.id='edicoesPiano';box.setAttribute('role','group');box.setAttribute('aria-label','Versão da transcrição');
+ Object.entries(cfg.opcoes).forEach(([k,q],i)=>{
+  const bt=document.createElement('button');bt.dataset.edicao=k;bt.title=q.descricao;
+  const letra=document.createElement('b');letra.textContent='ABC'[i];
+  bt.append(letra,document.createTextNode(q.titulo));box.append(bt);bt.onclick=()=>trocarEdicao(k);
+ });
+ $('descricao').before(box);
+ const som=document.createElement('select');som.id='somPiano';som.setAttribute('aria-label','Timbre da revisão');
+ som.add(new Option('Piano · MIDI tocado','revisada'));som.add(new Option('Pauta · MuseScore','editor'));
+ som.onchange=()=>trocarEdicao(edicao,som.value);
+ $('nota').before(som);
 }
+if(canto)document.documentElement.classList.add('piano','rosa');
 if(cfg.video){
- $('filme').hidden=false;v.src=cfg.video;$('filme').onclick=tocar
- faixa.onload=()=>mostrar(para());faixa.src='faixa.png'
-}else $('rolagem').hidden=false
-linhas.forEach((li,i)=>{
- const img=new Image();img.src=li.imagem;img.alt='Compassos '+(li.de+1)+' a '+(li.ate+1)
- if(!cfg.video){
-  const bt=document.createElement('button');bt.append(img,document.createElement('i'))
-  bt.style.aspectRatio=String(li.w/li.h);bt.onclick=e=>posicionar(e,i)
-  $('andante').append(bt);paginas.push(bt)
- }
- if(i%2===0){
-  const bt=document.createElement('button');bt.textContent=tTexto(tempos[li.de]);bt.onclick=()=>ir(tempos[li.de]);$('atalhos').append(bt)
- }
-})
-if(!cfg.video)new ResizeObserver(()=>{if(!medindo){medindo=true;requestAnimationFrame(medir)}}).observe($('rolagem'))
+ $('filme').hidden=false;v.muted=true;v.defaultMuted=true;v.src=cfg.video;$('filme').onclick=tocar;
+ if(!piano&&!canto){faixa.onload=()=>mostrar(para());faixa.src='faixa.png'}
+}
+if(!cfg.video||piano||canto){
+ $('rolagem').hidden=false;
+ new ResizeObserver(()=>{if(!medindo){medindo=true;requestAnimationFrame(medir)}}).observe($('rolagem'));
+}
+pelaURL();window.addEventListener('popstate',pelaURL);
+
 window.addEventListener('keydown',e=>{
- if(e.target.matches('button,a,select,input,[contenteditable]')||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.target.matches('button,a,select,input,textarea,[contenteditable]')||e.ctrlKey||e.metaKey||e.altKey)return
  if(e.key===' '){e.preventDefault();tocar()}
  if(e.key.toLowerCase()==='i')$('inicio').click()
  if(e.key.toLowerCase()==='o')$('termino').click()
 })
-estado();medir();situacao('Preparando as gravações…');antecipar()
+estado();medir()
 
 </script><script src="/conta.js" defer></script></body></html>
