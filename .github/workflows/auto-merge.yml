@@ -59,12 +59,15 @@ jobs:
 
   publicar:
     needs: verificar
-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.draft == false && (github.event.pull_request.author_association == 'OWNER' || github.event.pull_request.author_association == 'MEMBER' || github.event.pull_request.author_association == 'COLLABORATOR') }}
+    # branch no próprio repositório = quem abriu tem permissão de escrita (fork não entra)
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
       PR: ${{ github.event.pull_request.number }}
     steps:
+      - name: Contexto
+        run: echo "autor=${{ github.event.pull_request.author_association }} head=${{ github.event.pull_request.head.repo.full_name }}"
       - name: Merge
         run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
       - name: Publicar no GitHub Pages
