@@ -23,11 +23,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Arquivos protegidos, tamanho, segredos e HTML
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           set -e
-          git diff --name-only "$BASE"...HEAD > mudou.txt
+          # HEAD é o merge do PR no main atual; HEAD^1 é o main
+          git diff --name-only HEAD^1 HEAD > mudou.txt
           echo "Arquivos alterados:"; cat mudou.txt
           if grep -E '^(CNAME|conta\.js|entrar/|forms/|\.github/)' mudou.txt; then
             echo "::error::Mexe em login, domínio ou automação: precisa da aprovação do Gustavo."; exit 1
