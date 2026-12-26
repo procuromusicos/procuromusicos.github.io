@@ -2,7 +2,7 @@
 ;(()=>{
  'use strict'
  if(location.origin!=='https://procuromusicos.org'||window!==window.top||window.ContaPM)return
- const base='https://livecursor.agnos.com.br/escola/berklee-2026-09-26',privado=base+'/privado/'
+ const base='https://tesouro.agnos.com.br/escola/berklee-2026-09-26',privado=base+'/privado/'
  const prefixo='procuromusicos.org/identidade/v1/'
  const destino='/escola/transcri%C3%A7%C3%B5es/berklee_organ_final_2026_09_26/'
  const entrada=location.pathname==='/entrar/'||location.pathname==='/entrar/index.html'
