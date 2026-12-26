@@ -178,6 +178,121 @@ dialog .filehead{display:flex;min-height:36px;margin-right:46px;align-items:flex
 @media(min-width:821px) and (max-aspect-ratio:7/6){main{grid-template-columns:min(56.25dvh,calc(100vw - 390px)) minmax(0,1fr)}#console{padding:0 10px 0 45px}.modes button,.headtools button{font-size:12px;padding-inline:4px}#loop span,.by{display:none}.brand .identity{font-size:13px}.scoretools :is(select,button,a){padding-inline:4px}.filecard{font-size:11px}.brand{gap:2px}.editions span{display:none}.editions{grid-template-columns:1fr 1fr 1fr 1.22fr;gap:2px}.editions button{font-size:13px}}
 dialog .filehead h2{padding:0;margin:0;font-size:18px}dialog .filegrid{clear:both;margin-top:8px}
 @media(forced-colors:active){#scrub{appearance:auto}.transport{background:Canvas}.transport button{border:1px solid ButtonText}}
+/* As quatro versões permanecem legíveis quando a coluna de vídeo muda. */
+.editions{container:edicoes / inline-size;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;border:none;gap:6px}
+.editions button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:9px 10px 10px;gap:4px;white-space:normal;border:1px solid var(--line);border-radius:11px;text-align:left;background:var(--fill);line-height:1.24;min-height:0;transition:background .15s,color .15s}
+.editions button strong{display:flex;align-items:center;gap:0;font-size:15px;font-weight:650;white-space:pre}
+.editions button b{font:700 12px/21px 'Segoe UI',sans-serif;text-align:center;border-radius:6px;min-width:21px;margin-right:7px;background:var(--line);color:var(--fg)}
+.editions button small{font-size:12.5px;color:var(--soft);font-weight:400;text-wrap:balance}
+.editions button[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 7%,var(--bg));border-color:var(--ac);color:var(--ac)}
+.editions button[aria-pressed=true] b{background:var(--ac);color:var(--on)}
+.editions button:not(:disabled):hover{border-color:var(--ac)}
+#descricao{grid-column:1/-1;font-size:13px;line-height:1.35;text-wrap:pretty;color:var(--soft)}
+#historico .fuso{font-size:13px;margin:2px 0 12px}
+#historico .dia{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.07em;margin:0 0 6px;color:var(--soft)}
+#historico h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;padding-top:12px;border-top:1px solid var(--line);font-size:17px;color:var(--ac)}
+#historico time{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:.035em;text-align:right}
+#historico ul{margin-bottom:16px}
+@container edicoes (max-width:696px){
+ .editions button{padding:6px;gap:4px}.editions button strong{font-size:13.5px}.editions button strong span{display:none}
+ .editions button small{font-size:12px}#descricao{font-size:12.5px}
+}
+@container edicoes (max-width:465px){
+ .editions button{padding:5px 1px;align-items:center;text-align:center;gap:3px;border-radius:8px}
+ .editions button strong{font-size:12px}.editions button b{font-size:10.5px;min-width:15px;line-height:17px;border-radius:4px;margin-right:3px}
+ .editions button small{font-size:11px;line-height:1.16;max-width:13ch}#descricao{font-size:11.5px;line-height:1.25}
+}
+@container edicoes (max-width:378px){.editions button strong{font-size:11px;letter-spacing:-.32px}.editions button b{margin-right:2px;min-width:13px}.editions button small{font-size:10.5px}}
+@container edicoes (max-width:330px){.editions button strong{flex-direction:column;gap:1px;font-size:11px}.editions button b{min-width:20px}}
+@container edicoes (min-width:697px){.editions strong span{display:inline}}
+html[data-ajuste=compacto] #resources{display:none}
+html[data-ajuste=compacto] #getFiles{display:flex}
+html[data-ajuste=compacto] .meta,html[data-ajuste=compacto] .by{display:none}
+html[data-ajuste=compacto] #console{gap:4px}
+@media(max-height:850px){.editions{gap:5px}.editions button{padding-block:5px}.output{padding-block:5px}}
+@media(max-width:820px) and (orientation:portrait),(max-width:610px) and (min-height:475px){
+ .editions{gap:4px}.modes button{white-space:normal;line-height:1.1;padding:3px 1px;min-height:33px}.modes button:nth-child(2){font-size:12px}
+}
+@media(max-height:560px) and (orientation:landscape){#descricao{display:none}.editions button{padding-block:3px}.editions{gap:2px}#console{gap:4px}}
+@media(max-height:700px) and (orientation:portrait){#descricao{display:none}.editions button{gap:2px;padding-block:3px}}
+@media(max-width:395px){.editions{gap:3px}.modes button:nth-child(2){font-size:11px}}
+/* Presença, conversa e chamada particular. */
+#presence{position:relative;padding:3px 9px 3px 5px;gap:7px}
+#presence[aria-expanded=true]{border-color:var(--ac)}
+#avatars{display:flex;align-items:center;padding-left:6px}
+#avatars:empty{display:none}
+.perfil{--tam:34px;flex:none;display:inline-grid;place-items:center;width:var(--tam);height:var(--tam);border-radius:50%;color:white;background:var(--cor);font-size:calc(.55 * var(--tam));font-weight:700;line-height:1;overflow:hidden;isolation:isolate}
+.perfil img{width:100%;height:100%;object-fit:cover;grid-area:1/1;z-index:1}
+.perfil span{grid-area:1/1}
+#avatars .perfil{--tam:26px;margin-left:-6px;box-shadow:0 0 0 2px var(--bg)}
+#novas,.contador{display:inline-grid;place-items:center;font:700 11px/1 'Segoe UI',sans-serif;min-width:18px;height:18px;border-radius:18px;background:var(--ac);color:var(--on);padding:0 4px}
+#novas{position:absolute;top:-6px;right:-4px;box-shadow:0 0 0 2px var(--bg)}
+.flutuante{position:fixed;z-index:34;top:var(--pos-y,60px);right:var(--pos-x,15px);width:min(385px,calc(100vw - 20px));max-height:calc(100dvh - var(--pos-y,60px) - 14px);overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 65px #0006,0 3px 12px #0002;padding:16px;color:var(--fg);font-size:14px}
+.flutuante:focus{outline:none}
+.flutuante svg,#acoesAoVivo svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.flutuante p{font-size:13px;line-height:1.47;margin:9px 0}
+.flutuante p:empty{display:none}
+.flutuante h2{font-size:18px;line-height:1.25;font-weight:680}
+.flutuante small{color:var(--soft);font-size:12px;line-height:1.4}
+.linhaSala,.pessoa,.opcoesSala,.opcoesSala button,.rodapeSala,#chat,#acoesAoVivo,#acoesAoVivo button{display:flex;align-items:center;gap:8px}
+.linhaSala{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.miudo{padding:0;border-radius:50%;font-size:23px;height:31px;width:31px;line-height:1;background:var(--fill)}
+#fecharSala{margin-left:auto}
+.pessoa{width:100%;min-height:54px;text-align:left;padding:9px 4px;gap:10px;color:var(--fg);font-size:14px}
+.pessoa strong,.pessoa small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.identidade{flex:1;min-width:0;line-height:1.5}
+button.pessoa:hover{background:var(--fill)}
+.pessoa i{font:400 22px/1 'Segoe UI';color:var(--soft)}
+.pessoa .iconeSala{display:flex;gap:7px;color:var(--soft)}
+#privacidade{padding-top:12px;border-top:1px solid var(--line)}
+.opcoesSala{gap:6px}
+.opcoesSala button,.rodapeSala button{background:var(--fill);border:1px solid var(--line);padding:8px;border-radius:10px;font-size:13px;line-height:1.24}
+.opcoesSala button{min-height:40px;justify-content:center}
+#identify,.principais button,#microfone,#aceitar{flex:1}
+.principais button:first-child:enabled,#aceitar,#chat button{background:var(--ac);color:var(--on)}
+#aceitar:hover,#chat button:hover,.principais button:first-child:enabled:hover{filter:brightness(1.09)}
+.opcoesSala button.fim,#acoesAoVivo button.fim{background:color-mix(in srgb,#c2312e 16%,var(--bg))!important;border-color:#d35d55;color:var(--fg)!important}
+#somChamada{border-radius:12px;background:var(--fill);padding:8px 10px;margin:10px 0}
+#somChamada p{font-weight:600;color:var(--fg);margin-top:0}
+#somChamada small{display:block;margin-top:6px}
+#somChamada [aria-pressed=false],#atalhoMic[aria-pressed=false]{color:var(--ac)}
+#microfone[aria-pressed=false] svg,#atalhoMic[aria-pressed=false] svg{background:linear-gradient(45deg,transparent 45%,currentColor 46% 51%,transparent 52%)}
+#microfone[aria-pressed=true],#atalhoMic[aria-pressed=true]{background:#166844;color:#fff}
+#somChamada[data-falando=sim] p:before{content:'';display:inline-block;background:#53c596;width:8px;height:8px;border-radius:50%;margin-right:6px}
+#mensagens{display:flex;flex-direction:column;gap:6px;margin:12px 0 10px;max-height:min(35dvh,310px);min-height:60px;overflow-y:auto;overscroll-behavior:contain;border-block:1px solid var(--line);padding:12px 0}
+#mensagens:empty:before{content:'Comece uma conversa particular.';margin:auto;color:var(--soft);font-size:13px}
+#mensagens p{align-self:flex-start;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap;max-width:90%;padding:8px 10px;margin:0;border-radius:11px 11px 11px 1px;background:var(--fill);color:var(--fg);font-size:14px}
+#mensagens .minha{align-self:flex-end;background:color-mix(in srgb,var(--ac) 14%,var(--bg));border-radius:11px 11px 1px 11px}
+#mensagens time{display:block;text-align:right;color:var(--soft);font-size:10px;letter-spacing:.05em}
+#chat input{min-width:0;flex:1;color:var(--fg);background:var(--fill);border:1px solid var(--line);padding:8px 10px;font:400 16px/1.4 'Segoe UI',sans-serif;border-radius:10px}
+#chat button{border-radius:50%;display:grid;place-items:center;height:40px;width:40px;padding:0}
+.rodapeSala{justify-content:space-between;margin-top:9px}
+.rodapeSala button{background:none;font-size:12px;padding:4px 7px;color:var(--soft)}
+#presenceStatus{margin-bottom:0;color:var(--ac)}
+#pedido{z-index:35;top:12px;right:12px;border-color:var(--ac);max-height:calc(100dvh - 24px)}
+#acoesAoVivo{order:2;margin-inline:auto;grid-column:1/-1;gap:4px;justify-content:center;max-width:100%;border-radius:11px;background:var(--fill);padding:2px}
+#acoesAoVivo button{padding:4px 8px;min-height:30px;justify-content:center;min-width:30px;font-size:13px;color:var(--ac)}
+#acoesAoVivo #desligar{font-size:21px;line-height:1;color:var(--fg)}
+#comQuem{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:min(55vw,365px)}
+#console:has(#acoesAoVivo:not([hidden])) #descricao{display:none}
+.remotoAtivo{outline:2px solid var(--par,var(--ac))!important;outline-offset:2px!important}
+@media(max-width:575px){
+ .headtools{gap:3px}#avatars .perfil{--tam:23px}#presence{gap:5px;padding:3px 5px}.brand .identity{font-size:12.5px}.brand svg{width:20px}
+ #presence i{width:6px;height:6px}#presence #avatars .perfil:nth-child(n+3){display:none}
+ .flutuante{padding:12px}.flutuante:focus-within{max-height:calc(100dvh - var(--pos-y,50px) - 10px)}
+}
+@media(max-width:455px){#presence i{display:none}.brand svg{display:none}.headtools #rev{font-size:11px;padding-inline:5px}#presence{padding-inline:4px}#avatars .perfil{--tam:21px}.brand .identity{font-size:12px}}
+@media(max-width:362px){.headtools #theme{width:26px}#presence{font-size:11px}.brand .identity{font-size:11px}.brand small{font-size:10px}.headtools #rev{padding-inline:3px}#avatars .perfil{--tam:19px}}
+@media(max-width:332px){.brand .identity{display:none}.brand svg{display:inline-flex}}
+@media(max-height:520px){.flutuante{top:6px;max-height:calc(100dvh - 12px)}}
+@media(prefers-reduced-motion:reduce){.editions button{transition:none}}
+
+.linhaPessoa{display:flex;gap:3px;align-items:center}
+.linhaPessoa .pessoa{flex:1;min-width:10px}
+.linhaPessoa .rapido{display:grid;place-items:center;min-width:34px;min-height:36px;padding:5px;background:var(--fill);border:1px solid var(--line)}
+.linhaPessoa .rapido:first-of-type{color:var(--ac)}
+#acoesAoVivo{flex:0 0 auto;margin-block:0}
+@media(max-width:360px){.linhaPessoa .rapido{min-width:31px;padding:4px}.pessoa{gap:6px}.pessoa .perfil{--tam:29px}.opcoesSala button{font-size:12px}}
 </style>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -211,22 +326,26 @@ dialog .filehead h2{padding:0;margin:0;font-size:18px}dialog .filegrid{clear:bot
         <ellipse cx="16" cy="18.5" rx="2.7" ry="2.1"/>
       </svg><span class="identity"><strong>procuromusicos.org</strong><small>Berklee Organ Final</small></span></a>
 <div class="headtools">
-<button class="pill" data-panel="conectar" id="presence" aria-label="Cursores ao vivo"><i></i><span id="online">Ao vivo</span></button>
-<button class="pill" id="rev" data-panel="historico" title="Ver histórico de mudanças">v0.4.2</button>
+<button class="pill" id="presence" aria-controls="sala" aria-expanded="false" aria-haspopup="dialog" aria-label="Pessoas online" hidden><span id="avatars" aria-hidden="true"></span><i></i><span id="online">Ao vivo</span><b id="novas" hidden></b></button>
+<button class="pill" id="rev" data-panel="historico" title="Ver histórico de mudanças">v0.5.0</button>
 <button class="pill" id="theme" aria-label="Tema claro" title="Tema claro">☀</button>
 </div></header>
 <div class="intro"><p class="eyebrow">Órgão Hammond &nbsp; / &nbsp; Gospel</p><h1>Berklee Organ Final</h1>
 <p class="by">Dean Rogan &nbsp; · &nbsp; Sol♭ maior &nbsp; · &nbsp; <span id="meter">6/8</span> &nbsp; · &nbsp; 26 set 2026</p></div>
 <div class="editions" role="group" data-zone="edicao" aria-label="Versão da transcrição">
-<button data-edition="gustavo">Gustavo</button><button data-edition="alex-1" aria-label="Alex + Claude v1">Alex<span> + Claude</span> v1</button><button data-edition="alex" aria-label="Alex + Claude v2">Alex<span> + Claude</span> v2</button><button data-edition="combinada" aria-pressed="true">Combinada</button>
+<button data-edition="gustavo" aria-label="A · Gustavo" aria-describedby="resumoA"><strong><b>A</b> Gustavo</strong><small id="resumoA">6/8 · Falas e ornamentos</small></button>
+<button data-edition="alex-1" aria-label="B · Alex + Claude v1" aria-describedby="resumoB"><strong><b>B</b> Alex<span> + Claude</span> v1</strong><small id="resumoB">3/4 · Acordes em bloco</small></button>
+<button data-edition="alex" aria-label="C · Alex + Claude v2" aria-describedby="resumoC"><strong><b>C</b> Alex<span> + Claude</span> v2</strong><small id="resumoC">3/4 · Notas revisadas</small></button>
+<button data-edition="combinada" aria-label="D · Combinada" aria-describedby="resumoD" aria-pressed="true"><strong><b>D</b> Combinada</strong><small id="resumoD">6/8 · Síntese de A, B e C</small></button>
+<p id="descricao" aria-live="polite"></p>
 </div>
 <aside class="output" id="audioBox" data-zone="audio">
 <div class="line"><button id="sound" aria-expanded="true" aria-controls="speaker" title="Configurar a escuta"><svg><use href="#fone"/></svg> <span id="soundtitle">Saída de áudio</span> <span class="caret">⌃</span></button>
-<select id="tone" aria-label="Timbre da partitura" title="Timbre da partitura"><option value="hammond">Hammond</option><option value="musescore">MuseScore</option></select>
+<select id="tone" aria-label="Timbre da transcrição" title="Timbre da transcrição"><option value="hammond">Hammond</option><option value="musescore">MuseScore</option></select>
 <span id="source" hidden></span></div>
 <div id="speaker" role="group" aria-label="Como quer ouvir?">
-<div class="modes"><button data-mode="0">Original</button><button data-mode="1">Só partitura</button><button data-mode="2">Juntos</button><button data-mode="3" aria-pressed="true">Fones E/D</button></div>
-<p id="hint" aria-live="polite">Esquerdo · original &nbsp; Direito · partitura</p></div>
+<div class="modes"><button data-mode="0">Original</button><button data-mode="1">Só transcrição</button><button data-mode="2">Juntos</button><button data-mode="3" aria-pressed="true">Fones E/D</button></div>
+<p id="hint" aria-live="polite">Esquerdo · original &nbsp; Direito · transcrição</p></div>
 </aside>
 <div class="score" id="reader" data-zone="partitura">
 <div class="line scoretools">
@@ -255,27 +374,76 @@ dialog .filehead h2{padding:0;margin:0;font-size:18px}dialog .filegrid{clear:bot
 <section id="anexos" hidden>
 <article id="detalhes"><h2>Como ler e ouvir</h2>
 <p id="metrica"></p><p id="registro"></p>
-<p>Em <strong>Fones E/D</strong>, o original toca à esquerda e a edição selecionada à direita. Para comparar as transcrições sem o original, selecione <strong>Só partitura</strong> e alterne as versões. A posição no vídeo permanece a mesma.</p>
+<p>Em <strong>Fones E/D</strong>, o original toca à esquerda e a edição selecionada à direita. Para comparar as transcrições sem o original, selecione <strong>Só transcrição</strong> e alterne as versões. A posição no vídeo permanece a mesma.</p>
 <p>Todas as versões usam o mesmo timbre de <strong>Hammond</strong> e a mesma referência de volume. Os acentos vêm da gravação. Para ouvir a execução do editor, escolha <strong>MuseScore</strong>. Em Alex + Claude, <strong>v1</strong> e <strong>v2</strong> são a primeira entrega e a revisão. Em cada uma, o <strong>MP3 do Alex</strong> reproduz o áudio enviado. O arquivo original de 83 segundos termina antes do fim do vídeo.</p>
-<p>Na Combinada, o trecho aos 31 segundos traz um corte breve e a descida Mi♭, Ré♭, Si♭. A última nota do glissando é aproximada. Os pés ficam fora do quadro e as marcações (?) indicam dúvida.</p>
+<p><strong>D · Combinada</strong> conserva a contagem e as falas de A. A condução de acordes vem de B e C, com a revisão dos agudos de C. O trecho aos 31 segundos traz um corte breve e a descida Mi♭, Ré♭, Si♭. A última nota do glissando é aproximada. Os pés ficam fora do quadro e as marcações (?) indicam dúvida.</p>
 <p>Toque em uma nota na pauta para ir ao trecho. As teclas 1 a 4 trocam a escuta e a barra de espaço pausa ou toca. O PDF abre em outra aba. Baixe o MSCZ para editar no MuseScore.</p></article>
-<article id="historico"><h2>Histórico de versões</h2><h3>v0.4.2 · 25 de dezembro de 2026</h3><ul><li>A partitura abre em nova aba mesmo em navegadores sem leitor de PDF. Há ampliação, troca de página e download do PDF original.</li></ul><h3>v0.4.1 · 25 de dezembro de 2026</h3><ul><li>As falas curtas ficam centralizadas no instante em que entram. O primeiro “Good!” cai durante o Fm7♭5, antes do B♭7♭9, nas duas partituras de 6/8.</li></ul><h3>v0.4 · 25 de dezembro de 2026</h3><ul><li>Compare Gustavo, as revisões v1 e v2 de Alex + Claude e a Combinada no mesmo segundo. A versão e a escuta ficam no link.</li><li>A partitura do MuseScore abre com o vídeo. Toque na pauta para saltar de trecho ou use as setas para estudar outra linha.</li><li>Na Combinada, a retomada aos 31 segundos ganha uma nota de passagem, um respiro e o apoio das duas mãos. A revisão v2 ajuda a tirar um Dó extra e a recuperar dois Lá♭ agudos. A passagem em bloco tem doze cifras. O final traz o glissando nas teclas pretas.</li><li>As versões mostram a clave, a armadura e o compasso antes da entrada. Escolha o mesmo timbre de Hammond ou o som do MuseScore para as três versões. As duas revisões de Alex + Claude também oferecem os respectivos MP3 enviados pelo Alex.</li><li>Os quatro PDFs cabem em duas páginas. As edições em 6/8 distribuem as falas acima e abaixo do manual, em ordem de leitura. PDF e MSCZ têm prévias por edição. O PDF abre em outra aba e o vídeo pode ser baixado junto ao player.</li><li>A explicação da oitava fica em “Como ler e ouvir”. A marca de andamento e os nomes dos falantes saíram das pautas de 6/8.</li><li>A sala tem cursores ao vivo com apelidos anônimos e opção de sair.</li></ul><h3>v0.3 · 25 de dezembro de 2026</h3><ul><li>Vídeo fixo à esquerda na altura da tela, com controles na base e barra para arrastar.</li><li>Fones E/D como escuta inicial, modos de áudio no link, marca procuromusicos.org e imagem para compartilhamento.</li></ul><h3>v0.2 · 25 de dezembro de 2026</h3><ul><li>Primeira publicação na Escola. A contagem passa a 6/8, com duas pautas, cifras grandes, tema claro e escuro.</li><li>A escrita do manual acompanha a posição das teclas. A reprodução soa uma oitava abaixo.</li><li>Escuta separada, em conjunto ou com o original à esquerda e a transcrição à direita.</li></ul><h3>v0.1 · 25 de dezembro de 2026</h3><ul><li>Primeira edição local em 12/8. Transcrição dos 91 segundos, falas do professor, faixa sincronizada e comparação com o vídeo.</li></ul></article>
+<article id="historico"><h2>Histórico de versões</h2><p class="fuso">Horário de Brasília</p><h3 class="dia">25/12/2026</h3><h4><span>v0.5.0</span><time title="Commit da página · 25/12/2026 23:09:01" datetime="2026-12-25T23:09:01-03:00">23:09:01</time></h4><ul><li>Clique nos avatares de quem está online para ouvir juntos, conversar por texto ou fazer uma chamada de voz.</li><li>Ao aceitar a escuta em dupla, os dois podem trocar de versão, timbre e modo de áudio, tocar, pausar, escolher um trecho e repetir o compasso.</li><li>As quatro transcrições ganharam letras de A a D e descrições. “Só transcrição” toca a versão escolhida sem o som da sala.</li><li>O histórico mostra o horário de Brasília à direita de cada versão.</li></ul><h4><span>v0.4.2</span><time title="Commit da página · 25/12/2026 22:36:17" datetime="2026-12-25T22:36:17-03:00">22:36:17</time></h4><ul><li>A partitura abre em nova aba mesmo em navegadores sem leitor de PDF. Há ampliação, troca de página e download do PDF original.</li></ul><h4><span>v0.4.1</span><time title="Commit da página · 25/12/2026 22:31:20" datetime="2026-12-25T22:31:20-03:00">22:31:20</time></h4><ul><li>As falas curtas ficam centralizadas no instante em que entram. O primeiro “Good!” cai durante o Fm7♭5, antes do B♭7♭9, nas duas partituras de 6/8.</li></ul><h4><span>v0.4</span><time title="Commit da página · 25/12/2026 22:27:19" datetime="2026-12-25T22:27:19-03:00">22:27:19</time></h4><ul><li>Compare Gustavo, as revisões v1 e v2 de Alex + Claude e a Combinada no mesmo segundo. A versão e a escuta ficam no link.</li><li>A partitura do MuseScore abre com o vídeo. Toque na pauta para saltar de trecho ou use as setas para estudar outra linha.</li><li>Na Combinada, a retomada aos 31 segundos ganha uma nota de passagem, um respiro e o apoio das duas mãos. A revisão v2 ajuda a tirar um Dó extra e a recuperar dois Lá♭ agudos. A passagem em bloco tem doze cifras. O final traz o glissando nas teclas pretas.</li><li>As versões mostram a clave, a armadura e o compasso antes da entrada. Escolha o mesmo timbre de Hammond ou o som do MuseScore para as quatro versões. As duas revisões de Alex + Claude também oferecem os respectivos MP3 enviados pelo Alex.</li><li>Os quatro PDFs cabem em duas páginas. As edições em 6/8 distribuem as falas acima e abaixo do manual, em ordem de leitura. PDF e MSCZ têm prévias por edição. O PDF abre em outra aba e o vídeo pode ser baixado junto ao player.</li><li>A explicação da oitava fica em “Como ler e ouvir”. A marca de andamento e os nomes dos falantes saíram das pautas de 6/8.</li><li>A sala tem cursores ao vivo com apelidos anônimos e opção de sair.</li></ul><h4><span>v0.3</span><time title="Commit da página · 25/12/2026 21:34:11" datetime="2026-12-25T21:34:11-03:00">21:34:11</time></h4><ul><li>Vídeo fixo à esquerda na altura da tela, com controles na base e barra para arrastar.</li><li>Fones E/D como escuta inicial, modos de áudio no link, marca procuromusicos.org e imagem para compartilhamento.</li></ul><h4><span>v0.2</span><time title="Commit da página · 25/12/2026 21:10:22" datetime="2026-12-25T21:10:22-03:00">21:10:22</time></h4><ul><li>Primeira publicação na Escola. A contagem passa a 6/8, com duas pautas, cifras grandes, tema claro e escuro.</li><li>A escrita do manual acompanha a posição das teclas. A reprodução soa uma oitava abaixo.</li><li>Escuta separada, em conjunto ou com o original à esquerda e a transcrição à direita.</li></ul><h4><span>v0.1</span><time title="Validação local · 25/12/2026 20:46:04" datetime="2026-12-25T20:46:04-03:00">20:46:04</time></h4><ul><li>Primeira edição local em 12/8. Transcrição dos 91 segundos, falas do professor, faixa sincronizada e comparação com o vídeo.</li></ul></article>
 <article id="ampliar"><h2 id="zoomtitle">Partitura do MuseScore</h2><p class="line"><span id="scrollhelp">Toque num compasso para ouvi-lo.</span><a data-file="mscz" download>Baixar MSCZ <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#seta"></use></svg></a></p><div id="scorefull"></div></article>
-<article id="conectar"><h2>Cursores ao vivo</h2><p id="who"></p>
-<p>Quem abre esta página pode ver seu ponteiro sob um apelido anônimo. Só a posição do ponteiro é compartilhada. Ela desaparece ao sair ou ficar inativo.</p>
-<p>Você pode desligar o compartilhamento ou entrar com sua conta Agnos para mostrar seu primeiro nome durante esta visita.</p>
-<div class="group"><button id="hideCursor">Desligar cursores</button><button id="identify">Entrar e mostrar nome</button></div><p id="presenceStatus" role="status"></p></article>
+
 </section>
 <dialog id="sheet" aria-label="Recursos da transcrição"><button id="close" aria-label="Fechar">×</button></dialog>
+<svg style="position:absolute;height:0;width:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="dupla" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4"/></symbol>
+ <symbol id="tel" viewBox="0 0 24 24"><path d="M6 3H4a2 2 0 0 0-2 2c.5 9 8 16.5 17 17a2 2 0 0 0 2-2v-4l-5-2-2.3 2.3a14 14 0 0 1-6-6L10 8 8 3Z"/></symbol>
+ <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></symbol>
+ <symbol id="conversa" viewBox="0 0 24 24"><path d="M3 20V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7Z M7 8h10M7 13h7"/></symbol>
+ <symbol id="enviar" viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8Zm0 0L11 13"/></symbol>
+</svg>
+<section id="sala" class="flutuante" role="dialog" aria-labelledby="tituloSala" hidden>
+ <div class="linhaSala"><button type="button" id="voltarSala" class="miudo" aria-label="Pessoas online" hidden>‹</button><h2 id="tituloSala">Pessoas online</h2><button id="fecharSala" class="miudo" aria-label="Minimizar sala">×</button></div>
+ <div id="listaSala">
+  <div id="pessoas"></div>
+  <p id="vazio">Aguardando outra pessoa abrir esta página.</p>
+  <p id="privacidade">Todos aqui veem os cursores. Escolha uma pessoa para conversar ou ouvir a mesma versão. A voz só entra com convite e microfone autorizado.</p>
+  <div class="opcoesSala"><button id="identify" title="Mostrar seu primeiro nome e a foto disponível nesta aba">Mostrar meu perfil Agnos</button><button id="hideCursor">Sair da sala</button></div>
+ </div>
+ <div id="dueto" hidden>
+  <div id="par"></div>
+  <div class="opcoesSala principais">
+   <button id="acompanhar"><svg><use href="#dupla"/></svg><span>Ouvir juntos</span></button>
+   <button id="ligar"><svg><use href="#tel"/></svg><span>Ligar</span></button>
+  </div>
+  <div id="somChamada" hidden>
+   <p id="vozEstado" role="status"></p>
+   <div class="opcoesSala"><button id="microfone" aria-pressed="false"><svg><use href="#mic"/></svg><span>Ativar meu microfone</span></button><button id="ouvirVoz" aria-pressed="true">Silenciar voz</button></div>
+   <small>Use fones para evitar eco. Só a voz passa pela chamada.</small>
+  </div>
+  <p id="estadoPlayer"></p>
+  <div id="mensagens" role="log" aria-label="Conversa particular" aria-live="polite" tabindex="0"></div>
+  <form id="chat" autocomplete="off">
+   <input id="escrever" aria-label="Mensagem particular" placeholder="Escreva uma mensagem" maxlength="600" autocomplete="off" required>
+   <button aria-label="Enviar mensagem" type="submit"><svg><use href="#enviar"/></svg></button>
+  </form>
+  <div class="rodapeSala"><small>Só entre vocês, enquanto estiverem aqui.</small><button id="ignorar">Ignorar</button></div>
+ </div>
+ <p id="presenceStatus" role="status"></p>
+</section>
+<section id="pedido" class="flutuante" aria-labelledby="assunto" role="alertdialog" hidden>
+ <h2 id="assunto">Convite</h2><p id="explicar"></p>
+ <div class="opcoesSala"><button id="recusar">Recusar</button><button id="aceitar">Aceitar</button></div>
+</section>
+<div id="acoesAoVivo" hidden>
+ <button id="painelAtivo" aria-controls="sala"><svg><use href="#dupla"/></svg><span id="comQuem"></span></button>
+ <button id="atalhoMic" aria-label="Ativar meu microfone" title="Ativar meu microfone" aria-pressed="false" hidden><svg><use href="#mic"/></svg></button>
+ <button id="desligar" aria-label="Encerrar a sessão em dupla" title="Encerrar a sessão em dupla">×</button>
+</div>
 <div id="pointers" aria-hidden="true"></div><div id="notice" role="status" hidden></div>
-<script id="config" type="application/json">{"edicoes":{"gustavo":{"sistemas":[{"img":"pauta-01.png","pagina":1,"primeiro":0,"ultimo":3,"altura":346,"largura":1591},{"img":"pauta-02.png","pagina":1,"primeiro":4,"ultimo":6,"altura":361,"largura":1591},{"img":"pauta-03.png","pagina":1,"primeiro":7,"ultimo":9,"altura":360,"largura":1591},{"img":"pauta-04.png","pagina":1,"primeiro":10,"ultimo":11,"altura":324,"largura":1591},{"img":"pauta-05.png","pagina":1,"primeiro":12,"ultimo":13,"altura":376,"largura":1591},{"img":"pauta-06.png","pagina":2,"primeiro":14,"ultimo":16,"altura":396,"largura":1591},{"img":"pauta-07.png","pagina":2,"primeiro":17,"ultimo":18,"altura":380,"largura":1591},{"img":"pauta-08.png","pagina":2,"primeiro":19,"ultimo":21,"altura":371,"largura":1591},{"img":"pauta-09.png","pagina":2,"primeiro":22,"ultimo":25,"altura":379,"largura":1591},{"img":"pauta-10.png","pagina":2,"primeiro":26,"ultimo":29,"altura":351,"largura":1591}],"barras":[0.0,3.54,6.9,10.02,13.1,16.22,19.34,22.486,25.42,28.46,31.52,34.54,37.6,40.54,43.62,46.64,49.68,52.82,55.84,58.92,61.88,65.026,68.02,71.18,74.26,77.26,80.3,83.36,86.4,88.877,91.354],"cursor":[[[0.0,0.17752],[1.659,0.22529],[1.78,0.22879],[2.98,0.26375],[3.54,0.2814]],[[3.54,0.29072],[5.3,0.34199],[5.367,0.3649],[5.433,0.38144],[5.833,0.41273],[5.967,0.4366],[6.367,0.4679],[6.9,0.50391]],[[6.9,0.51766],[7.034,0.53924],[7.437,0.55588],[8.107,0.58362],[8.51,0.61612],[8.636,0.63728],[9.013,0.66857],[9.139,0.69818],[9.517,0.72948],[10.02,0.76549]],[[10.02,0.77481],[10.54,0.80948],[10.709,0.81669],[11.58,0.85386],[11.707,0.87502],[12.087,0.89504],[12.467,0.91507],[12.593,0.93624],[13.1,0.97225]],[[13.1,0.1286],[13.615,0.17215],[14.129,0.20003],[14.644,0.2436],[15.169,0.28715],[15.695,0.33071],[15.957,0.36474],[16.023,0.38552],[16.22,0.41758]],[[16.22,0.43833],[16.747,0.48189],[17.273,0.52545],[17.8,0.56901],[18.313,0.61257],[18.827,0.64044],[19.34,0.68535]],[[19.34,0.70361],[19.853,0.74717],[20.367,0.77504],[20.431,0.79582],[20.495,0.81659],[20.88,0.85591],[21.415,0.89946],[21.951,0.92734],[22.486,0.97225]],[[22.486,0.13416],[22.965,0.17021],[23.444,0.20626],[23.624,0.23168],[23.743,0.25369],[23.923,0.27911],[24.422,0.31516],[24.921,0.35121],[24.983,0.3684],[25.358,0.40094],[25.42,0.42316]],[[25.42,0.44142],[25.547,0.46343],[25.927,0.49596],[26.433,0.53202],[26.94,0.56806],[27.003,0.58526],[27.447,0.60955],[27.763,0.62691],[27.953,0.65233],[28.0,0.65563],[28.46,0.68973]],[[28.46,0.71048],[28.96,0.74653],[29.96,0.79267],[30.48,0.82873],[30.74,0.84675],[31.0,0.86478],[31.065,0.88602],[31.325,0.91419],[31.39,0.94695],[31.52,0.97225]],[[31.52,0.1286],[32.02,0.20277],[33.02,0.29771],[33.147,0.34298],[33.527,0.37858],[34.033,0.42605],[34.16,0.44459],[34.54,0.51288]],[[34.54,0.52469],[35.047,0.59886],[35.553,0.64633],[36.06,0.7205],[36.573,0.79467],[36.702,0.83994],[37.472,0.92563],[37.6,0.97225]],[[37.6,0.12625],[37.727,0.16476],[38.107,0.22171],[38.613,0.28481],[39.12,0.34791],[39.593,0.411],[39.83,0.4603],[40.067,0.5096],[40.54,0.57405]],[[40.54,0.59231],[41.036,0.65541],[41.531,0.7185],[41.68,0.73743],[42.027,0.7816],[42.558,0.84471],[43.089,0.9078],[43.62,0.97225]],[[43.62,0.1286],[44.107,0.16476],[44.593,0.20091],[45.08,0.23707],[45.145,0.26726],[45.21,0.2845],[45.6,0.31714],[46.12,0.35329],[46.64,0.39079]],[[46.64,0.4026],[46.702,0.42198],[46.763,0.43922],[47.133,0.47186],[47.38,0.48993],[47.627,0.50801],[47.873,0.54074],[48.12,0.56899],[48.185,0.58623],[48.315,0.6083],[48.575,0.63654],[48.64,0.65378],[49.16,0.68994],[49.68,0.72744]],[[49.68,0.73999],[50.44,0.78176],[51.2,0.82432],[51.74,0.86048],[52.28,0.89663],[52.55,0.92488],[52.685,0.94695],[52.82,0.97225]],[[52.82,0.12549],[52.94,0.17038],[53.3,0.21286],[53.66,0.26801],[53.78,0.3129],[54.26,0.38644],[54.787,0.45997],[55.313,0.5335],[55.84,0.60839]],[[55.84,0.62665],[56.333,0.70019],[56.827,0.74725],[57.073,0.80471],[57.32,0.86215],[58.311,0.92952],[58.92,0.97225]],[[58.92,0.12625],[59.893,0.17966],[60.137,0.21227],[60.38,0.24487],[61.38,0.29829],[61.63,0.33089],[61.88,0.36484]],[[61.88,0.3831],[62.4,0.42484],[62.92,0.45154],[63.18,0.48414],[63.44,0.51675],[63.969,0.55872],[64.497,0.60045],[65.026,0.64353]],[[65.026,0.66179],[65.502,0.70352],[65.74,0.73612],[65.859,0.7616],[66.097,0.7942],[66.216,0.81967],[66.454,0.85228],[67.498,0.90569],[67.759,0.9383],[68.02,0.97225]],[[68.02,0.1286],[68.564,0.15998],[69.108,0.18416],[69.38,0.20869],[69.516,0.24144],[69.652,0.28008],[70.161,0.31146],[71.18,0.35299]],[[71.18,0.37125],[71.707,0.40264],[72.76,0.44281],[72.885,0.46974],[73.26,0.49993],[74.26,0.54146]],[[74.26,0.55971],[75.287,0.5999],[75.8,0.63598],[76.53,0.67224],[77.26,0.70985]],[[77.26,0.71917],[77.787,0.75055],[78.05,0.76625],[78.313,0.78195],[78.577,0.79764],[78.84,0.82216],[78.962,0.84132],[79.327,0.86965],[79.448,0.89353],[79.813,0.92186],[80.057,0.94638],[80.3,0.97225]],[[80.3,0.12743],[80.428,0.15835],[81.327,0.21509],[81.455,0.23487],[81.583,0.26579],[81.739,0.28986],[81.84,0.30536],[82.093,0.34493],[82.347,0.38451],[82.6,0.42408],[83.33,0.48033],[83.36,0.48395]],[[83.36,0.49326],[84.76,0.56225],[84.88,0.56817],[86.28,0.63715],[86.4,0.64443]],[[86.4,0.65375],[86.95,0.68704],[87.639,0.72866],[88.07,0.75477],[88.877,0.80491]],[[88.877,0.81422],[89.591,0.8574],[90.116,0.88913],[91.354,0.97225]]],"paginas":2,"paginasPdf":2,"pasta":"gustavo/","nome":"Gustavo","metrica":"6/8","pdf":"gustavo/pdf.jpg","mscz":"gustavo/mscz.jpg","capa":"gustavo/capa.jpg","ficheiros":{"pdf":"gustavo/partitura.pdf","mscz":"gustavo/partitura.mscz","mid":"gustavo/partitura.mid","musicxml":"gustavo/partitura.musicxml","leitura":"gustavo/leitura.html","video":"gustavo/video-anotado.mp4"},"tamanhos":{"pdf":"95 kB","mscz":"94 kB"},"timbres":{"hammond":{"nome":"Hammond","faixa":"gustavo/comparacao.mp3","solo":"gustavo/hammond.mp3"},"musescore":{"nome":"MuseScore","faixa":"gustavo/comparacao-ms.mp3","solo":"gustavo/musescore.mp3"}}},"alex-1":{"sistemas":[{"img":"pauta-01.png","pagina":1,"primeiro":0,"ultimo":4,"altura":405,"largura":1591},{"img":"pauta-02.png","pagina":1,"primeiro":5,"ultimo":9,"altura":361,"largura":1591},{"img":"pauta-03.png","pagina":1,"primeiro":10,"ultimo":14,"altura":384,"largura":1591},{"img":"pauta-04.png","pagina":1,"primeiro":15,"ultimo":19,"altura":398,"largura":1591},{"img":"pauta-05.png","pagina":1,"primeiro":20,"ultimo":24,"altura":384,"largura":1591},{"img":"pauta-06.png","pagina":2,"primeiro":25,"ultimo":29,"altura":439,"largura":1591},{"img":"pauta-07.png","pagina":2,"primeiro":30,"ultimo":34,"altura":402,"largura":1591},{"img":"pauta-08.png","pagina":2,"primeiro":35,"ultimo":39,"altura":393,"largura":1591},{"img":"pauta-09.png","pagina":2,"primeiro":40,"ultimo":44,"altura":420,"largura":1591},{"img":"pauta-10.png","pagina":2,"primeiro":45,"ultimo":49,"altura":386,"largura":1591}],"barras":[5.35,6.92999,8.44999,10.02999,11.59999,13.13999,14.71999,16.31998,17.85998,19.39998,20.94998,22.48998,23.98998,25.49998,26.94998,28.42998,29.96998,31.52998,33.06997,34.55997,36.09997,37.64997,39.14997,40.61997,42.11997,43.59997,45.14996,46.69996,48.19996,49.66996,51.24996,52.79995,54.29995,55.82995,57.32995,58.96995,60.41995,61.89995,63.46995,64.96995,66.44995,67.99995,69.64995,71.19995,72.74994,74.31994,75.79994,77.29994,78.89994,80.39994,81.99994],"cursor":[[[5.35,0.21974],[5.877,0.26008],[6.0527,0.28129],[6.404,0.31311],[6.92999,0.35477]],[[6.93,0.3908],[7.4367,0.43114],[7.9433,0.47148],[8.44999,0.51314]],[[8.45,0.53947],[8.977,0.57981],[9.504,0.62015],[9.767,0.64704],[10.02999,0.67526]],[[10.03,0.68446],[10.5533,0.72479],[11.0767,0.76513],[11.59999,0.80679]],[[11.6,0.83312],[12.1137,0.87346],[12.6263,0.9138],[13.13999,0.95547]],[[13.14,0.163],[13.6667,0.20962],[14.1933,0.25624],[14.5444,0.29301],[14.71999,0.31886]],[[14.72,0.32804],[14.9863,0.35913],[15.2537,0.3902],[15.7863,0.43682],[16.31998,0.48477]],[[16.32,0.49641],[16.8333,0.54303],[17.3467,0.58965],[17.85998,0.63759]],[[17.86,0.64924],[18.3737,0.69586],[18.8863,0.74247],[19.39998,0.79042]],[[19.4,0.79961],[19.9166,0.84623],[20.4333,0.89285],[20.6055,0.91736],[20.94998,0.95547]],[[20.95,0.16886],[21.4626,0.21305],[21.9763,0.25724],[22.48998,0.30276]],[[22.49,0.31535],[22.99,0.35954],[23.49,0.40373],[23.6566,0.42696],[23.8233,0.45021],[23.98998,0.47478]],[[23.99,0.50111],[24.4927,0.54529],[24.9963,0.58949],[25.49998,0.63501]],[[25.5,0.66134],[25.9836,0.70553],[26.4673,0.74971],[26.94998,0.79524]],[[26.95,0.82157],[27.4433,0.86576],[27.9366,0.90995],[28.42998,0.95547]],[[28.43,0.14952],[28.9436,0.19208],[29.4573,0.23465],[29.96998,0.27853]],[[29.97,0.30945],[30.49,0.3532],[30.7505,0.37448],[31.01,0.40285],[31.52998,0.44674]],[[31.53,0.45593],[31.8724,0.4895],[32.0436,0.52804],[32.2149,0.55042],[32.5563,0.584],[33.06997,0.62788]],[[33.07,0.66772],[33.5666,0.71028],[34.0633,0.75283],[34.55997,0.79672]],[[34.56,0.82646],[35.0736,0.86902],[35.5863,0.91158],[36.09997,0.95547]],[[36.1,0.1483],[36.6166,0.19785],[37.1333,0.24739],[37.64997,0.29826]],[[37.65,0.32145],[38.1503,0.37099],[38.6496,0.42054],[39.14997,0.47142]],[[39.15,0.4838],[39.64,0.53335],[40.13,0.58289],[40.61997,0.63376]],[[40.62,0.64295],[41.1193,0.6925],[41.6196,0.74204],[42.11997,0.79291]],[[42.12,0.8055],[42.6133,0.85505],[43.1066,0.90459],[43.59997,0.95547]],[[43.6,0.14044],[43.9436,0.17413],[44.116,0.1966],[44.633,0.23931],[44.892,0.26779],[45.14996,0.29759]],[[45.15,0.32774],[45.667,0.37404],[45.925,0.3954],[46.184,0.42388],[46.69996,0.46791]],[[46.7,0.49291],[47.2,0.53562],[47.4504,0.55697],[47.7,0.58545],[47.8666,0.60792],[48.0333,0.63037],[48.19996,0.65639]],[[48.2,0.68654],[48.6903,0.72967],[49.1806,0.77238],[49.66996,0.81642]],[[49.67,0.82881],[50.4605,0.88295],[50.7233,0.91143],[51.24996,0.95547]],[[51.25,0.15402],[51.767,0.19289],[51.9393,0.21333],[52.283,0.24399],[52.542,0.26343],[52.79995,0.29067]],[[52.8,0.31566],[53.3,0.35962],[53.8,0.41926],[54.29995,0.45945]],[[54.3,0.50313],[54.8103,0.56338],[55.3196,0.62219],[55.82995,0.66238]],[[55.83,0.69841],[56.33,0.74912],[56.83,0.77827],[57.0795,0.80418],[57.32995,0.83142]],[[57.33,0.84401],[58.4229,0.90231],[58.697,0.92823],[58.96995,0.95547]],[[58.97,0.14958],[59.9366,0.21927],[60.1778,0.25025],[60.41995,0.28256]],[[60.42,0.31858],[61.4063,0.38829],[61.6536,0.41926],[61.89995,0.45156]],[[61.9,0.46075],[62.9466,0.53045],[63.2078,0.56143],[63.46995,0.59374]],[[63.4699,0.60632],[63.9693,0.65693],[64.4696,0.70339],[64.96995,0.77096]],[[64.9699,0.78016],[65.4636,0.82662],[65.7099,0.84985],[65.9573,0.88083],[66.1218,0.90527],[66.2864,0.92971],[66.44995,0.95547]],[[66.4499,0.15091],[67.4833,0.22483],[67.99995,0.27543]],[[67.9999,0.30042],[69.1007,0.37434],[69.64995,0.42494]],[[69.6499,0.44994],[70.6833,0.52385],[70.9411,0.5567],[71.19995,0.59088]],[[71.1999,0.63072],[71.7169,0.67999],[72.2329,0.71696],[72.4919,0.7498],[72.74994,0.78398]],[[72.7499,0.81452],[73.7966,0.88843],[74.0578,0.92129],[74.31994,0.95547]],[[74.3199,0.14044],[75.79994,0.2505]],[[75.7999,0.26902],[76.0504,0.30714],[76.2999,0.34526],[76.5495,0.38337],[77.29994,0.45719]],[[77.2999,0.46638],[78.0999,0.5393],[78.89994,0.61311]],[[78.8999,0.63945],[79.3999,0.69663],[79.8999,0.75381],[80.39994,0.81231]],[[80.3999,0.83864],[81.99994,0.95547]]],"paginas":2,"paginasPdf":2,"pasta":"alex-1/","nome":"Alex + Claude v1","metrica":"3/4","pdf":"alex-1/pdf.jpg","mscz":"alex-1/mscz.jpg","capa":"alex-1/capa.jpg","ficheiros":{"pdf":"alex-1/partitura.pdf","mscz":"alex-1/partitura.mscz","mid":"alex-1/partitura.mid","musicxml":"alex-1/partitura.musicxml","leitura":"alex-1/leitura.html","video":"alex-1/video-anotado.mp4"},"tamanhos":{"pdf":"402 kB","mscz":"54 kB"},"timbres":{"hammond":{"nome":"Hammond","faixa":"alex-1/comparacao.mp3","solo":"alex-1/hammond.mp3"},"musescore":{"nome":"MuseScore","faixa":"alex-1/comparacao-ms.mp3","solo":"alex-1/musescore.mp3"},"enviado":{"nome":"MP3 do Alex","faixa":"alex-1/comparacao-enviada.mp3","solo":"alex-1/alex.mp3"}}},"alex":{"sistemas":[{"img":"pauta-01.png","pagina":1,"primeiro":0,"ultimo":4,"altura":405,"largura":1591},{"img":"pauta-02.png","pagina":1,"primeiro":5,"ultimo":9,"altura":360,"largura":1591},{"img":"pauta-03.png","pagina":1,"primeiro":10,"ultimo":14,"altura":382,"largura":1591},{"img":"pauta-04.png","pagina":1,"primeiro":15,"ultimo":19,"altura":404,"largura":1591},{"img":"pauta-05.png","pagina":1,"primeiro":20,"ultimo":24,"altura":373,"largura":1591},{"img":"pauta-06.png","pagina":2,"primeiro":25,"ultimo":29,"altura":434,"largura":1591},{"img":"pauta-07.png","pagina":2,"primeiro":30,"ultimo":34,"altura":398,"largura":1591},{"img":"pauta-08.png","pagina":2,"primeiro":35,"ultimo":39,"altura":385,"largura":1591},{"img":"pauta-09.png","pagina":2,"primeiro":40,"ultimo":44,"altura":420,"largura":1591},{"img":"pauta-10.png","pagina":2,"primeiro":45,"ultimo":49,"altura":387,"largura":1591}],"barras":[5.35,6.92999,8.44999,10.02999,11.59999,13.13999,14.71999,16.31998,17.85998,19.39998,20.94998,22.48998,23.98998,25.49998,26.94998,28.42998,29.96998,31.52998,33.06997,34.55997,36.09997,37.64997,39.14997,40.61997,42.11997,43.59997,45.14996,46.69996,48.19996,49.66996,51.24996,52.79995,54.29995,55.82995,57.32995,58.96995,60.41995,61.89995,63.46995,64.96995,66.44995,67.99995,69.64995,71.19995,72.74994,74.31994,75.79994,77.29994,78.89994,80.39994,81.99994],"cursor":[[[5.35,0.21974],[5.877,0.2609],[6.404,0.30207],[6.92999,0.34456]],[[6.93,0.38059],[7.4367,0.42176],[7.9433,0.46292],[8.44999,0.50541]],[[8.45,0.53175],[8.977,0.57292],[9.504,0.61407],[9.767,0.64152],[10.02999,0.67029]],[[10.03,0.67948],[10.5533,0.72065],[11.0767,0.76182],[11.59999,0.80431]],[[11.6,0.83064],[12.1137,0.87181],[12.6263,0.91298],[13.13999,0.95547]],[[13.14,0.15536],[13.6667,0.20246],[14.1933,0.24955],[14.5444,0.2867],[14.71999,0.3128]],[[14.72,0.32199],[14.9863,0.35339],[15.2537,0.38478],[15.7863,0.43188],[16.31998,0.48031]],[[16.32,0.49196],[16.8333,0.53905],[17.3467,0.58615],[17.85998,0.63457]],[[17.86,0.64622],[18.3737,0.69331],[18.8863,0.74042],[19.39998,0.78884]],[[19.4,0.79803],[19.9166,0.84512],[20.4333,0.89221],[20.6055,0.91699],[20.94998,0.95547]],[[20.95,0.15841],[21.4626,0.20227],[21.9763,0.24613],[22.48998,0.29133]],[[22.49,0.30392],[22.99,0.34779],[23.49,0.39165],[23.6566,0.41472],[23.8233,0.43779],[23.98998,0.46219]],[[23.99,0.47478],[24.4927,0.51864],[24.9963,0.56251],[25.2486,0.59176],[25.49998,0.62233]],[[25.5,0.64866],[25.9836,0.69253],[26.4673,0.73639],[26.94998,0.78159]],[[26.95,0.80792],[27.4433,0.85178],[27.9366,0.89565],[28.1838,0.9249],[28.42998,0.95547]],[[28.43,0.14952],[28.9436,0.19317],[29.4573,0.23683],[29.96998,0.2818]],[[29.97,0.31272],[30.49,0.35647],[30.7505,0.3783],[31.01,0.4074],[31.52998,0.45238]],[[31.53,0.46157],[31.8724,0.496],[32.0436,0.51896],[32.2149,0.54192],[32.5563,0.57635],[33.06997,0.62133]],[[33.07,0.66116],[33.5666,0.70482],[34.0633,0.74847],[34.55997,0.79344]],[[34.56,0.82318],[35.0736,0.86683],[35.5863,0.91048],[36.09997,0.95547]],[[36.1,0.1483],[36.6166,0.19665],[37.1333,0.245],[37.64997,0.29468]],[[37.65,0.31787],[38.1503,0.36622],[38.6496,0.41457],[39.14997,0.46425]],[[39.15,0.47663],[39.64,0.52498],[40.13,0.57433],[40.61997,0.62401]],[[40.62,0.63321],[41.1193,0.68156],[41.6196,0.7299],[42.11997,0.77958]],[[42.12,0.79217],[42.6133,0.84052],[43.1066,0.88967],[43.3528,0.9219],[43.59997,0.95547]],[[43.6,0.14044],[43.9436,0.17471],[44.116,0.19754],[44.633,0.24097],[44.892,0.26992],[45.14996,0.3002]],[[45.15,0.3252],[45.667,0.37151],[45.925,0.39322],[46.184,0.42217],[46.69996,0.46693]],[[46.7,0.49192],[47.2,0.53535],[47.4504,0.55706],[47.7,0.58601],[47.8666,0.60885],[48.0333,0.6317],[48.19996,0.65771]],[[48.2,0.68271],[48.6903,0.72613],[49.1806,0.76956],[49.66996,0.81432]],[[49.67,0.8267],[50.4605,0.88176],[50.7233,0.91071],[51.24996,0.95547]],[[51.25,0.15402],[51.767,0.19259],[51.9393,0.21286],[52.283,0.24329],[52.542,0.26257],[52.79995,0.28961]],[[52.8,0.3146],[53.3,0.35856],[53.8,0.41819],[54.0495,0.4439],[54.29995,0.47094]],[[54.3,0.51462],[54.8103,0.57488],[55.3196,0.63368],[55.82995,0.67357]],[[55.83,0.6999],[56.33,0.75061],[56.83,0.77953],[57.0795,0.80524],[57.32995,0.83228]],[[57.33,0.84487],[58.4229,0.90272],[58.697,0.92843],[58.96995,0.95547]],[[58.97,0.14958],[59.9366,0.22065],[60.1778,0.25223],[60.41995,0.28514]],[[60.42,0.30908],[61.4063,0.38015],[61.6536,0.41173],[61.89995,0.44465]],[[61.9,0.45384],[62.9466,0.5249],[63.2078,0.55649],[63.46995,0.5894]],[[63.4699,0.602],[63.9693,0.6526],[64.4696,0.69997],[64.96995,0.76755]],[[64.9699,0.77674],[65.4636,0.82412],[65.7099,0.8478],[65.9573,0.87939],[66.1218,0.90431],[66.2864,0.92922],[66.44995,0.95547]],[[66.4499,0.14163],[67.4833,0.21889],[67.99995,0.27172]],[[67.9999,0.29672],[69.1007,0.37397],[69.64995,0.42681]],[[69.6499,0.4518],[70.6833,0.52906],[70.9411,0.56339],[71.19995,0.59905]],[[71.1999,0.63888],[71.7169,0.69039],[72.2329,0.72902],[72.4919,0.76336],[72.74994,0.79902]],[[72.7499,0.80821],[73.7966,0.88547],[74.0578,0.9198],[74.31994,0.95547]],[[74.3199,0.14044],[75.79994,0.2505]],[[75.7999,0.26902],[76.0504,0.30714],[76.2999,0.34526],[76.5495,0.38337],[77.29994,0.45719]],[[77.2999,0.46638],[78.0999,0.5393],[78.89994,0.61311]],[[78.8999,0.63945],[79.3999,0.69663],[79.8999,0.75381],[80.39994,0.81231]],[[80.3999,0.83864],[81.99994,0.95547]]],"paginas":2,"paginasPdf":2,"pasta":"alex/","nome":"Alex + Claude v2","metrica":"3/4","pdf":"alex/pdf.jpg","mscz":"alex/mscz.jpg","capa":"alex/capa.jpg","ficheiros":{"pdf":"alex/partitura.pdf","mscz":"alex/partitura.mscz","mid":"alex/partitura.mid","musicxml":"alex/partitura.musicxml","leitura":"alex/leitura.html","video":"alex/video-anotado.mp4"},"tamanhos":{"pdf":"403 kB","mscz":"55 kB"},"timbres":{"hammond":{"nome":"Hammond","faixa":"alex/comparacao.mp3","solo":"alex/hammond.mp3"},"musescore":{"nome":"MuseScore","faixa":"alex/comparacao-ms.mp3","solo":"alex/musescore.mp3"},"enviado":{"nome":"MP3 do Alex","faixa":"alex/comparacao-enviada.mp3","solo":"alex/alex.mp3"}}},"combinada":{"sistemas":[{"img":"pauta-01.png","pagina":1,"primeiro":0,"ultimo":3,"altura":330,"largura":1591},{"img":"pauta-02.png","pagina":1,"primeiro":4,"ultimo":6,"altura":330,"largura":1591},{"img":"pauta-03.png","pagina":1,"primeiro":7,"ultimo":9,"altura":371,"largura":1591},{"img":"pauta-04.png","pagina":1,"primeiro":10,"ultimo":11,"altura":349,"largura":1591},{"img":"pauta-05.png","pagina":1,"primeiro":12,"ultimo":13,"altura":352,"largura":1591},{"img":"pauta-06.png","pagina":2,"primeiro":14,"ultimo":16,"altura":379,"largura":1591},{"img":"pauta-07.png","pagina":2,"primeiro":17,"ultimo":18,"altura":358,"largura":1591},{"img":"pauta-08.png","pagina":2,"primeiro":19,"ultimo":21,"altura":370,"largura":1591},{"img":"pauta-09.png","pagina":2,"primeiro":22,"ultimo":25,"altura":374,"largura":1591},{"img":"pauta-10.png","pagina":2,"primeiro":26,"ultimo":29,"altura":346,"largura":1591}],"barras":[0.0,3.54,6.9,10.02,13.1,16.22,19.34,22.486,25.42,28.46,31.52,34.54,37.6,40.54,43.62,46.64,49.68,52.82,55.84,58.92,61.88,65.026,68.02,71.18,74.26,77.26,80.3,83.36,86.4,88.877,91.354],"cursor":[[[0.0,0.17752],[1.659,0.23496],[1.78,0.23915],[2.98,0.28119],[3.54,0.30214]],[[3.54,0.31145],[5.3,0.37309],[5.833,0.41477],[6.367,0.45645],[6.9,0.49948]],[[6.9,0.52616],[7.437,0.56784],[8.51,0.62119],[9.013,0.66287],[9.517,0.70455],[10.02,0.74758]],[[10.02,0.76584],[10.54,0.80752],[10.709,0.81619],[11.58,0.86087],[12.087,0.90255],[12.593,0.92922],[13.1,0.97225]],[[13.1,0.14811],[13.615,0.19278],[14.129,0.22137],[14.472,0.26003],[14.644,0.29023],[14.907,0.32514],[15.169,0.36003],[15.695,0.40471],[16.22,0.45073]],[[16.22,0.47148],[16.747,0.51615],[17.273,0.56082],[17.8,0.60549],[18.313,0.65016],[18.827,0.67875],[19.34,0.72478]],[[19.34,0.73409],[19.853,0.77876],[20.367,0.82438],[20.88,0.86905],[21.415,0.91372],[22.486,0.97225]],[[22.486,0.12625],[22.965,0.17093],[23.444,0.21563],[23.604,0.24586],[23.763,0.27608],[23.923,0.30787],[24.422,0.35257],[24.921,0.39727],[25.42,0.44331]],[[25.42,0.46999],[25.927,0.51468],[26.433,0.54329],[26.94,0.58798],[27.447,0.63268],[28.0,0.66391],[28.46,0.69124]],[[28.46,0.71199],[28.96,0.75668],[29.96,0.81389],[30.48,0.85858],[30.74,0.88093],[31.0,0.90328],[31.39,0.94362],[31.52,0.97225]],[[31.52,0.12524],[31.853,0.18914],[32.02,0.23907],[32.27,0.29674],[33.02,0.38203],[33.527,0.45587],[34.033,0.50311],[34.54,0.57828]],[[34.54,0.60767],[35.047,0.68151],[35.553,0.72875],[36.06,0.80258],[36.573,0.8764],[37.6,0.97225]],[[37.6,0.13717],[38.107,0.20502],[38.613,0.27286],[39.12,0.3407],[39.593,0.40855],[40.067,0.47639],[40.54,0.54558]],[[40.54,0.56384],[41.036,0.63169],[41.531,0.69953],[41.68,0.71988],[42.027,0.76737],[42.558,0.83522],[43.089,0.90306],[43.62,0.97225]],[[43.62,0.1286],[44.107,0.17046],[44.593,0.21233],[44.837,0.24503],[45.08,0.2835],[45.6,0.32784],[45.86,0.34877],[46.12,0.3697],[46.64,0.41291]],[[46.64,0.44238],[47.133,0.48425],[47.38,0.50518],[47.627,0.52612],[47.873,0.55884],[48.12,0.5973],[48.64,0.63917],[49.16,0.68104],[49.68,0.72425]],[[49.68,0.7368],[50.44,0.78516],[51.2,0.83353],[51.74,0.8754],[52.28,0.91727],[52.55,0.93819],[52.82,0.97225]],[[52.82,0.139],[53.3,0.20492],[53.78,0.27085],[54.26,0.33677],[54.787,0.40269],[55.313,0.46862],[55.84,0.53589]],[[55.84,0.5724],[56.333,0.63832],[56.827,0.68051],[57.073,0.73202],[57.32,0.78351],[58.311,0.86192],[58.387,0.8679],[58.653,0.9194],[58.92,0.97225]],[[58.92,0.1345],[59.893,0.18786],[60.137,0.22044],[60.38,0.25301],[61.38,0.30638],[61.63,0.33895],[61.88,0.37287]],[[61.88,0.39113],[62.92,0.4445],[63.18,0.47708],[63.44,0.50965],[63.969,0.55134],[64.497,0.59795],[65.026,0.64099]],[[65.026,0.65925],[65.502,0.70094],[65.74,0.73352],[65.859,0.75896],[66.097,0.79154],[66.216,0.81699],[66.454,0.85239],[67.498,0.90575],[67.759,0.93833],[68.02,0.97225]],[[68.02,0.14175],[69.108,0.1823],[69.38,0.20706],[69.652,0.23461],[70.671,0.27516],[70.925,0.29992],[71.18,0.32602]],[[71.18,0.35938],[71.707,0.39106],[72.233,0.41134],[72.497,0.43609],[72.76,0.46085],[73.76,0.50141],[74.01,0.52616],[74.26,0.55226]],[[74.26,0.57052],[75.8,0.61738],[76.043,0.64335],[76.287,0.66811],[76.53,0.69286],[77.26,0.73081]],[[77.26,0.74013],[78.05,0.79344],[78.577,0.82513],[78.84,0.84989],[79.327,0.88971],[79.813,0.92139],[80.057,0.94615],[80.3,0.97225]],[[80.3,0.14035],[81.327,0.20896],[81.583,0.25084],[81.739,0.27631],[81.84,0.29271],[82.347,0.31913],[82.6,0.361],[82.853,0.40288],[83.33,0.45336],[83.36,0.45783]],[[83.36,0.46714],[84.76,0.54013],[84.88,0.5464],[86.28,0.61939],[86.4,0.62701]],[[86.4,0.63632],[86.95,0.67156],[87.639,0.71559],[88.07,0.74323],[88.877,0.7962]],[[88.877,0.80552],[89.591,0.8512],[90.116,0.88478],[91.354,0.97225]]],"paginas":2,"paginasPdf":2,"pasta":"","nome":"Combinada","metrica":"6/8","pdf":"pdf.jpg","mscz":"mscz.jpg","capa":"capa.jpg","ficheiros":{"pdf":"partitura.pdf","mscz":"partitura.mscz","mid":"partitura.mid","musicxml":"partitura.musicxml","leitura":"leitura.html","video":"video-anotado.mp4"},"tamanhos":{"pdf":"94 kB","mscz":"95 kB"},"timbres":{"hammond":{"nome":"Hammond","faixa":"comparacao.mp3","solo":"hammond.mp3"},"musescore":{"nome":"MuseScore","faixa":"comparacao-ms.mp3","solo":"musescore.mp3"}}}},"revisao":"0.4.2","arquivos":null}</script>
+<script id="config" type="application/json">{"edicoes":{"gustavo":{"sistemas":[{"img":"pauta-01.png","pagina":1,"primeiro":0,"ultimo":3,"altura":346,"largura":1591},{"img":"pauta-02.png","pagina":1,"primeiro":4,"ultimo":6,"altura":361,"largura":1591},{"img":"pauta-03.png","pagina":1,"primeiro":7,"ultimo":9,"altura":360,"largura":1591},{"img":"pauta-04.png","pagina":1,"primeiro":10,"ultimo":11,"altura":324,"largura":1591},{"img":"pauta-05.png","pagina":1,"primeiro":12,"ultimo":13,"altura":376,"largura":1591},{"img":"pauta-06.png","pagina":2,"primeiro":14,"ultimo":16,"altura":396,"largura":1591},{"img":"pauta-07.png","pagina":2,"primeiro":17,"ultimo":18,"altura":380,"largura":1591},{"img":"pauta-08.png","pagina":2,"primeiro":19,"ultimo":21,"altura":371,"largura":1591},{"img":"pauta-09.png","pagina":2,"primeiro":22,"ultimo":25,"altura":379,"largura":1591},{"img":"pauta-10.png","pagina":2,"primeiro":26,"ultimo":29,"altura":351,"largura":1591}],"barras":[0.0,3.54,6.9,10.02,13.1,16.22,19.34,22.486,25.42,28.46,31.52,34.54,37.6,40.54,43.62,46.64,49.68,52.82,55.84,58.92,61.88,65.026,68.02,71.18,74.26,77.26,80.3,83.36,86.4,88.877,91.354],"cursor":[[[0.0,0.17752],[1.659,0.22529],[1.78,0.22879],[2.98,0.26375],[3.54,0.2814]],[[3.54,0.29072],[5.3,0.34199],[5.367,0.3649],[5.433,0.38144],[5.833,0.41273],[5.967,0.4366],[6.367,0.4679],[6.9,0.50391]],[[6.9,0.51766],[7.034,0.53924],[7.437,0.55588],[8.107,0.58362],[8.51,0.61612],[8.636,0.63728],[9.013,0.66857],[9.139,0.69818],[9.517,0.72948],[10.02,0.76549]],[[10.02,0.77481],[10.54,0.80948],[10.709,0.81669],[11.58,0.85386],[11.707,0.87502],[12.087,0.89504],[12.467,0.91507],[12.593,0.93624],[13.1,0.97225]],[[13.1,0.1286],[13.615,0.17215],[14.129,0.20003],[14.644,0.2436],[15.169,0.28715],[15.695,0.33071],[15.957,0.36474],[16.023,0.38552],[16.22,0.41758]],[[16.22,0.43833],[16.747,0.48189],[17.273,0.52545],[17.8,0.56901],[18.313,0.61257],[18.827,0.64044],[19.34,0.68535]],[[19.34,0.70361],[19.853,0.74717],[20.367,0.77504],[20.431,0.79582],[20.495,0.81659],[20.88,0.85591],[21.415,0.89946],[21.951,0.92734],[22.486,0.97225]],[[22.486,0.13416],[22.965,0.17021],[23.444,0.20626],[23.624,0.23168],[23.743,0.25369],[23.923,0.27911],[24.422,0.31516],[24.921,0.35121],[24.983,0.3684],[25.358,0.40094],[25.42,0.42316]],[[25.42,0.44142],[25.547,0.46343],[25.927,0.49596],[26.433,0.53202],[26.94,0.56806],[27.003,0.58526],[27.447,0.60955],[27.763,0.62691],[27.953,0.65233],[28.0,0.65563],[28.46,0.68973]],[[28.46,0.71048],[28.96,0.74653],[29.96,0.79267],[30.48,0.82873],[30.74,0.84675],[31.0,0.86478],[31.065,0.88602],[31.325,0.91419],[31.39,0.94695],[31.52,0.97225]],[[31.52,0.1286],[32.02,0.20277],[33.02,0.29771],[33.147,0.34298],[33.527,0.37858],[34.033,0.42605],[34.16,0.44459],[34.54,0.51288]],[[34.54,0.52469],[35.047,0.59886],[35.553,0.64633],[36.06,0.7205],[36.573,0.79467],[36.702,0.83994],[37.472,0.92563],[37.6,0.97225]],[[37.6,0.12625],[37.727,0.16476],[38.107,0.22171],[38.613,0.28481],[39.12,0.34791],[39.593,0.411],[39.83,0.4603],[40.067,0.5096],[40.54,0.57405]],[[40.54,0.59231],[41.036,0.65541],[41.531,0.7185],[41.68,0.73743],[42.027,0.7816],[42.558,0.84471],[43.089,0.9078],[43.62,0.97225]],[[43.62,0.1286],[44.107,0.16476],[44.593,0.20091],[45.08,0.23707],[45.145,0.26726],[45.21,0.2845],[45.6,0.31714],[46.12,0.35329],[46.64,0.39079]],[[46.64,0.4026],[46.702,0.42198],[46.763,0.43922],[47.133,0.47186],[47.38,0.48993],[47.627,0.50801],[47.873,0.54074],[48.12,0.56899],[48.185,0.58623],[48.315,0.6083],[48.575,0.63654],[48.64,0.65378],[49.16,0.68994],[49.68,0.72744]],[[49.68,0.73999],[50.44,0.78176],[51.2,0.82432],[51.74,0.86048],[52.28,0.89663],[52.55,0.92488],[52.685,0.94695],[52.82,0.97225]],[[52.82,0.12549],[52.94,0.17038],[53.3,0.21286],[53.66,0.26801],[53.78,0.3129],[54.26,0.38644],[54.787,0.45997],[55.313,0.5335],[55.84,0.60839]],[[55.84,0.62665],[56.333,0.70019],[56.827,0.74725],[57.073,0.80471],[57.32,0.86215],[58.311,0.92952],[58.92,0.97225]],[[58.92,0.12625],[59.893,0.17966],[60.137,0.21227],[60.38,0.24487],[61.38,0.29829],[61.63,0.33089],[61.88,0.36484]],[[61.88,0.3831],[62.4,0.42484],[62.92,0.45154],[63.18,0.48414],[63.44,0.51675],[63.969,0.55872],[64.497,0.60045],[65.026,0.64353]],[[65.026,0.66179],[65.502,0.70352],[65.74,0.73612],[65.859,0.7616],[66.097,0.7942],[66.216,0.81967],[66.454,0.85228],[67.498,0.90569],[67.759,0.9383],[68.02,0.97225]],[[68.02,0.1286],[68.564,0.15998],[69.108,0.18416],[69.38,0.20869],[69.516,0.24144],[69.652,0.28008],[70.161,0.31146],[71.18,0.35299]],[[71.18,0.37125],[71.707,0.40264],[72.76,0.44281],[72.885,0.46974],[73.26,0.49993],[74.26,0.54146]],[[74.26,0.55971],[75.287,0.5999],[75.8,0.63598],[76.53,0.67224],[77.26,0.70985]],[[77.26,0.71917],[77.787,0.75055],[78.05,0.76625],[78.313,0.78195],[78.577,0.79764],[78.84,0.82216],[78.962,0.84132],[79.327,0.86965],[79.448,0.89353],[79.813,0.92186],[80.057,0.94638],[80.3,0.97225]],[[80.3,0.12743],[80.428,0.15835],[81.327,0.21509],[81.455,0.23487],[81.583,0.26579],[81.739,0.28986],[81.84,0.30536],[82.093,0.34493],[82.347,0.38451],[82.6,0.42408],[83.33,0.48033],[83.36,0.48395]],[[83.36,0.49326],[84.76,0.56225],[84.88,0.56817],[86.28,0.63715],[86.4,0.64443]],[[86.4,0.65375],[86.95,0.68704],[87.639,0.72866],[88.07,0.75477],[88.877,0.80491]],[[88.877,0.81422],[89.591,0.8574],[90.116,0.88913],[91.354,0.97225]]],"paginas":2,"paginasPdf":2,"pasta":"gustavo/","nome":"Gustavo","metrica":"6/8","pdf":"gustavo/pdf.jpg","mscz":"gustavo/mscz.jpg","capa":"gustavo/capa.jpg","ficheiros":{"pdf":"gustavo/partitura.pdf","mscz":"gustavo/partitura.mscz","mid":"gustavo/partitura.mid","musicxml":"gustavo/partitura.musicxml","leitura":"gustavo/leitura.html","video":"gustavo/video-anotado.mp4"},"tamanhos":{"pdf":"95 kB","mscz":"94 kB"},"timbres":{"hammond":{"nome":"Hammond","faixa":"gustavo/comparacao.mp3","solo":"gustavo/hammond.mp3"},"musescore":{"nome":"MuseScore","faixa":"gustavo/comparacao-ms.mp3","solo":"gustavo/musescore.mp3"}}},"alex-1":{"sistemas":[{"img":"pauta-01.png","pagina":1,"primeiro":0,"ultimo":4,"altura":405,"largura":1591},{"img":"pauta-02.png","pagina":1,"primeiro":5,"ultimo":9,"altura":361,"largura":1591},{"img":"pauta-03.png","pagina":1,"primeiro":10,"ultimo":14,"altura":384,"largura":1591},{"img":"pauta-04.png","pagina":1,"primeiro":15,"ultimo":19,"altura":398,"largura":1591},{"img":"pauta-05.png","pagina":1,"primeiro":20,"ultimo":24,"altura":384,"largura":1591},{"img":"pauta-06.png","pagina":2,"primeiro":25,"ultimo":29,"altura":439,"largura":1591},{"img":"pauta-07.png","pagina":2,"primeiro":30,"ultimo":34,"altura":402,"largura":1591},{"img":"pauta-08.png","pagina":2,"primeiro":35,"ultimo":39,"altura":393,"largura":1591},{"img":"pauta-09.png","pagina":2,"primeiro":40,"ultimo":44,"altura":420,"largura":1591},{"img":"pauta-10.png","pagina":2,"primeiro":45,"ultimo":49,"altura":386,"largura":1591}],"barras":[5.35,6.92999,8.44999,10.02999,11.59999,13.13999,14.71999,16.31998,17.85998,19.39998,20.94998,22.48998,23.98998,25.49998,26.94998,28.42998,29.96998,31.52998,33.06997,34.55997,36.09997,37.64997,39.14997,40.61997,42.11997,43.59997,45.14996,46.69996,48.19996,49.66996,51.24996,52.79995,54.29995,55.82995,57.32995,58.96995,60.41995,61.89995,63.46995,64.96995,66.44995,67.99995,69.64995,71.19995,72.74994,74.31994,75.79994,77.29994,78.89994,80.39994,81.99994],"cursor":[[[5.35,0.21974],[5.877,0.26008],[6.0527,0.28129],[6.404,0.31311],[6.92999,0.35477]],[[6.93,0.3908],[7.4367,0.43114],[7.9433,0.47148],[8.44999,0.51314]],[[8.45,0.53947],[8.977,0.57981],[9.504,0.62015],[9.767,0.64704],[10.02999,0.67526]],[[10.03,0.68446],[10.5533,0.72479],[11.0767,0.76513],[11.59999,0.80679]],[[11.6,0.83312],[12.1137,0.87346],[12.6263,0.9138],[13.13999,0.95547]],[[13.14,0.163],[13.6667,0.20962],[14.1933,0.25624],[14.5444,0.29301],[14.71999,0.31886]],[[14.72,0.32804],[14.9863,0.35913],[15.2537,0.3902],[15.7863,0.43682],[16.31998,0.48477]],[[16.32,0.49641],[16.8333,0.54303],[17.3467,0.58965],[17.85998,0.63759]],[[17.86,0.64924],[18.3737,0.69586],[18.8863,0.74247],[19.39998,0.79042]],[[19.4,0.79961],[19.9166,0.84623],[20.4333,0.89285],[20.6055,0.91736],[20.94998,0.95547]],[[20.95,0.16886],[21.4626,0.21305],[21.9763,0.25724],[22.48998,0.30276]],[[22.49,0.31535],[22.99,0.35954],[23.49,0.40373],[23.6566,0.42696],[23.8233,0.45021],[23.98998,0.47478]],[[23.99,0.50111],[24.4927,0.54529],[24.9963,0.58949],[25.49998,0.63501]],[[25.5,0.66134],[25.9836,0.70553],[26.4673,0.74971],[26.94998,0.79524]],[[26.95,0.82157],[27.4433,0.86576],[27.9366,0.90995],[28.42998,0.95547]],[[28.43,0.14952],[28.9436,0.19208],[29.4573,0.23465],[29.96998,0.27853]],[[29.97,0.30945],[30.49,0.3532],[30.7505,0.37448],[31.01,0.40285],[31.52998,0.44674]],[[31.53,0.45593],[31.8724,0.4895],[32.0436,0.52804],[32.2149,0.55042],[32.5563,0.584],[33.06997,0.62788]],[[33.07,0.66772],[33.5666,0.71028],[34.0633,0.75283],[34.55997,0.79672]],[[34.56,0.82646],[35.0736,0.86902],[35.5863,0.91158],[36.09997,0.95547]],[[36.1,0.1483],[36.6166,0.19785],[37.1333,0.24739],[37.64997,0.29826]],[[37.65,0.32145],[38.1503,0.37099],[38.6496,0.42054],[39.14997,0.47142]],[[39.15,0.4838],[39.64,0.53335],[40.13,0.58289],[40.61997,0.63376]],[[40.62,0.64295],[41.1193,0.6925],[41.6196,0.74204],[42.11997,0.79291]],[[42.12,0.8055],[42.6133,0.85505],[43.1066,0.90459],[43.59997,0.95547]],[[43.6,0.14044],[43.9436,0.17413],[44.116,0.1966],[44.633,0.23931],[44.892,0.26779],[45.14996,0.29759]],[[45.15,0.32774],[45.667,0.37404],[45.925,0.3954],[46.184,0.42388],[46.69996,0.46791]],[[46.7,0.49291],[47.2,0.53562],[47.4504,0.55697],[47.7,0.58545],[47.8666,0.60792],[48.0333,0.63037],[48.19996,0.65639]],[[48.2,0.68654],[48.6903,0.72967],[49.1806,0.77238],[49.66996,0.81642]],[[49.67,0.82881],[50.4605,0.88295],[50.7233,0.91143],[51.24996,0.95547]],[[51.25,0.15402],[51.767,0.19289],[51.9393,0.21333],[52.283,0.24399],[52.542,0.26343],[52.79995,0.29067]],[[52.8,0.31566],[53.3,0.35962],[53.8,0.41926],[54.29995,0.45945]],[[54.3,0.50313],[54.8103,0.56338],[55.3196,0.62219],[55.82995,0.66238]],[[55.83,0.69841],[56.33,0.74912],[56.83,0.77827],[57.0795,0.80418],[57.32995,0.83142]],[[57.33,0.84401],[58.4229,0.90231],[58.697,0.92823],[58.96995,0.95547]],[[58.97,0.14958],[59.9366,0.21927],[60.1778,0.25025],[60.41995,0.28256]],[[60.42,0.31858],[61.4063,0.38829],[61.6536,0.41926],[61.89995,0.45156]],[[61.9,0.46075],[62.9466,0.53045],[63.2078,0.56143],[63.46995,0.59374]],[[63.4699,0.60632],[63.9693,0.65693],[64.4696,0.70339],[64.96995,0.77096]],[[64.9699,0.78016],[65.4636,0.82662],[65.7099,0.84985],[65.9573,0.88083],[66.1218,0.90527],[66.2864,0.92971],[66.44995,0.95547]],[[66.4499,0.15091],[67.4833,0.22483],[67.99995,0.27543]],[[67.9999,0.30042],[69.1007,0.37434],[69.64995,0.42494]],[[69.6499,0.44994],[70.6833,0.52385],[70.9411,0.5567],[71.19995,0.59088]],[[71.1999,0.63072],[71.7169,0.67999],[72.2329,0.71696],[72.4919,0.7498],[72.74994,0.78398]],[[72.7499,0.81452],[73.7966,0.88843],[74.0578,0.92129],[74.31994,0.95547]],[[74.3199,0.14044],[75.79994,0.2505]],[[75.7999,0.26902],[76.0504,0.30714],[76.2999,0.34526],[76.5495,0.38337],[77.29994,0.45719]],[[77.2999,0.46638],[78.0999,0.5393],[78.89994,0.61311]],[[78.8999,0.63945],[79.3999,0.69663],[79.8999,0.75381],[80.39994,0.81231]],[[80.3999,0.83864],[81.99994,0.95547]]],"paginas":2,"paginasPdf":2,"pasta":"alex-1/","nome":"Alex + Claude v1","metrica":"3/4","pdf":"alex-1/pdf.jpg","mscz":"alex-1/mscz.jpg","capa":"alex-1/capa.jpg","ficheiros":{"pdf":"alex-1/partitura.pdf","mscz":"alex-1/partitura.mscz","mid":"alex-1/partitura.mid","musicxml":"alex-1/partitura.musicxml","leitura":"alex-1/leitura.html","video":"alex-1/video-anotado.mp4"},"tamanhos":{"pdf":"402 kB","mscz":"54 kB"},"timbres":{"hammond":{"nome":"Hammond","faixa":"alex-1/comparacao.mp3","solo":"alex-1/hammond.mp3"},"musescore":{"nome":"MuseScore","faixa":"alex-1/comparacao-ms.mp3","solo":"alex-1/musescore.mp3"},"enviado":{"nome":"MP3 do Alex","faixa":"alex-1/comparacao-enviada.mp3","solo":"alex-1/alex.mp3"}}},"alex":{"sistemas":[{"img":"pauta-01.png","pagina":1,"primeiro":0,"ultimo":4,"altura":405,"largura":1591},{"img":"pauta-02.png","pagina":1,"primeiro":5,"ultimo":9,"altura":360,"largura":1591},{"img":"pauta-03.png","pagina":1,"primeiro":10,"ultimo":14,"altura":382,"largura":1591},{"img":"pauta-04.png","pagina":1,"primeiro":15,"ultimo":19,"altura":404,"largura":1591},{"img":"pauta-05.png","pagina":1,"primeiro":20,"ultimo":24,"altura":373,"largura":1591},{"img":"pauta-06.png","pagina":2,"primeiro":25,"ultimo":29,"altura":434,"largura":1591},{"img":"pauta-07.png","pagina":2,"primeiro":30,"ultimo":34,"altura":398,"largura":1591},{"img":"pauta-08.png","pagina":2,"primeiro":35,"ultimo":39,"altura":385,"largura":1591},{"img":"pauta-09.png","pagina":2,"primeiro":40,"ultimo":44,"altura":420,"largura":1591},{"img":"pauta-10.png","pagina":2,"primeiro":45,"ultimo":49,"altura":387,"largura":1591}],"barras":[5.35,6.92999,8.44999,10.02999,11.59999,13.13999,14.71999,16.31998,17.85998,19.39998,20.94998,22.48998,23.98998,25.49998,26.94998,28.42998,29.96998,31.52998,33.06997,34.55997,36.09997,37.64997,39.14997,40.61997,42.11997,43.59997,45.14996,46.69996,48.19996,49.66996,51.24996,52.79995,54.29995,55.82995,57.32995,58.96995,60.41995,61.89995,63.46995,64.96995,66.44995,67.99995,69.64995,71.19995,72.74994,74.31994,75.79994,77.29994,78.89994,80.39994,81.99994],"cursor":[[[5.35,0.21974],[5.877,0.2609],[6.404,0.30207],[6.92999,0.34456]],[[6.93,0.38059],[7.4367,0.42176],[7.9433,0.46292],[8.44999,0.50541]],[[8.45,0.53175],[8.977,0.57292],[9.504,0.61407],[9.767,0.64152],[10.02999,0.67029]],[[10.03,0.67948],[10.5533,0.72065],[11.0767,0.76182],[11.59999,0.80431]],[[11.6,0.83064],[12.1137,0.87181],[12.6263,0.91298],[13.13999,0.95547]],[[13.14,0.15536],[13.6667,0.20246],[14.1933,0.24955],[14.5444,0.2867],[14.71999,0.3128]],[[14.72,0.32199],[14.9863,0.35339],[15.2537,0.38478],[15.7863,0.43188],[16.31998,0.48031]],[[16.32,0.49196],[16.8333,0.53905],[17.3467,0.58615],[17.85998,0.63457]],[[17.86,0.64622],[18.3737,0.69331],[18.8863,0.74042],[19.39998,0.78884]],[[19.4,0.79803],[19.9166,0.84512],[20.4333,0.89221],[20.6055,0.91699],[20.94998,0.95547]],[[20.95,0.15841],[21.4626,0.20227],[21.9763,0.24613],[22.48998,0.29133]],[[22.49,0.30392],[22.99,0.34779],[23.49,0.39165],[23.6566,0.41472],[23.8233,0.43779],[23.98998,0.46219]],[[23.99,0.47478],[24.4927,0.51864],[24.9963,0.56251],[25.2486,0.59176],[25.49998,0.62233]],[[25.5,0.64866],[25.9836,0.69253],[26.4673,0.73639],[26.94998,0.78159]],[[26.95,0.80792],[27.4433,0.85178],[27.9366,0.89565],[28.1838,0.9249],[28.42998,0.95547]],[[28.43,0.14952],[28.9436,0.19317],[29.4573,0.23683],[29.96998,0.2818]],[[29.97,0.31272],[30.49,0.35647],[30.7505,0.3783],[31.01,0.4074],[31.52998,0.45238]],[[31.53,0.46157],[31.8724,0.496],[32.0436,0.51896],[32.2149,0.54192],[32.5563,0.57635],[33.06997,0.62133]],[[33.07,0.66116],[33.5666,0.70482],[34.0633,0.74847],[34.55997,0.79344]],[[34.56,0.82318],[35.0736,0.86683],[35.5863,0.91048],[36.09997,0.95547]],[[36.1,0.1483],[36.6166,0.19665],[37.1333,0.245],[37.64997,0.29468]],[[37.65,0.31787],[38.1503,0.36622],[38.6496,0.41457],[39.14997,0.46425]],[[39.15,0.47663],[39.64,0.52498],[40.13,0.57433],[40.61997,0.62401]],[[40.62,0.63321],[41.1193,0.68156],[41.6196,0.7299],[42.11997,0.77958]],[[42.12,0.79217],[42.6133,0.84052],[43.1066,0.88967],[43.3528,0.9219],[43.59997,0.95547]],[[43.6,0.14044],[43.9436,0.17471],[44.116,0.19754],[44.633,0.24097],[44.892,0.26992],[45.14996,0.3002]],[[45.15,0.3252],[45.667,0.37151],[45.925,0.39322],[46.184,0.42217],[46.69996,0.46693]],[[46.7,0.49192],[47.2,0.53535],[47.4504,0.55706],[47.7,0.58601],[47.8666,0.60885],[48.0333,0.6317],[48.19996,0.65771]],[[48.2,0.68271],[48.6903,0.72613],[49.1806,0.76956],[49.66996,0.81432]],[[49.67,0.8267],[50.4605,0.88176],[50.7233,0.91071],[51.24996,0.95547]],[[51.25,0.15402],[51.767,0.19259],[51.9393,0.21286],[52.283,0.24329],[52.542,0.26257],[52.79995,0.28961]],[[52.8,0.3146],[53.3,0.35856],[53.8,0.41819],[54.0495,0.4439],[54.29995,0.47094]],[[54.3,0.51462],[54.8103,0.57488],[55.3196,0.63368],[55.82995,0.67357]],[[55.83,0.6999],[56.33,0.75061],[56.83,0.77953],[57.0795,0.80524],[57.32995,0.83228]],[[57.33,0.84487],[58.4229,0.90272],[58.697,0.92843],[58.96995,0.95547]],[[58.97,0.14958],[59.9366,0.22065],[60.1778,0.25223],[60.41995,0.28514]],[[60.42,0.30908],[61.4063,0.38015],[61.6536,0.41173],[61.89995,0.44465]],[[61.9,0.45384],[62.9466,0.5249],[63.2078,0.55649],[63.46995,0.5894]],[[63.4699,0.602],[63.9693,0.6526],[64.4696,0.69997],[64.96995,0.76755]],[[64.9699,0.77674],[65.4636,0.82412],[65.7099,0.8478],[65.9573,0.87939],[66.1218,0.90431],[66.2864,0.92922],[66.44995,0.95547]],[[66.4499,0.14163],[67.4833,0.21889],[67.99995,0.27172]],[[67.9999,0.29672],[69.1007,0.37397],[69.64995,0.42681]],[[69.6499,0.4518],[70.6833,0.52906],[70.9411,0.56339],[71.19995,0.59905]],[[71.1999,0.63888],[71.7169,0.69039],[72.2329,0.72902],[72.4919,0.76336],[72.74994,0.79902]],[[72.7499,0.80821],[73.7966,0.88547],[74.0578,0.9198],[74.31994,0.95547]],[[74.3199,0.14044],[75.79994,0.2505]],[[75.7999,0.26902],[76.0504,0.30714],[76.2999,0.34526],[76.5495,0.38337],[77.29994,0.45719]],[[77.2999,0.46638],[78.0999,0.5393],[78.89994,0.61311]],[[78.8999,0.63945],[79.3999,0.69663],[79.8999,0.75381],[80.39994,0.81231]],[[80.3999,0.83864],[81.99994,0.95547]]],"paginas":2,"paginasPdf":2,"pasta":"alex/","nome":"Alex + Claude v2","metrica":"3/4","pdf":"alex/pdf.jpg","mscz":"alex/mscz.jpg","capa":"alex/capa.jpg","ficheiros":{"pdf":"alex/partitura.pdf","mscz":"alex/partitura.mscz","mid":"alex/partitura.mid","musicxml":"alex/partitura.musicxml","leitura":"alex/leitura.html","video":"alex/video-anotado.mp4"},"tamanhos":{"pdf":"403 kB","mscz":"55 kB"},"timbres":{"hammond":{"nome":"Hammond","faixa":"alex/comparacao.mp3","solo":"alex/hammond.mp3"},"musescore":{"nome":"MuseScore","faixa":"alex/comparacao-ms.mp3","solo":"alex/musescore.mp3"},"enviado":{"nome":"MP3 do Alex","faixa":"alex/comparacao-enviada.mp3","solo":"alex/alex.mp3"}}},"combinada":{"sistemas":[{"img":"pauta-01.png","pagina":1,"primeiro":0,"ultimo":3,"altura":330,"largura":1591},{"img":"pauta-02.png","pagina":1,"primeiro":4,"ultimo":6,"altura":330,"largura":1591},{"img":"pauta-03.png","pagina":1,"primeiro":7,"ultimo":9,"altura":371,"largura":1591},{"img":"pauta-04.png","pagina":1,"primeiro":10,"ultimo":11,"altura":349,"largura":1591},{"img":"pauta-05.png","pagina":1,"primeiro":12,"ultimo":13,"altura":352,"largura":1591},{"img":"pauta-06.png","pagina":2,"primeiro":14,"ultimo":16,"altura":379,"largura":1591},{"img":"pauta-07.png","pagina":2,"primeiro":17,"ultimo":18,"altura":358,"largura":1591},{"img":"pauta-08.png","pagina":2,"primeiro":19,"ultimo":21,"altura":370,"largura":1591},{"img":"pauta-09.png","pagina":2,"primeiro":22,"ultimo":25,"altura":374,"largura":1591},{"img":"pauta-10.png","pagina":2,"primeiro":26,"ultimo":29,"altura":346,"largura":1591}],"barras":[0.0,3.54,6.9,10.02,13.1,16.22,19.34,22.486,25.42,28.46,31.52,34.54,37.6,40.54,43.62,46.64,49.68,52.82,55.84,58.92,61.88,65.026,68.02,71.18,74.26,77.26,80.3,83.36,86.4,88.877,91.354],"cursor":[[[0.0,0.17752],[1.659,0.23496],[1.78,0.23915],[2.98,0.28119],[3.54,0.30214]],[[3.54,0.31145],[5.3,0.37309],[5.833,0.41477],[6.367,0.45645],[6.9,0.49948]],[[6.9,0.52616],[7.437,0.56784],[8.51,0.62119],[9.013,0.66287],[9.517,0.70455],[10.02,0.74758]],[[10.02,0.76584],[10.54,0.80752],[10.709,0.81619],[11.58,0.86087],[12.087,0.90255],[12.593,0.92922],[13.1,0.97225]],[[13.1,0.14811],[13.615,0.19278],[14.129,0.22137],[14.472,0.26003],[14.644,0.29023],[14.907,0.32514],[15.169,0.36003],[15.695,0.40471],[16.22,0.45073]],[[16.22,0.47148],[16.747,0.51615],[17.273,0.56082],[17.8,0.60549],[18.313,0.65016],[18.827,0.67875],[19.34,0.72478]],[[19.34,0.73409],[19.853,0.77876],[20.367,0.82438],[20.88,0.86905],[21.415,0.91372],[22.486,0.97225]],[[22.486,0.12625],[22.965,0.17093],[23.444,0.21563],[23.604,0.24586],[23.763,0.27608],[23.923,0.30787],[24.422,0.35257],[24.921,0.39727],[25.42,0.44331]],[[25.42,0.46999],[25.927,0.51468],[26.433,0.54329],[26.94,0.58798],[27.447,0.63268],[28.0,0.66391],[28.46,0.69124]],[[28.46,0.71199],[28.96,0.75668],[29.96,0.81389],[30.48,0.85858],[30.74,0.88093],[31.0,0.90328],[31.39,0.94362],[31.52,0.97225]],[[31.52,0.12524],[31.853,0.18914],[32.02,0.23907],[32.27,0.29674],[33.02,0.38203],[33.527,0.45587],[34.033,0.50311],[34.54,0.57828]],[[34.54,0.60767],[35.047,0.68151],[35.553,0.72875],[36.06,0.80258],[36.573,0.8764],[37.6,0.97225]],[[37.6,0.13717],[38.107,0.20502],[38.613,0.27286],[39.12,0.3407],[39.593,0.40855],[40.067,0.47639],[40.54,0.54558]],[[40.54,0.56384],[41.036,0.63169],[41.531,0.69953],[41.68,0.71988],[42.027,0.76737],[42.558,0.83522],[43.089,0.90306],[43.62,0.97225]],[[43.62,0.1286],[44.107,0.17046],[44.593,0.21233],[44.837,0.24503],[45.08,0.2835],[45.6,0.32784],[45.86,0.34877],[46.12,0.3697],[46.64,0.41291]],[[46.64,0.44238],[47.133,0.48425],[47.38,0.50518],[47.627,0.52612],[47.873,0.55884],[48.12,0.5973],[48.64,0.63917],[49.16,0.68104],[49.68,0.72425]],[[49.68,0.7368],[50.44,0.78516],[51.2,0.83353],[51.74,0.8754],[52.28,0.91727],[52.55,0.93819],[52.82,0.97225]],[[52.82,0.139],[53.3,0.20492],[53.78,0.27085],[54.26,0.33677],[54.787,0.40269],[55.313,0.46862],[55.84,0.53589]],[[55.84,0.5724],[56.333,0.63832],[56.827,0.68051],[57.073,0.73202],[57.32,0.78351],[58.311,0.86192],[58.387,0.8679],[58.653,0.9194],[58.92,0.97225]],[[58.92,0.1345],[59.893,0.18786],[60.137,0.22044],[60.38,0.25301],[61.38,0.30638],[61.63,0.33895],[61.88,0.37287]],[[61.88,0.39113],[62.92,0.4445],[63.18,0.47708],[63.44,0.50965],[63.969,0.55134],[64.497,0.59795],[65.026,0.64099]],[[65.026,0.65925],[65.502,0.70094],[65.74,0.73352],[65.859,0.75896],[66.097,0.79154],[66.216,0.81699],[66.454,0.85239],[67.498,0.90575],[67.759,0.93833],[68.02,0.97225]],[[68.02,0.14175],[69.108,0.1823],[69.38,0.20706],[69.652,0.23461],[70.671,0.27516],[70.925,0.29992],[71.18,0.32602]],[[71.18,0.35938],[71.707,0.39106],[72.233,0.41134],[72.497,0.43609],[72.76,0.46085],[73.76,0.50141],[74.01,0.52616],[74.26,0.55226]],[[74.26,0.57052],[75.8,0.61738],[76.043,0.64335],[76.287,0.66811],[76.53,0.69286],[77.26,0.73081]],[[77.26,0.74013],[78.05,0.79344],[78.577,0.82513],[78.84,0.84989],[79.327,0.88971],[79.813,0.92139],[80.057,0.94615],[80.3,0.97225]],[[80.3,0.14035],[81.327,0.20896],[81.583,0.25084],[81.739,0.27631],[81.84,0.29271],[82.347,0.31913],[82.6,0.361],[82.853,0.40288],[83.33,0.45336],[83.36,0.45783]],[[83.36,0.46714],[84.76,0.54013],[84.88,0.5464],[86.28,0.61939],[86.4,0.62701]],[[86.4,0.63632],[86.95,0.67156],[87.639,0.71559],[88.07,0.74323],[88.877,0.7962]],[[88.877,0.80552],[89.591,0.8512],[90.116,0.88478],[91.354,0.97225]]],"paginas":2,"paginasPdf":2,"pasta":"","nome":"Combinada","metrica":"6/8","pdf":"pdf.jpg","mscz":"mscz.jpg","capa":"capa.jpg","ficheiros":{"pdf":"partitura.pdf","mscz":"partitura.mscz","mid":"partitura.mid","musicxml":"partitura.musicxml","leitura":"leitura.html","video":"video-anotado.mp4"},"tamanhos":{"pdf":"94 kB","mscz":"95 kB"},"timbres":{"hammond":{"nome":"Hammond","faixa":"comparacao.mp3","solo":"hammond.mp3"},"musescore":{"nome":"MuseScore","faixa":"comparacao-ms.mp3","solo":"musescore.mp3"}}}},"revisao":"0.5.0","arquivos":null}</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)];
 const cfg=JSON.parse($('config').textContent), E=cfg.edicoes,assets=cfg.arquivos,blobs=new Map();
 if(assets)$('config').textContent='';
 const v=$('film'),player=$('player'),scrub=$('scrub'),sheet=$('sheet');
-const modos=all('[data-mode]'),edicoes=all('[data-edition]'),names=['original','partitura','juntos','fones'];
+const modos=all('[data-mode]'),edicoes=all('[data-edition]'),names=['original','transcricao','juntos','fones'];
+const versoes={
+ gustavo:['A','A primeira leitura de Gustavo, com as falas do vídeo e as notas de aproximação em 6/8.'],
+ 'alex-1':['B','A primeira leitura de Alex + Claude em 3/4 separa as duas mãos e o pedal.'],
+ alex:['C','Alex + Claude revisaram acordes e agudos. As notas em vermelho no MSCZ ainda são incertas.'],
+ combinada:['D','Combina as falas e o 6/8 de A com os acordes de B e os agudos revistos em C.']
+};
+const rotulosAudio=['Original','Só transcrição','Juntos','Fones E/D'];
 const matrices=[[1,1,0,0],[0,0,1,1],[.69,.69,.69,.69],[1,0,0,1]];
 const end=91.354, cache=new Map();
 let ed='',tone='',mode=3,loop=-1,T=[],D,linha=-1,drag=false,resumeAfterDrag=false,animation=0;
@@ -294,11 +462,11 @@ function asset(k){
  blobs.set(k,href);delete assets[k];return href;
 }
 const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-function tema(claro){
+function tema(claro,salvar=true){
  document.documentElement.dataset.tema=claro?'claro':'escuro';
  $('theme').textContent=claro?'☾':'☀';$('theme').title=claro?'Tema escuro':'Tema claro';
  $('theme').setAttribute('aria-label',$('theme').title);
- try{localStorage.setItem('pm-tema',claro?'claro':'escuro')}catch{}
+ if(salvar)try{localStorage.setItem('pm-tema',claro?'claro':'escuro')}catch{}
 }
 try{tema(localStorage.getItem('pm-tema')==='claro')}catch{}
 $('theme').onclick=()=>tema(document.documentElement.dataset.tema!=='claro');
@@ -306,11 +474,11 @@ function opcoes(){
  const url=new URL(window.location.href),hash=new URLSearchParams(url.hash.slice(1));
  const get=k=>hash.get(k)||url.searchParams.get(k);
  let versao=get('versao');if(!Object.hasOwn(E,versao))versao='combinada';
- const som=get('audio'),mid=names.indexOf(som);
+ const som=get('audio'),mid=som==='partitura'?1:names.indexOf(som);
  const timbre=get('timbre')||(som==='musescore'?'musescore':'hammond');
  return {ed:versao,tone:Object.hasOwn(E[versao].timbres,timbre)?timbre:'hammond',mode:som==='musescore'?1:mid<0?3:mid};
 }
-function updateURL(){
+function updateURL(substituir=false){
  const url=new URL(window.location.href),params=new URLSearchParams({versao:ed,audio:names[mode],timbre:tone});
  if(url.protocol==='file:')url.hash=params.toString();
  else{
@@ -318,7 +486,7 @@ function updateURL(){
   if(/^#(?:audio|versao|timbre)=/.test(url.hash))url.hash='';
  }
  if(url.href===window.location.href)return;
- try{window.history.pushState({ed,mode,tone},'',url.href)}catch{window.location.hash=params.toString()}
+ try{window.history[substituir?'replaceState':'pushState']({ed,mode,tone},'',url.href)}catch{window.location.hash=params.toString()}
 }
 function bar(t){
  let i=0;while(i<T.length-2&&T[i+1]<=t)i++;
@@ -337,7 +505,8 @@ function destinos(){
  // páginas do PDF em alta definição e inclui o próprio arquivo, até offline.
  $('pdfopen').href=asset(window.navigator?.pdfViewerEnabled===true?f.pdf:f.leitura);$('pdfthumb').src=asset(D.pdf);$('msczthumb').src=asset(D.mscz);
  $('pdfsize').textContent=D.tamanhos.pdf;$('msczsize').textContent=D.tamanhos.mscz;
- $('which').textContent=D.nome+' · '+D.paginasPdf+' páginas';
+ $('descricao').textContent=versoes[ed][1];
+ $('which').textContent=versoes[ed][0]+' · '+D.nome+' · '+D.paginasPdf+' páginas';
  $('zoomtitle').textContent='Partitura · '+D.nome;
  $('metrica').textContent=ed.startsWith('alex')?'Alex + Claude usa 3/4. Os três pontos acompanham cada pulso. O compasso 1 começa aos 5,35 segundos.':'Conte o 6/8 em dois grupos de três. As claves e os seis bemóis aparecem antes da entrada. A cifra maior indica o acorde atual.';
  $('registro').textContent=ed.startsWith('alex')?'No MSCZ e no MIDI enviados, as mãos estão na altura das teclas. Na escuta, elas soam uma oitava abaixo. As duas pautas superiores são as mãos no mesmo manual. O PDF e o MSCZ têm diagramações diferentes. Na v2, o vermelho marca notas incertas.':'Toque como está escrito no manual inferior. A reprodução faz o registro de 16 pés soar uma oitava abaixo. A pauta de baixo está em altura sonora.';
@@ -380,9 +549,10 @@ function mostrarAudio(){
   'Original e '+name+' juntos nos dois fones.',
   'Esquerdo · original     /     Direito · '+name
  ][mode];
- $('soundtitle').textContent=$('speaker').hidden?['Original','Só partitura','Juntos','Fones E/D'][mode]:'Saída de áudio';
+ $('soundtitle').textContent=$('speaker').hidden?rotulosAudio[mode]:'Saída de áudio';
 }
-$('sound').onclick=()=>{$('speaker').hidden=!$('speaker').hidden;$('sound').setAttribute('aria-expanded',String(!$('speaker').hidden));mostrarAudio();ajustar()};
+function saidaAberta(abrir){$('speaker').hidden=!abrir;$('sound').setAttribute('aria-expanded',String(!$('speaker').hidden));mostrarAudio();ajustar()}
+$('sound').onclick=()=>saidaAberta($('speaker').hidden);
 function stop(){
  if(!source)return;try{source.stop()}catch{}source.disconnect();source=null;
 }
@@ -568,133 +738,796 @@ sheet.onclick=e=>{if(e.target===sheet){const b=sheet.getBoundingClientRect();if(
 all('[data-panel]').forEach(m=>m.onclick=()=>abrirPainel(m.dataset.panel));
 modos.forEach((m,i)=>m.onclick=()=>modeSet(i));
 all('[data-go]').forEach(m=>m.onclick=()=>{if(sheet.open)sheet.close();seek(+m.dataset.go);if(v.paused&&!pending)play()});
-window.onkeydown=e=>{if(sheet.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,input,button,a'))return;if(e.key===' '){e.preventDefault();play()}if(/^[1-4]$/.test(e.key))modeSet(+e.key-1)};
+window.onkeydown=e=>{if(sheet.open||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select,input,button,a,textarea,[contenteditable]')||e.target.closest?.('#sala,#pedido,#acoesAoVivo'))return;if(e.key===' '){e.preventDefault();play()}if(/^[1-4]$/.test(e.key))modeSet(+e.key-1)};
 function ajustar(){
  if(sheet.open)return;
  const root=document.documentElement;delete root.dataset.ajuste;
  const sec=$('console');
  if($('resources').offsetHeight&&sec.scrollHeight>sec.clientHeight+2)root.dataset.ajuste='curto';
+ if(sec.clientHeight&&sec.scrollHeight>sec.clientHeight+2)root.dataset.ajuste='compacto';
 }
 window.onresize=ajustar;
 const inicial=opcoes();
 trocar(inicial.ed,inicial.tone,inicial.mode,false);
 player.classList.add('ready');
 v.controls=false;
-// Presença efêmera. Nenhum identificador pessoal é lido no carregamento.
+// Uma ação humana assume o controle. Os callbacks nativos do outro player
+// apenas acertam som e posição, sem reenviar o estado recebido à dupla.
+function controlesDaSala(enviar,avisar,exibir){
+ const alvos=new Map();
+ for(const id of ['film','play','scrub','tone','bar','prev','next','solo','loop','sound','staff','zoom','mscopen','theme','rev','close','getFiles','scorefull','system']){
+  alvos.set(id,$(id));
+ }
+ edicoes.forEach(n=>alvos.set('ed-'+n.dataset.edition,n));
+ modos.forEach(n=>alvos.set('modo-'+n.dataset.mode,n));
+ alvos.set('detalhes',document.querySelector('[data-panel=detalhes]'));
+ alvos.forEach((node,key)=>{if(node)node.dataset.live=key});
+ let chave='',lider=false,rev=0,desvio=0,metade=0,espera=false,ultima=null,
+     enviado=-Infinity,realcado=null,temporario=0,painelPendente=false,acaoPendente='',quadro=0;
+ const rotulo=()=>versoes[ed][0]+' · '+rotulosAudio[mode]+' · '+D.timbres[tone].nome;
+ const status=()=>rotulo()+' · '+(loop>=0?'↻ ':'')+'Compasso '+(bar(target??v.currentTime)+1);
+ const ativo=()=>!!chave;
+ function preparar(){
+  // Chamado no clique de quem convida ou aceita, inclusive no celular.
+  try{getContext().resume().catch(()=>{})}catch{}
+  enviar({type:'relogio',local:Date.now()});
+ }
+ function relogio(m){
+  const idaVolta=Date.now()-m.local;
+  if(idaVolta<0||idaVolta>2000)return;
+  metade=idaVolta/2;desvio=m.now+metade-Date.now();
+ }
+ function dados(control=''){
+  const tocando=(!v.paused&&!v.ended)||pending||(drag&&resumeAfterDrag);
+  return {ed,mode,tone,t:Math.max(0,Math.min(end,target??v.currentTime)),loop,
+   play:tocando,wait:tocando&&(pending||espera||drag||v.seeking||v.readyState<2),
+   expanded:!$('speaker').hidden,light:document.documentElement.dataset.tema==='claro',
+   panel:sheet.open&&panel?panel.id:'',scroll:sheet.open?Math.max(0,Math.min(1,sheet.scrollTop/Math.max(1,sheet.scrollHeight-sheet.clientHeight))):0,control};
+ }
+ function publicar(user=false,control=''){
+  if(!chave||(!lider&&!user))return;
+  if(user){lider=true;ultima=null}
+  enviado=performance.now();
+  const data=dados(control);
+  enviar({type:'estado',kind:'sync',key:chave,user,data,delay:Math.min(metade,600)});
+  exibir(status());
+ }
+ function posicao(m){
+  const a=m.data;
+  let t=a.t;
+  if(a.play&&!a.wait){
+   // Tempo transcorrido durante trânsito, troca de vídeo e decodificação.
+   t+=Math.max(0,(Date.now()+desvio-m.at)/1000);
+   if(a.loop>=0&&t>=T[a.loop+1]){
+    const periodo=T[a.loop+1]-T[a.loop];
+    t=T[a.loop]+(t-T[a.loop])%periodo;
+   }
+  }
+  return Math.min(end,t);
+ }
+ function alinhar(m,forcar=false){
+  if(!m||lider||!chave||m.key!==chave||drag)return;
+  const a=m.data,t=posicao(m),limite=a.play&&!a.wait?(forcar?.045:.14):.012;
+  if(Math.abs((target??v.currentTime)-t)>limite)seek(t);
+  loop=a.loop;
+  $('loop').setAttribute('aria-pressed',String(loop>=0));
+ }
+ function realcar(k){
+  clearTimeout(temporario);
+  realcado?.classList.remove('remotoAtivo');
+  realcado=alvos.get(k);
+  if(!realcado)return;
+  realcado.classList.add('remotoAtivo');
+  temporario=setTimeout(()=>realcado?.classList.remove('remotoAtivo'),480);
+ }
+ function painelRemoto(){
+  if(!ultima||lider||!ativo())return;
+  const a=ultima.data;
+  if(sheet.open&&panel?.id!==a.panel){
+   painelPendente=true;sheet.close();return;
+  }
+  if(!a.panel)return;
+  if(!sheet.open){
+   if(panel){painelPendente=true;return}
+   if(!['detalhes','historico','arquivos','ampliar'].includes(a.panel))return;
+   abrirPainel(a.panel);
+  }
+  if(sheet.open&&Math.abs(sheet.scrollTop-a.scroll*(sheet.scrollHeight-sheet.clientHeight))>2)
+   sheet.scrollTop=a.scroll*Math.max(0,sheet.scrollHeight-sheet.clientHeight);
+ }
+ function pausar(){
+  if(pending){pending=false;geracao++;transport()}
+  if(!v.paused)v.pause();
+  stop();
+ }
+ function receber(m){
+  if(!chave||m.key!==chave||m.rev<=rev)return;
+  rev=m.rev;
+  if(m.type==='lider'){lider=true;ultima=null;return}
+  if(m.type!=='estado'||!m.data)return;
+  if(drag&&!m.user)return;
+  const a=m.data;
+  if(!Object.hasOwn(E,a.ed)||!Object.hasOwn(E[a.ed].timbres,a.tone)||!matrices[a.mode])return;
+  const primeiro=!ultima,alterar=a.ed!==ed||a.tone!==tone;
+  lider=false;ultima=m;
+  if(m.user&&drag){drag=false;resumeAfterDrag=false}
+  if(alterar||!a.play||a.wait)pausar();
+  if(alterar||mode!==a.mode){
+   trocar(a.ed,a.tone,a.mode,false);updateURL(true);
+   if(alterar&&sheet.open&&panel?.id==='ampliar')zoom();
+  }
+  if(a.light!==(document.documentElement.dataset.tema==='claro'))tema(a.light,false);
+  if(a.expanded===$('speaker').hidden)saidaAberta(a.expanded);
+  alinhar(m,primeiro||m.user);
+  if(a.play&&!a.wait&&v.paused&&!pending&&posicao(m)<end-.025){
+   iniciar(++geracao).then(()=>{
+    if(ultima===m&&!lider&&!pending&&v.paused&&a.play&&!a.wait&&!v.ended)
+      avisar('Toque em Reproduzir para liberar o som neste aparelho.');
+   });
+  }
+  if(m.user||primeiro)painelRemoto();
+  if(m.user&&a.control)realcar(a.control);
+  exibir(status());
+ }
+ function acao(control){
+  if(!chave)return;
+  if(control==='scrub'&&drag&&performance.now()-enviado<65)return;
+  publicar(true,control);
+ }
+ function clicar(e){
+  if(!chave)return;
+  const k=e.target.closest?.('[data-live]')?.dataset.live;
+  if(k&&!['scrub','tone','bar'].includes(k))acao(k==='system'?'staff':k);
+  else if(e.target.closest?.('[data-go]'))acao('solo');
+  else if(e.target===sheet&&!sheet.open)acao('close');
+ }
+ document.addEventListener('click',clicar);
+ document.addEventListener('input',e=>{if(e.target===scrub)acao('scrub')});
+ document.addEventListener('change',e=>{if(['tone','bar','scrub'].includes(e.target.id))acao(e.target.id)});
+ for(const k of ['pointerdown','pointerup','pointercancel','lostpointercapture']){
+  scrub.addEventListener(k,()=>{if(k!=='lostpointercapture'||drag)acao('scrub')});
+ }
+ window.addEventListener('keydown',e=>{
+  if(!chave||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('#sala,#pedido,#acoesAoVivo'))return;
+  if(e.target===scrub&&/^(Arrow|Home|End)/.test(e.key)){acao('scrub');return}
+  if(sheet.open||e.target.matches('input,select,button,a,textarea,[contenteditable]'))return;
+  if(e.key===' ')acao('play');else if(/^[1-4]$/.test(e.key))acao('modo-'+(+e.key-1));
+ });
+ for(const nome of ['popstate','hashchange'])window.addEventListener(nome,()=>acao(''));
+ sheet.addEventListener('cancel',()=>{acaoPendente='close'});
+ sheet.addEventListener('close',()=>{
+  if(painelPendente){painelPendente=false;painelRemoto()}
+  else if(acaoPendente){acao(acaoPendente);acaoPendente=''}
+ });
+ let rolagemManual=false;
+ for(const tipo of ['wheel','touchmove','pointerdown','keydown'])sheet.addEventListener(tipo,()=>{rolagemManual=true},{passive:true});
+ sheet.addEventListener('scroll',()=>{
+  if(!ativo()||!rolagemManual||quadro)return;
+  quadro=requestAnimationFrame(()=>{quadro=0;if(sheet.open&&performance.now()-enviado>75)acao('')});
+ },{passive:true});
+ sheet.addEventListener('scrollend',()=>{if(rolagemManual&&sheet.open)acao('');rolagemManual=false});
+ v.addEventListener('waiting',()=>{espera=true;if(lider)publicar()});
+ v.addEventListener('playing',()=>{espera=false;if(lider)publicar();else alinhar(ultima,true)});
+ v.addEventListener('pause',()=>{espera=false;if(lider&&!drag)publicar()});
+ v.addEventListener('seeked',()=>{if(lider&&!drag&&performance.now()-enviado>40)publicar()});
+ v.addEventListener('timeupdate',()=>{
+  if(lider&&!v.paused&&!drag&&performance.now()-enviado>=700)publicar();
+ });
+ v.addEventListener('ended',()=>{if(lider)publicar()});
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&chave){
+   enviar({type:'relogio',local:Date.now()});
+   if(lider)publicar();else alinhar(ultima,true);
+  }
+ });
+ function iniciarDupla(m,self,cor){
+  chave=m.key;rev=0;lider=m.leader===self;ultima=null;
+  document.documentElement.style.setProperty('--par',cor);
+  enviar({type:'relogio',local:Date.now()});
+  if(lider)publicar();else exibir('Conectando os dois players…');
+ }
+ function sair(){
+  chave='';lider=false;ultima=null;painelPendente=false;acaoPendente='';rolagemManual=false;
+  if(quadro)cancelAnimationFrame(quadro);quadro=0;
+  realcar('');exibir('');
+ }
+ return {alvos,preparar,iniciarDupla,sair,receber,relogio,status};
+}
+// Áudio mono da chamada. Um fluxo separado do player e da mistura E/D.
+// O worklet só existe enquanto o microfone desta pessoa está ativado.
+function processadorDaVoz(){
+ class MicrofonePM extends AudioWorkletProcessor{
+  constructor(){
+   super();
+   this.amostras=new Int16Array(720);
+   this.i=0;this.soma=0;this.n=0;this.fase=0;
+   this.ativo=true;
+   this.port.onmessage=()=>{this.ativo=false};
+  }
+  process(inputs){
+   if(!this.ativo)return false;
+   const canal=inputs[0]?.[0];
+   if(!canal)return true;
+   // A duração do pacote independe da taxa nativa (em geral 44,1 ou 48 kHz).
+   for(let j=0;j<canal.length;j++){
+    this.soma+=canal[j];this.n++;this.fase+=24000;
+    if(this.fase<sampleRate)continue;
+    this.fase-=sampleRate;
+    this.amostras[this.i++]=Math.round(Math.max(-1,Math.min(1,this.soma/this.n))*32767);
+    this.soma=0;this.n=0;
+    if(this.i===720){
+     const pacote=this.amostras.buffer;
+     this.port.postMessage(pacote,[pacote]);
+     this.amostras=new Int16Array(720);this.i=0;
+    }
+   }
+   return true;
+  }
+ }
+ registerProcessor('microfone-pm',MicrofonePM);
+}
+
+function vozDaSala(enviar,transmitir,avisar){
+ let chave='',cabecalho=null,geracaoMic=0,media=null,entrada=null,mic=null,saida=null,instalado=null;
+ let ouvindo=true,remoto=false,pedindo=false,proximo=0,ultimoPico=0;
+ const fontes=new Set(),botao=$('microfone'),curto=$('atalhoMic'),ouvir=$('ouvirVoz');
+ function redesenhar(){
+  const rotulo=pedindo?'Cancelar ativação':media?'Desligar meu microfone':'Ativar meu microfone';
+  botao.querySelector('span').textContent=rotulo;
+  curto.title=rotulo;
+  for(const b of [botao,curto]){
+   b.setAttribute('aria-pressed',String(!!media));
+   b.setAttribute('aria-label',rotulo);
+  }
+  ouvir.textContent=ouvindo?'Silenciar voz':'Ouvir voz';
+  ouvir.setAttribute('aria-pressed',String(ouvindo));
+  $('vozEstado').textContent=(remoto?(ouvindo?'Voz conectada':'Voz silenciada'):'O outro microfone está desligado')+
+   ' · '+(media?'Seu microfone está ligado':pedindo?'Aguardando permissão':'Seu microfone está desligado');
+ }
+ function preparar(){
+  // Gesto de quem ligou ou aceitou. Esta etapa só desbloqueia a saída.
+  try{getContext().resume().catch(()=>avisar('Toque em Ouvir voz para liberar o áudio.'))}
+  catch{avisar('A saída de áudio está indisponível neste navegador.')}
+ }
+ function ligar(m){
+  encerrar();
+  const c=getContext();
+  chave=m.key;cabecalho=new TextEncoder().encode(chave);
+  saida=c.createGain();saida.connect(c.destination);
+  ouvindo=true;remoto=false;proximo=0;
+  redesenhar();
+ }
+ function limparSaida(){
+  for(const s of fontes){try{s.stop();s.disconnect()}catch{}}
+  fontes.clear();proximo=0;ultimoPico=0;
+  $('somChamada').dataset.falando='nao';
+ }
+ function escutar(){
+  if(!chave)return;
+  preparar();
+  ouvindo=!ouvindo;
+  saida.gain.value=ouvindo?1:0;
+  if(!ouvindo)limparSaida();
+  redesenhar();
+ }
+ function receberMic(m){
+  if(!chave||m.key!==chave)return;
+  remoto=m.on===true;
+  if(!remoto)limparSaida();
+  redesenhar();
+ }
+ function receberAudio(pacote){
+  if(!chave||!ouvindo||!remoto||pacote.byteLength!==1476||!saida)return;
+  const bytes=new Uint8Array(pacote);
+  for(let i=0;i<36;i++)if(bytes[i]!==cabecalho[i])return;
+  const c=getContext();
+  if(c.state&&c.state!=='running')return;
+  const agora=c.currentTime;
+  if(proximo>agora+.245)return;
+  const som=c.createBuffer(1,720,24000);
+  const dados=som.getChannelData(0),pcm=new Int16Array(pacote,36);
+  let pico=0;
+  for(let i=0;i<720;i++){dados[i]=pcm[i]/32768;pico=Math.max(pico,Math.abs(dados[i]))}
+  if(pico>.03)ultimoPico=agora;
+  const ativo=agora-ultimoPico<.26?'sim':'nao';
+  if($('somChamada').dataset.falando!==ativo)$('somChamada').dataset.falando=ativo;
+  // Compensar pequenos intervalos de rede, sem acumular fala antiga.
+  if(proximo<agora+.006)proximo=agora+.068;
+  const s=c.createBufferSource();
+  s.buffer=som;s.connect(saida);
+  fontes.add(s);s.onended=()=>{s.disconnect();fontes.delete(s)};
+  s.start(proximo);proximo+=.03;
+ }
+ function pararMic(notificar=true){
+  geracaoMic++;pedindo=false;
+  if(mic){mic.port.onmessage=null;mic.port.postMessage('parar');mic.port.close();mic.disconnect();mic=null}
+  if(entrada){entrada.disconnect();entrada=null}
+  if(media){
+   const ref=media;media=null;
+   for(const t of ref.getTracks()){t.onended=null;t.stop()}
+   if(notificar&&chave)enviar({type:'mic',kind:'voice',key:chave,on:false});
+  }
+  redesenhar();
+ }
+ async function alternarMic(){
+  if(!chave)return;
+  if(media||pedindo){pararMic();return}
+  const c=getContext();
+  if(!window.navigator.mediaDevices?.getUserMedia||!c.audioWorklet||typeof AudioWorkletNode!=='function'){
+   avisar('Microfone indisponível aqui. Abra a página em HTTPS num navegador com suporte a áudio ao vivo.');return;
+  }
+  preparar();
+  const id=++geracaoMic;
+  pedindo=true;redesenhar();
+  try{
+   if(!instalado){
+    const url=URL.createObjectURL(new Blob(['('+processadorDaVoz.toString()+')()'],{type:'text/javascript'}));
+    instalado=c.audioWorklet.addModule(url).catch(erro=>{instalado=null;throw erro}).finally(()=>URL.revokeObjectURL(url));
+   }
+   await instalado;
+   if(id!==geracaoMic||!chave)return;
+   const fluxo=await window.navigator.mediaDevices.getUserMedia({video:false,audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+   if(id!==geracaoMic||!chave){fluxo.getTracks().forEach(t=>t.stop());return}
+   media=fluxo;pedindo=false;
+   entrada=c.createMediaStreamSource(media);
+   mic=new AudioWorkletNode(c,'microfone-pm',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
+   mic.port.onmessage=ev=>{
+    if(id!==geracaoMic||!chave||!media||ev.data.byteLength!==1440)return;
+    const b=new Uint8Array(1476);
+    b.set(cabecalho);b.set(new Uint8Array(ev.data),36);
+    transmitir(b.buffer);
+   };
+   for(const faixa of media.getAudioTracks())faixa.onended=()=>{
+    if(id!==geracaoMic)return;
+    pararMic();avisar('O microfone foi desconectado.');
+   };
+   // A saída do processador fica em zero. A voz local nunca volta aos fones.
+   entrada.connect(mic);mic.connect(c.destination);
+   enviar({type:'mic',kind:'voice',key:chave,on:true});
+   redesenhar();
+  }catch(e){
+   if(id!==geracaoMic)return;
+   pararMic();
+   const erro={NotAllowedError:'Permissão de microfone negada. Você continua ouvindo.',NotFoundError:'Nenhum microfone foi encontrado.',NotReadableError:'Não consegui acessar o microfone. Confira o dispositivo escolhido.'};
+   avisar(erro[e.name]||'O microfone não abriu. Você pode tentar novamente.');
+  }
+ }
+ function encerrar(){
+  pararMic(false);limparSaida();saida?.disconnect();
+  saida=null;chave='';cabecalho=null;remoto=false;
+ }
+ botao.onclick=curto.onclick=alternarMic;
+ ouvir.onclick=escutar;
+ return {ligar,preparar,encerrar,receberMic,receberAudio};
+}
+// Presença pública, conversa particular e escuta em dupla. Nada é enviado pelo HTML local.
 ;(()=>{
  'use strict';
- const room='livecursor.agnos.com.br/escola/berklee-2026-09-26';
- const panel=$('presence'),who=$('who'),action=$('hideCursor'),login=$('identify'),status=$('presenceStatus');
- const other=new Map(),zones=new Map(all('[data-zone]').map(n=>[n.dataset.zone,n]));
- const pref='pm-compartilhar-cursor';
- const permitido=!assets&&location.origin==='https://procuromusicos.org'&&'WebSocket' in window;
- let enabled=true,sock=null,last=0,shown=false,popup,identified=false;
- try{enabled=localStorage.getItem(pref)!=='nao'}catch{}
- function label(n,text){
-  $('online').textContent=n;who.textContent=text;panel.title=text;
-  panel.setAttribute('aria-label','Cursores ao vivo · '+text);
+ const sala=$('sala'),painel=$('presence'),status=$('presenceStatus'),avatares=$('avatars'),pedido=$('pedido');
+ if(assets||location.origin!=='https://procuromusicos.org'||!('WebSocket' in window))return;
+ const servidor='livecursor.agnos.com.br/escola/berklee-2026-09-26';
+ // Fragmentos de sala separam o ensaio de quem usa a página principal.
+ const codigo=new URLSearchParams(location.hash.slice(1)).get('sala');
+ const salaNoLink=/^[0-9a-f]{32}$/.test(codigo)?'?sala='+codigo:'';
+ if(salaNoLink)$('privacidade').textContent='Nesta sala você vê apenas quem abriu o mesmo link. A escuta em dupla e a chamada precisam de convite.';
+ const outros=new Map(),zonas=new Map(all('[data-zone]').map(n=>[n.dataset.zone,n]));
+ const pref='pm-compartilhar-cursor',sessao='pm-perfil-visita';
+ const cursor=$('pointers'),login=$('identify'),acao=$('hideCursor'),atalhos=$('acoesAoVivo');
+ const par={sync:null,voice:null};
+ const texto=(id,t)=>{$(id).textContent=t};
+ let self=null,ws=null,visivel=true,mostrado=false,ultimo=0,popup=null,escolhido='',convite=null;
+ let aviso=null;
+ const cor=p=>/^#[a-f0-9]{6}$/i.test(p?.color)?p.color:'#535886';
+ const nome=p=>p?.name?.replace(/^Anônimo · /,'')||'Visitante';
+ const atual=()=>par.voice?.peer||par.sync?.peer||convite?.peer||'';
+ const noAr=()=>ws?.readyState===1&&!!self;
+ try{visivel=localStorage.getItem(pref)!=='nao'}catch{}
+ painel.hidden=false;
+ document.querySelector('.editions').after(atalhos);
+ function avisar(msg){
+  status.textContent=msg;
+  if(!sala.hidden||!msg)return;
+  const n=$('notice');n.textContent=msg;n.hidden=false;
+  clearTimeout(aviso);aviso=setTimeout(()=>{n.hidden=true},3800);
  }
- function count(n){
-  $('online').textContent=n===1?'1 online':n+' online';
-  panel.title=who.textContent+' · '+$('online').textContent;
-  panel.setAttribute('aria-label','Cursores ao vivo · '+panel.title);
+ function enviar(m){
+  if(ws?.readyState!==1||ws.bufferedAmount>32768)return false;
+  ws.send(JSON.stringify(m));return true;
  }
- function closeAll(){
-  const old=sock;sock=null;if(old)old.close();
-  shown=false;identified=false;other.clear();$('pointers').replaceChildren();panel.dataset.state='off';
-  login.disabled=true;action.textContent=enabled?'Reconectar':'Ligar cursores';
+ function transmitir(pacote){
+  if(par.voice&&ws?.readyState===1&&ws.bufferedAmount<8856)ws.send(pacote);
  }
- function drawPeer(p){
-  const el=p.el,zone=zones.get(p.zona);
-  const r=zone?zone.getBoundingClientRect():{width:innerWidth,height:innerHeight,left:0,top:0};
-  const x=r.left+r.width*p.x,y=r.top+r.height*p.y;
-  el.hidden=!p.visible||!r.width||!r.height||sheet.open||x<0||x>innerWidth||y<0||y>innerHeight;
-  if(el.hidden)return;
-  el.classList.toggle('right',x>innerWidth-180);
-  el.classList.toggle('bottom',y>innerHeight-52);
-  el.style.transform='translate3d('+Math.round(x)+'px,'+Math.round(y)+'px,0)';
+ const som=vozDaSala(enviar,transmitir,avisar);
+ const duo=controlesDaSala(enviar,avisar,estado=>{
+  if(par.sync?.peer===escolhido)texto('estadoPlayer',estado);
+ });
+ function el(tag,classe,txt){
+  const n=document.createElement(tag);
+  if(classe)n.className=classe;
+  if(txt!==undefined)n.textContent=txt;
+  return n;
  }
- function addPeer(person){
-  const p=other.get(person.id)||{},el=p.el||document.createElement('div');
-  if(!p.el){
-   el.className='remote';el.hidden=true;
-   el.innerHTML='<svg viewBox="0 0 20 22" width="18" height="20" aria-hidden="true"><path d="M1 1L17 12H10L7 20Z" fill="currentColor" stroke="white" stroke-width="1.4" stroke-linejoin="round"/></svg><span></span>';
-   $('pointers').append(el);
+ function icone(id){
+  const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),u=document.createElementNS(ns,'use');
+  u.setAttribute('href','#'+id);s.append(u);s.setAttribute('aria-hidden','true');return s;
+ }
+ function avatar(p){
+  const a=el('span','perfil');
+  a.style.setProperty('--cor',cor(p));
+  a.title=nome(p)+(p.id===self?.id?' · você':'');
+  a.append(el('span','',p.verified?nome(p)[0].toUpperCase():p.icon));
+  if(p.verified&&/^https:\/\/lh[0-9]+\.googleusercontent\.com\//i.test(p.photo||'')){
+   const img=new Image();
+   img.referrerPolicy='no-referrer';img.alt='';img.onerror=()=>img.remove();
+   img.src=p.photo;a.append(img);
   }
-  el.lastElementChild.textContent=person.name;
-  el.style.setProperty('--cor',/^#[a-f0-9]{6}$/i.test(person.color)?person.color:'#40628d');
-  Object.assign(p,person,{el});other.set(person.id,p);drawPeer(p);
+  return a;
  }
- function redraw(){other.forEach(drawPeer)}
- function open(){
-  closeAll();
-  status.textContent='';
-  if(!permitido){panel.hidden=true;return}
-  if(!enabled){label('Desligado','Seu ponteiro está oculto.');return}
-  label('Conectando','Entrando como anônimo…');
-  action.textContent='Desligar cursores';
-  let ws;
-  try{ws=new WebSocket('wss://'+room)}catch{label('Sem conexão','Os cursores estão indisponíveis.');action.textContent='Reconectar';return}
-  sock=ws;
-  ws.onmessage=e=>{
-   if(ws!==sock)return;
-   let m;try{m=JSON.parse(e.data)}catch{return}
-   if(m.type==='hello'){
-    panel.dataset.state='online';login.disabled=false;
-    label('Ao vivo','Você aparece como '+m.self.name+'.');m.peers.forEach(addPeer);count(m.count);
-   }else if(m.type==='eu'){
-    identified=true;login.disabled=true;status.textContent='Seu primeiro nome está visível nesta visita.';
-    label($('online').textContent,'Você aparece como '+m.name+'.');
-   }else if(m.type==='count')count(m.count);
-   else if(m.type==='join')addPeer(m.peer);
-   else if(m.type==='leave'){other.get(m.id)?.el.remove();other.delete(m.id)}
-   else if(m.type==='cursor'&&other.has(m.id)){
-    const p=other.get(m.id);Object.assign(p,{x:m.x,y:m.y,zona:m.zona,visible:m.visible});drawPeer(p);
+ function cabecalho(rotulo=''){
+  const gente=[self,...outros.values()].filter(Boolean);
+  const total=gente.length;
+  const nomes=gente.map(p=>nome(p)+(p===self?' (você)':'')).join(', ');
+  const label=rotulo||total+' online';
+  texto('online',label);painel.dataset.state=total?'online':'off';
+  painel.title=(nomes?nomes+' · ':'')+'Abrir sala, conversar ou ouvir juntos';
+  painel.setAttribute('aria-label',label+' · '+painel.title);
+  avatares.replaceChildren(...gente.slice(0,3).map(avatar));
+  atualizarContador();ajustar();
+ }
+ function atualizarContador(){
+  const novas=[...outros.values()].reduce((a,p)=>a+p.naoLidas,0);
+  $('novas').hidden=!novas;texto('novas',novas>99?'99+':novas);
+ }
+ function linha(p,detalhe,tag='div'){
+  const l=el(tag,'pessoa'),n=el('span','identidade');
+  n.append(el('strong','',nome(p)+(p===self?' · você':'')),el('small','',detalhe));
+  l.append(avatar(p),n);
+  if(p.naoLidas)l.append(el('span','contador',p.naoLidas));
+  return l;
+ }
+ function botoes(p){
+  const item=el('div','linhaPessoa');
+  const livre=!atual()||p.id===atual();
+  const l=linha(p,p.ignorado?'Ignorado':p.id===atual()?'Em dupla com você':p.verified?'Perfil Agnos':'Visitante','button');
+  l.onclick=()=>mostrar(p.id);item.append(l);
+  if(!p.ignorado){
+   for(const [id,tipo,label] of [['dupla','sync','Ouvir com '],['conversa','chat','Mensagem para '],['tel','voice','Ligar para ']]){
+    const b=el('button','rapido');
+    b.title=label+nome(p);b.setAttribute('aria-label',b.title);
+    b.append(icone(id));b.disabled=(!livre||!!convite)&&tipo!=='chat';
+    b.onclick=()=>{
+     mostrar(p.id);
+     if(tipo==='chat')$('escrever').focus();
+     else if(!par[tipo])convidar(tipo);
+    };
+    item.append(b);
    }
-  };
-  ws.onclose=()=>{
-   if(sock!==ws)return;
-   closeAll();label('Sem conexão','A sala de cursores está desconectada.');
-  };
+  }
+  return item;
  }
- function send(data){if(sock?.readyState===1&&sock.bufferedAmount<8192)sock.send(JSON.stringify(data))}
- function hide(){if(shown){shown=false;send({type:'cursor',x:0,y:0,zona:'tela',visible:false})}}
- const clamp=x=>Math.min(1,Math.max(0,Math.round(x*1000)/1000));
- function move(e){
-  if(sock?.readyState!==1||sheet.open||document.hidden){hide();return}
-  const t=performance.now();if(shown&&t-last<45)return;
-  const node=e.target.closest?.('[data-zone]');
-  const r=node?node.getBoundingClientRect():{left:0,top:0,width:innerWidth,height:innerHeight};
-  if(!r.width||!r.height)return;
-  last=t;shown=true;
-  send({type:'cursor',visible:true,zona:node?.dataset.zone||'tela',x:clamp((e.clientX-r.left)/r.width),y:clamp((e.clientY-r.top)/r.height)});
+ function redesenharLista(){
+  const itens=[];
+  if(self)itens.push(linha(self,self.verified?'Perfil Agnos · visível nesta aba':'Visitante · avatar automático'));
+  for(const p of outros.values())itens.push(botoes(p));
+  $('pessoas').replaceChildren(...itens);
+  $('vazio').hidden=outros.size>0;
+  $('vazio').textContent=noAr()?'Aguardando outra pessoa abrir esta página.':visivel?'Conecte-se para ver quem está aqui.':'Seu ponteiro está oculto. Você está fora da sala.';
+  login.disabled=!noAr();login.hidden=!noAr();
+  login.textContent=self?.verified?'Voltar a anônimo':'Mostrar meu perfil Agnos';
+  acao.textContent=noAr()?'Sair da sala':visivel?'Reconectar':'Entrar na sala';
  }
- action.onclick=()=>{
-  enabled=!sock;
-  try{localStorage.setItem(pref,enabled?'sim':'nao')}catch{}
-  open();
+ function posicionar(){
+  const r=painel.getBoundingClientRect(),vv=window.visualViewport;
+  const disponivel=vv?.height||innerHeight,top=vv?.offsetTop||0;
+  const y=top+(disponivel<530?7:Math.max(8,Math.min(r.bottom+9,80)));
+  const x=Math.min(Math.max(10,innerWidth-r.right),Math.max(10,innerWidth-395));
+  sala.style.setProperty('--pos-x',x+'px');sala.style.setProperty('--pos-y',y+'px');
+  sala.style.maxHeight=Math.max(120,disponivel-(y-top)-11)+'px';
+  if(!sala.hidden&&document.activeElement===$('escrever'))$('escrever').scrollIntoView({block:'nearest'});
+ }
+ function atividade(){
+  const ativo=atual(),p=outros.get(ativo);
+  atalhos.hidden=!p;
+  if(p){
+   const ac=convite?'Aguardando':par.voice?(par.sync?'Voz e escuta':'Chamada'):'Ouvindo com';
+   texto('comQuem',ac+' '+nome(p));
+   $('atalhoMic').hidden=!par.voice;
+   $('painelAtivo').querySelector('use').setAttribute('href',par.voice?'#tel':'#dupla');
+   $('desligar').title=convite?'Cancelar convite':'Encerrar a sessão em dupla';
+   $('desligar').setAttribute('aria-label',$('desligar').title);
+  }
+  const q=outros.get(escolhido);
+  if(q){
+   $('par').replaceChildren(linha(q,q.ignorado?'Você ignorou esta pessoa nesta visita':q.verified?'Perfil Agnos':'Visitante'));
+   for(const [k,btn,antes,depois] of [['sync',$('acompanhar'),'Ouvir juntos','Parar de ouvir juntos'],['voice',$('ligar'),'Ligar','Desligar']]){
+    const ligado=par[k]?.peer===q.id,aguardando=convite?.kind===k&&convite.peer===q.id;
+    btn.disabled=q.ignorado||!!(ativo&&ativo!==q.id)||!!(convite&&!aguardando&&!ligado);
+    btn.classList.toggle('fim',ligado||aguardando);
+    btn.querySelector('span').textContent=aguardando?'Cancelar convite':ligado?depois:antes;
+   }
+   $('somChamada').hidden=par.voice?.peer!==q.id;
+   texto('estadoPlayer',par.sync?.peer===q.id?duo.status():convite?.peer===q.id?'Aguardando resposta…':'');
+   $('escrever').disabled=$('chat').querySelector('button').disabled=q.ignorado;
+   $('ignorar').disabled=q.ignorado;
+  }
+  if(!sala.hidden&&!escolhido)redesenharLista();
+  ajustar();
+ }
+ function salvarRascunho(){
+  const p=outros.get(escolhido);if(p)p.rascunho=$('escrever').value;
+  $('escrever').value='';
+ }
+ function mostrar(id=''){
+  salvarRascunho();
+  const p=outros.get(id);
+  escolhido=p?id:'';
+  status.textContent='';$('notice').hidden=true;
+  sala.hidden=false;painel.setAttribute('aria-expanded','true');
+  texto('tituloSala',p?'Conversa particular':'Pessoas online');
+  $('listaSala').hidden=!!p;
+  $('dueto').hidden=$('voltarSala').hidden=!p;
+  if(p){
+   p.naoLidas=0;atualizarContador();
+   $('escrever').value=p.rascunho||'';renderizarMensagens(p,true);
+  }else{$('mensagens').replaceChildren();$('par').replaceChildren()}
+  atividade();posicionar();ocultar();
+ }
+ function fechar(devolver=false){
+  salvarRascunho();
+  sala.hidden=true;escolhido='';painel.setAttribute('aria-expanded','false');
+  $('mensagens').replaceChildren();$('par').replaceChildren();
+  if(devolver)painel.focus();
+ }
+ function renderizarMensagens(p,irAteOFim=false){
+  const caixa=$('mensagens'),base=caixa.scrollTop,perto=caixa.scrollHeight-base-caixa.clientHeight<48;
+  const linhas=p.conversa.map(m=>{
+   const l=el('p',m.mine?'minha':'',m.text),data=new Date(m.at);
+   const t=el('time','',data.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
+   t.dateTime=data.toISOString();l.append(t);return l;
+  });
+  caixa.replaceChildren(...linhas);
+  caixa.scrollTop=irAteOFim||perto?caixa.scrollHeight:base;
+ }
+ function mensagem(m){
+  const p=outros.get(m.peer);if(!p||p.ignorado)return;
+  p.conversa.push(m);if(p.conversa.length>120)p.conversa.shift();
+  if(escolhido===p.id&&!sala.hidden)renderizarMensagens(p,m.mine);
+  else if(!m.mine){
+   p.naoLidas++;atualizarContador();if(!sala.hidden&&!escolhido)redesenharLista();
+   avisar('Mensagem de '+nome(p)+' · abra os avatares para ler.');
+  }
+ }
+ $('chat').onsubmit=e=>{
+  e.preventDefault();
+  const p=outros.get(escolhido),campo=$('escrever'),text=campo.value.trim();
+  if(!p||!text||p.ignorado)return;
+  if(enviar({type:'chat',to:p.id,text})){p.rascunho=campo.value='';campo.focus()}
+  else avisar('A mensagem não foi enviada. Confira sua conexão.');
  };
+ $('ignorar').onclick=()=>{
+  const p=outros.get(escolhido);if(!p)return;
+  enviar({type:'ignorar',to:p.id});p.ignorado=true;p.conversa=[];p.el.hidden=true;
+  mostrar();avisar('Mensagens e convites dessa pessoa foram bloqueados nesta visita.');
+ };
+ function acionar(kind){
+  if(par[kind]){encerrar(par[kind]);return}
+  if(convite?.kind===kind){encerrar(convite);return}
+  convidar(kind);
+ }
+ function convidar(kind){
+  const p=outros.get(escolhido);
+  if(!p||p.ignorado||convite||par[kind]||(atual()&&atual()!==p.id))return;
+  if(kind==='voice')som.preparar();else duo.preparar();
+  if(!enviar({type:'convidar',kind,to:p.id}))avisar('A conexão com a sala caiu.');
+ }
+ function encerrar(m){
+  if(!m)return;
+  if(m.kind==='voice'&&par.voice?.key===m.key)som.encerrar();
+  if(m.kind==='sync'&&par.sync?.key===m.key)duo.sair();
+  if(!enviar({type:'encerrar',kind:m.kind,key:m.key}))ws?.close();
+ }
+ function receberConvite(m){
+  const p=outros.get(m.peer);
+  if(!p||p.ignorado)return;
+  convite=m;atividade();
+  if(m.outgoing){avisar('Convite enviado a '+nome(p)+'.');return}
+  if(sheet.open)sheet.close();
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  const ligar=m.kind==='voice';
+  texto('assunto',ligar?'Chamada de '+nome(p):'Ouvir com '+nome(p)+'?');
+  texto('explicar',ligar?'Vocês entram com o microfone desligado. Cada um pode ativar o seu quando quiser. A voz passa ao vivo pelo servidor da sala.':'A dupla começa na sua seleção. Vocês dois poderão trocar versão, timbre, botões, tema e posição do vídeo.');
+  texto('aceitar',ligar?'Atender':'Ouvir juntos');
+  $('recusar').disabled=$('aceitar').disabled=false;
+  pedido.hidden=false;
+  $('recusar').focus({preventScroll:true});
+ }
+ function responder(ok){
+  if(!convite||convite.outgoing)return;
+  if(ok){if(convite.kind==='voice')som.preparar();else duo.preparar()}
+  $('recusar').disabled=$('aceitar').disabled=true;
+  if(!enviar({type:'resposta',kind:convite.kind,key:convite.key,ok}))ws?.close();
+ }
+ function iniciar(m){
+  const p=outros.get(m.peer);
+  if(!p||p.ignorado||!convite||convite.key!==m.key){encerrar(m);return}
+  convite=null;pedido.hidden=true;par[m.kind]=m;
+  if(m.kind==='voice'){
+   try{som.ligar(m)}catch{encerrar(m);avisar('A saída de voz não abriu neste aparelho.');return}
+   mostrar(p.id);avisar('Chamada iniciada. Ative seu microfone quando quiser falar.');
+  }else{
+   fechar();duo.iniciarDupla(m,self.id,cor(p));
+   avisar('Escuta com '+nome(p)+'. Os dois controlam a reprodução.');
+  }
+  atividade();
+ }
+ function fim(m){
+  if(convite?.key===m.key){convite=null;pedido.hidden=true}
+  if(par[m.kind]?.key===m.key){
+   par[m.kind]=null;
+   if(m.kind==='voice')som.encerrar();else duo.sair();
+  }
+  atividade();
+  const erros={expirou:'O convite expirou.',recusou:m.local?'Convite recusado.':'A outra pessoa recusou.',cancelou:'Convite cancelado.',saida:'A outra pessoa saiu da página.'};
+  avisar(erros[m.reason]||(m.kind==='voice'?'Chamada encerrada.':'Escuta independente.'));
+ }
+ $('ligar').onclick=()=>acionar('voice');
+ $('acompanhar').onclick=()=>acionar('sync');
+ $('aceitar').onclick=()=>responder(true);
+ $('recusar').onclick=()=>responder(false);
+ $('painelAtivo').onclick=()=>mostrar(atual());
+ $('desligar').onclick=()=>{for(const m of [convite,par.voice,par.sync])if(m)encerrar(m)};
+ painel.onclick=()=>{
+  if(!sala.hidden){fechar();return}
+  const nova=[...outros.values()].find(p=>p.naoLidas);
+  mostrar(nova?.id||atual());
+ };
+ $('voltarSala').onclick=()=>mostrar();
+ $('fecharSala').onclick=()=>fechar(true);
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||sheet.open)return;
+  if(!pedido.hidden)responder(false);
+  else if(!sala.hidden)fechar(true);
+ });
+ document.addEventListener('pointerdown',e=>{
+  if(!sala.hidden&&!e.target.closest?.('#sala,#pedido,#presence,#acoesAoVivo'))fechar();
+ },true);
+ function desenhar(p){
+  const alvo=duo.alvos.get(p.control),zona=zonas.get(p.zona);
+  const ref=alvo||zona;
+  const r=ref?ref.getBoundingClientRect():{left:0,top:0,width:innerWidth,height:innerHeight};
+  const x=r.left+r.width*p.x,y=r.top+r.height*p.y;
+  const n=p.el;
+  n.hidden=!p.visible||p.ignorado||!r.width||!r.height||x<0||x>innerWidth||y<0||y>innerHeight||
+   (sheet.open&&!sheet.contains(ref));
+  if(n.hidden)return;
+  n.classList.toggle('right',x>innerWidth-180);
+  n.classList.toggle('bottom',y>innerHeight-52);
+  n.style.transform='translate3d('+Math.round(x)+'px,'+Math.round(y)+'px,0)';
+ }
+ function incluir(person){
+  const p=outros.get(person.id)||{conversa:[],naoLidas:0,rascunho:'',ignorado:false};
+  if(!p.el){
+   p.el=el('div','remote');p.el.hidden=true;
+   p.el.innerHTML='<svg viewBox="0 0 20 22" width="18" height="20" aria-hidden="true"><path d="M1 1L17 12H10L7 20Z" fill="currentColor" stroke="white" stroke-width="1.4" stroke-linejoin="round"/></svg><span></span>';
+   cursor.append(p.el);
+  }
+  Object.assign(p,person);
+  p.el.lastElementChild.textContent=nome(p);
+  p.el.style.setProperty('--cor',cor(p));outros.set(p.id,p);desenhar(p);
+ }
+ function atualizar(){outros.forEach(desenhar);if(!sala.hidden)posicionar()}
+ function ocultar(){
+  if(mostrado){mostrado=false;enviar({type:'cursor',x:0,y:0,zona:'tela',visible:false})}
+ }
+ const limitar=x=>Math.min(1,Math.max(0,Math.round(x*1000)/1000));
+ function apontar(e){
+  if(!noAr()||document.hidden||e.target.closest?.('#sala,#pedido,#presence,#acoesAoVivo,#notice')){ocultar();return}
+  const t=performance.now();if(mostrado&&t-ultimo<44)return;
+  const controle=e.target.closest?.('[data-live]'),zona=e.target.closest?.('[data-zone]');
+  const alvo=controle||zona;
+  if(sheet.open&&!controle){ocultar();return}
+  const r=alvo?alvo.getBoundingClientRect():{left:0,top:0,width:innerWidth,height:innerHeight};
+  if(!r.width||!r.height)return;
+  ultimo=t;mostrado=true;
+  enviar({type:'cursor',visible:true,zona:zona?.dataset.zone||'tela',control:controle?.dataset.live||'',
+   x:limitar((e.clientX-r.left)/r.width),y:limitar((e.clientY-r.top)/r.height)});
+ }
+ function limpar(){
+  const antigo=ws;ws=null;
+  if(antigo)antigo.close();
+  if(par.voice)som.encerrar();
+  if(par.sync)duo.sair();
+  par.sync=par.voice=convite=null;pedido.hidden=true;mostrado=false;
+  fechar();self=null;outros.clear();cursor.replaceChildren();atividade();
+ }
+ function eventos(m){
+  if(m.type==='hello'){
+   self=m.self;m.peers.forEach(incluir);cabecalho();atividade();
+   try{const key=sessionStorage.getItem(sessao);if(key)enviar({type:'retorno',key})}catch{}
+   return;
+  }
+  if(!self)return;
+  switch(m.type){
+   case 'join':incluir(m.peer);cabecalho();atividade();break;
+   case 'leave':
+    outros.get(m.id)?.el.remove();outros.delete(m.id);
+    if(escolhido===m.id){mostrar();avisar('A outra pessoa saiu. A conversa foi encerrada.')}
+    cabecalho();atividade();break;
+   case 'cursor':{
+    const p=outros.get(m.id);
+    if(p){Object.assign(p,{x:m.x,y:m.y,zona:m.zona,control:m.control,visible:m.visible});desenhar(p)}
+    break;
+   }
+   case 'eu':
+    self=m.self||{...self,name:m.name,verified:true};
+    try{if(m.retorno)sessionStorage.setItem(sessao,m.retorno);else sessionStorage.removeItem(sessao)}catch{}
+    cabecalho();atividade();break;
+   case 'expirado':try{sessionStorage.removeItem(sessao)}catch{}break;
+   case 'chat':mensagem(m);break;
+   case 'convite':receberConvite(m);break;
+   case 'inicio':iniciar(m);break;
+   case 'fim':fim(m);break;
+   case 'estado':case 'lider':duo.receber(m);break;
+   case 'relogio':duo.relogio(m);break;
+   case 'mic':som.receberMic(m);break;
+   case 'erro':avisar(({ocupado:'Já existe um convite ou uma dupla em andamento.',limite:'Espere um instante antes de tentar de novo.'})[m.reason]||'Esta pessoa está indisponível.');break;
+  }
+ }
+ function conectar(){
+  limpar();
+  if(!visivel){cabecalho('Fora da sala');return}
+  cabecalho('Entrando…');
+  let nova;
+  try{nova=new WebSocket('wss://'+servidor+salaNoLink);nova.binaryType='arraybuffer'}catch{cabecalho('Reconectar');return}
+  ws=nova;
+  nova.onmessage=e=>{
+   if(ws!==nova)return;
+   if(typeof e.data!=='string'){som.receberAudio(e.data);return}
+   let m;try{m=JSON.parse(e.data)}catch{return}
+   eventos(m);
+  };
+  nova.onclose=()=>{
+   if(ws!==nova)return;
+   const estava=!!atual();limpar();cabecalho('Reconectar');
+   if(estava)avisar('A conexão caiu. A sessão foi encerrada.');
+  };
+ }
  login.onclick=()=>{
-  if(identified||sock?.readyState!==1)return;
-  popup=window.open('https://'+room+'/entrar','pm_login','popup,width=520,height=700');
-  status.textContent=popup?'Conclua a entrada na janela do Agnos.':'Seu navegador bloqueou a janela de login.';
+  if(!noAr())return;
+  if(self.verified){
+   try{sessionStorage.removeItem(sessao)}catch{}
+   enviar({type:'anonimo'});return;
+  }
+  popup=window.open('https://'+servidor+'/entrar','pm_login','popup,width=520,height=700');
+  avisar(popup?'Conclua a entrada no Agnos para mostrar seu primeiro nome e a foto disponível nesta aba.':'Seu navegador bloqueou a janela de login.');
  };
  window.addEventListener('message',e=>{
   if(!popup||e.source!==popup||e.origin!=='https://livecursor.agnos.com.br'||!/^[-0-9a-f]{36}$/i.test(e.data?.pmLogin))return;
-  send({type:'entrar',key:e.data.pmLogin});popup=null;
+  enviar({type:'entrar',key:e.data.pmLogin});popup=null;status.textContent='';
  });
- document.addEventListener('pointermove',move,{passive:true});
- document.addEventListener('pointerdown',move,{passive:true});
- document.documentElement.addEventListener('pointerleave',hide);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();else if(enabled&&!sock)open()});
- window.addEventListener('blur',hide);
- window.addEventListener('pagehide',closeAll);
- window.addEventListener('pageshow',e=>{if(e.persisted)open()});
- window.addEventListener('online',()=>{if(enabled&&!sock)open()});
- window.addEventListener('resize',redraw);
- document.addEventListener('scroll',redraw,{passive:true,capture:true});
- sheet.addEventListener('close',redraw);
- sheet.addEventListener('focusin',hide);
- open();
+ acao.onclick=()=>{
+  visivel=!noAr();
+  try{localStorage.setItem(pref,visivel?'sim':'nao');if(!visivel)sessionStorage.removeItem(sessao)}catch{}
+  conectar();
+ };
+ document.addEventListener('pointermove',apontar,{passive:true});
+ document.addEventListener('pointerdown',apontar,{passive:true});
+ document.documentElement.addEventListener('pointerleave',ocultar);
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)ocultar();else if(visivel&&!ws)conectar();
+ });
+ window.addEventListener('blur',ocultar);
+ window.addEventListener('pagehide',limpar);
+ window.addEventListener('pageshow',e=>{if(e.persisted)conectar()});
+ window.addEventListener('online',()=>{if(visivel&&!ws)conectar()});
+ window.addEventListener('resize',atualizar);
+ window.visualViewport?.addEventListener('resize',atualizar);
+ document.addEventListener('scroll',atualizar,{passive:true,capture:true});
+ sheet.addEventListener('close',()=>{document.body.append(cursor);atualizar()});
+ sheet.addEventListener('focusin',()=>{
+  if(sheet.open&&cursor.parentNode!==sheet)sheet.append(cursor);
+  ocultar();atualizar();
+ });
+ conectar();
 })();
 </script></body></html>
