@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Rascunho automático. O sinal ? indica cifra provisória. As notas, a letra e as durações ainda precisam de revisão.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://procuromusicos.org/escola/transcri%C3%A7%C3%B5es/acalanto_da_rosa_2026_10_09/capa.jpg">
+<meta property="og:title" content="Acalanto da Rosa · Cláudio Santoro e Vinicius de Moraes">
+<meta property="og:description" content="Rascunho automático. O sinal ? indica cifra provisória. As notas, a letra e as durações ainda precisam de revisão.">
+<link rel="canonical" href="https://procuromusicos.org/escola/transcri%C3%A7%C3%B5es/acalanto_da_rosa_2026_10_09/">
+<title>Acalanto da Rosa · Cláudio Santoro e Vinicius de Moraes | procuromusicos.org</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.45 "Segoe UI",system-ui,sans-serif;color-scheme:dark;--bg:#111314;--fg:#faf8f2;--suave:#c1c2bf;--preenchimento:#202324;--linha:#393c3c;--ac:#ffda68;--on:#141415;color:var(--fg);background:var(--bg);accent-color:var(--ac)}
+:root[data-tema=claro]{color-scheme:light;--bg:#f9f8f3;--fg:#212224;--suave:#5c5e5e;--preenchimento:#efeee9;--linha:#d7d7ce;--ac:#8c4309;--on:white}
+body,h1,h2,p{margin:0}
+[hidden]{display:none!important}
+a,button,select,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none;min-width:0}
+button,select,.link{background:var(--preenchimento);border:1px solid var(--linha);border-radius:10px;padding:8px 12px;font-weight:600;line-height:1.22}
+button:not(:disabled):hover,select:hover,.link:hover{border-color:var(--ac)}
+a:hover{color:var(--ac);text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+svg{width:22px;height:22px;display:block;flex:none}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+main{display:grid;grid-template-columns:min(44vw,86dvh) minmax(0,1fr);height:100dvh;overflow:hidden}
+#player{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) 57px 48px;background:#0a0b0c;isolation:isolate;overflow:hidden}
+#player:fullscreen{width:100vw}
+#quadro{position:relative;min-height:0;display:grid;align-items:center;overflow:hidden}
+#rolagem{position:absolute;inset:0;overflow:hidden;background:#191b1c;mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
+#andante{position:absolute;width:100%;top:0;left:0;display:flex;flex-direction:column;gap:14px;will-change:transform}
+#andante button,#papel{display:block;width:100%;position:relative;border:0;padding:0;overflow:hidden;background:#191b1c;border-radius:6px}
+#andante button{opacity:.47;transition:opacity .12s}
+#andante button:hover,#andante button.atual{opacity:1}
+#andante button:focus-visible{outline-offset:-4px}
+#andante img,#papel img,#andante canvas,#papel canvas{display:block;width:100%}
+#andante i,#agulha,#tempo{position:absolute;inset:3% auto 3% 0;width:3px;border-radius:3px;background:var(--ac);pointer-events:none;transform:translateX(-1px);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 15%,transparent)}
+#filme{margin:auto;width:min(100%,calc((100dvh - 150px) * 1.11));cursor:pointer}
+.etiqueta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#ffda68;font-size:clamp(13px,1.17vw,18px);padding:12px 16px}
+.etiqueta span{color:#c4c5c3;font-size:.86em}
+#v,#faixa{display:block;width:100%;height:auto}
+#faixa{background:#fff}
+html[data-tema=escuro] #faixa{filter:invert(.91) hue-rotate(180deg)}
+html[data-tema=escuro] :is(#andante img,#papel img){filter:invert(.9) hue-rotate(180deg)}
+html[data-tema=claro] :is(#rolagem,#andante button,#papel){background:white}
+.comandos,.laco{display:flex;align-items:center;justify-content:center;gap:10px;font-variant-numeric:tabular-nums;background:#121415;color:#faf8f2;padding:6px 14px;font-size:14px}
+.comandos{border-top:1px solid #fff2}
+#play,#ampliar{border-radius:50px;display:flex;align-items:center;justify-content:center;min-height:42px;background:#ffda68;color:#111;gap:4px;padding:8px 14px}
+#ampliar{background:none;color:#faf8f2;border:0;padding:4px}
+#posicao{flex:1;width:4em;height:34px;min-width:18px;accent-color:#ffda68}
+.laco{font-size:13px;padding-top:0}
+.laco :is(button,select){background:#222526;color:#faf8f2;border:1px solid #fff2;white-space:nowrap}
+.laco #rate{color:#ffda68}
+.laco [aria-pressed=true]{background:#ffda68;color:#141415}
+#painel{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(11px,2.1dvh,27px);padding:0 clamp(22px,3.4vw,88px);min-height:0;overflow:auto;container-type:inline-size}
+header,.cab,footer,.marca,.brand,.topo,.cab>div,.cartao,.cartao>a,nav,#audios,#atalhos,#extras>a{display:flex;align-items:center;gap:10px}
+header,.cab,footer,.cartao,#extras>a{justify-content:space-between}
+header{padding:15px 0;border-bottom:1px solid var(--linha)}
+.marca,.topo,.cab{white-space:nowrap;color:var(--suave)}
+.brand{font:900 18px/1 system-ui;letter-spacing:-.045em;gap:6px;color:var(--fg)}
+.mark{height:26px;width:26px;color:var(--ac)}
+.versao,#tema{font-size:15px;font-weight:600;padding:.46em .8em;color:var(--ac);border:1px solid var(--linha);border-radius:30px;background:var(--preenchimento)}
+#tema{color:var(--fg);font-size:20px;padding:4px 8px}
+.intro .tipo{color:var(--ac);font-size:13px;font-weight:750;letter-spacing:.17em;text-transform:uppercase}
+h1{font:normal clamp(33px,5.8cqw,72px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:.15em 0}
+h1 small{font:italic .5em/1.25 Georgia,serif;letter-spacing:-.03em;display:inline-block;white-space:nowrap;color:var(--suave)}
+p,footer,.legenda,#nota,#selecao{color:var(--suave);font-size:clamp(13px,1.7cqw,17px)}
+h2{font-size:clamp(16px,2cqw,21px);color:var(--fg);font-weight:650}
+#audios{margin-top:9px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19%,125px),1fr));gap:6px}
+#audios button{min-height:46px;font-size:clamp(13px,1.8cqw,19px);padding:6px 3px}
+#audios [aria-pressed=true]{color:var(--on);background:var(--ac)}
+nav{gap:clamp(13px,3.3cqw,44px);border-bottom:1px solid var(--linha)}
+nav button{border:none;border-bottom:3px solid transparent;color:var(--suave);background:none;border-radius:0;font-size:clamp(15px,1.85cqw,19px);padding:8px 1px 12px}
+nav [aria-selected=true]{color:var(--ac);border-bottom-color:var(--ac)}
+[role=tabpanel]{display:flex;flex:1;min-height:160px;flex-direction:column;gap:13px;justify-content:safe center;overflow:auto}
+#partitura{container-type:size}
+#papel{max-width:100%;width:min(100%,calc((100cqh - 99px) * var(--ratio,3.5)));min-width:45%;aspect-ratio:var(--ratio,3.5);align-self:center;cursor:crosshair;flex:none}
+.cab .link{color:var(--ac)}
+#compasso{color:var(--fg)}
+#ant,#prox{font-size:22px;line-height:1;padding:7px 14px}
+#estudo{background:var(--preenchimento);border-radius:12px;padding:clamp(10px,2cqw,22px);gap:16px}
+#estudo .cab{white-space:normal}
+.mapa{height:clamp(52px,12vh,150px);position:relative;flex:none}
+#onda,#intervalo,#buscar{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#intervalo{background:color-mix(in srgb,var(--ac) 16%,transparent);border-inline:2px solid var(--ac)}
+#buscar{opacity:0;cursor:crosshair}
+#atalhos{gap:6px;flex-wrap:wrap}
+#atalhos button{flex:1;background:var(--bg);white-space:nowrap;padding-inline:4px;font-size:clamp(13px,1.8cqw,17px)}
+.arquivos,#extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#extras{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cartao,#extras a{border-radius:11px;border:1px solid var(--linha);padding:8px 12px;background:var(--preenchimento)}
+.cartao img{height:clamp(64px,13dvh,160px);max-width:45%;border-radius:5px;object-fit:contain}
+.cartao a[download]:last-child{padding:9px}
+#extras a{font-size:clamp(13px,1.7cqw,16px)}
+.cartao svg,#extras svg{color:var(--ac);width:18px}
+.cartao:hover,#extras a:hover{border-color:var(--ac)}
+footer{margin-top:auto;padding-bottom:15px;gap:12px}
+#data{white-space:nowrap}
+@container (width<620px){
+ .marca,.topo{font-size:13px;gap:5px}.brand{font-size:15px}
+ #escuta #audios{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #audios button{min-height:35px}
+ .cartao{padding:4px;gap:2px}.cartao a{gap:5px;font-size:14px}.cartao a[download]:last-child{padding:4px}
+ #extras{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:810px){
+ header{padding:8px 0}.tipo{display:none}
+ #painel{gap:10px}.cab{gap:6px}#audios{margin-top:4px}#audios button{min-height:34px}
+ [role=tabpanel]{gap:7px}#estudo{gap:8px}footer{padding-bottom:8px}
+ .laco{gap:5px}.laco :is(button,select){padding-inline:7px}
+}
+@media(max-width:980px){
+ .marca,.topo{gap:5px}.marca .identity{display:none}.laco{gap:5px;padding-inline:3px}#acao{display:none}
+ .laco :is(button,select){font-size:12px;padding:5px 6px}#play{padding:6px 8px}
+ #painel{padding-inline:16px}
+}
+@media(max-width:800px) and (orientation:portrait),(max-width:620px){
+ main{display:flex;flex-direction:column;height:100dvh;gap:6px;padding:0 10px;overflow:auto}
+ #painel{display:contents;container-type:normal}
+ header{order:0;padding:4px 0}#player{order:1;flex:1 0 215px;grid-template-rows:minmax(0,1fr) 40px 38px;height:auto}
+ #player:fullscreen{height:100dvh}#filme{width:min(100%,calc((100cqh - 29px)*1.10))}
+ #quadro{container-type:size}.etiqueta{padding:3px 5px;font-size:11px}
+ .intro{order:2}.tipo{display:none}h1{font-size:22px;margin:0 0 3px}h1 small{font-size:14px}
+ p,footer,.cab,#nota,#selecao{font-size:12px;line-height:1.3}
+ #escuta{order:3}#escuta .cab,.legenda{display:none}#escuta #audios{grid-template-columns:repeat(auto-fit,minmax(19%,1fr));margin:0;gap:4px}
+ #audios button{font-size:12px;min-height:32px;padding:4px 2px}
+ .comandos{gap:7px;padding:1px 8px}.laco{padding:2px 3px 4px}
+ #play,#ampliar{min-height:32px}
+ nav{order:4;gap:24px}nav button{font-size:14px;padding:4px 1px 7px}
+ [role=tabpanel]{order:5;flex:0 0 min(208px,23dvh);min-height:135px;gap:6px}
+ #papel{width:min(100%,calc((100cqh - 42px) * var(--ratio,3.5)))}
+ #ant,#prox,#compasso,.link{padding:4px 10px}
+ #extras,.arquivos{gap:5px}#extras{grid-template-columns:repeat(2,1fr)}
+ .cartao,#extras a{padding:4px 6px;font-size:13px}.cartao img{height:59px}.cartao a{gap:4px}
+ #atalhos button{font-size:11px;min-width:50px}#atalhos{gap:3px}
+ #estudo{padding:9px;gap:7px}#onda,.mapa{height:42px}
+ footer{order:6;margin:0;padding:0 0 6px}
+}
+@media(max-height:680px) and (orientation:portrait){.intro p{font-size:11px}#data{display:none}main{gap:4px}[role=tabpanel]{flex-basis:135px}}
+@media(orientation:landscape) and (max-height:500px){#painel{gap:5px}header{padding:2px 0}.tipo,#descricao,footer,#nota{display:none}h1{font-size:20px}#escuta .cab{display:none}#escuta #audios{grid-template-columns:repeat(auto-fit,minmax(17%,1fr))}#audios button{font-size:12px;padding:2px}nav button{padding:3px 0}#player{grid-template-rows:minmax(0,1fr) 44px 38px}#ant,#prox,#compasso,.link{padding:3px 8px}[role=tabpanel]{min-height:125px}#papel{width:min(100%,calc((100cqh - 62px)*var(--ratio,3.5)))}}
+</style>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<symbol viewBox="0 0 24 24" id="baixar"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<main>
+<section id="player" aria-label="Reprodutor">
+ <div id="quadro">
+  <section id="rolagem" aria-label="Partitura rolando" hidden><div class="andante" id="andante"></div></section>
+  <div id="filme" hidden>
+    <div class="etiqueta"><strong>Rascunho automático</strong><span>Cifras provisórias (?)</span></div>
+    <canvas width="1200" height="180" id="faixa" aria-label="Pauta sincronizada com a gravação"></canvas>
+    <video preload="auto" id="v" muted playsinline aria-label="Gravação de Acalanto da Rosa"></video>
+  </div>
+ </div>
+ <div class="comandos">
+  <button id="play" aria-label="Reproduzir"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="simbolo" fill="currentColor" d="M6 3L21 12L6 21Z"/></svg><span id="acao">Reproduzir</span></button>
+  <time id="agora">0:00</time><input aria-label="Posição na gravação" id="posicao" type="range" min="0" step=".01" value="0"><time id="fim"></time>
+  <button id="ampliar" aria-label="Tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+ </div>
+ <div class="laco">
+  <select id="rate" aria-label="Velocidade sem mudar o tom"><option value=".25">0,25×</option><option value=".4">0,4×</option><option value=".5">0,5×</option><option value=".6">0,6×</option><option value=".75">0,75×</option><option value=".85">0,85×</option><option value="1" selected>1×</option></select>
+  <button id="loop" aria-pressed="false" title="Repetir compasso">↻ Compasso</button><button id="inicio" aria-pressed="false">[ Início</button><button id="termino" aria-pressed="false">Fim ]</button><button id="limpar" aria-label="Limpar trecho" disabled>×</button>
+ </div>
+</section>
+<div id="painel">
+<header><div class="marca"><a class="brand" href="https://procuromusicos.org/"><svg class="mark" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8.6 3.2 L19 5 V8 L8.6 6.2 Z"/>
+        <rect x="7.4" y="4" width="1.3" height="13"/>
+        <rect x="17.7" y="6" width="1.3" height="11.5"/>
+        <ellipse cx="5.7" cy="17.4" rx="2.7" ry="2.1"/>
+        <ellipse cx="16" cy="18.5" rx="2.7" ry="2.1"/>
+      </svg><span class="identity"><strong>procuromusicos.org</strong></span></a><span>/</span><a href="../">transcrições</a></div><div class="topo"><span class="versao">v1.0</span><button id="tema" aria-label="Tema claro">☀</button></div></header>
+<section class="intro"><p class="tipo">Canto e violão</p><h1>Acalanto da Rosa <small>Cláudio Santoro e Vinicius de Moraes</small></h1><p id="descricao">Rascunho automático. O sinal ? indica cifra provisória. As notas, a letra e as durações ainda precisam de revisão.</p></section>
+<section id="escuta" aria-label="Escolha a gravação"><div class="cab"><h2>Ouvir</h2><span id="nota"></span></div><div id="audios"></div></section>
+<nav role="tablist" aria-label="Transcrição"><button role="tab" aria-controls="partitura" id="tab-partitura" aria-selected="true">Partitura</button><button role="tab" aria-controls="estudo" id="tab-estudo" aria-selected="false" tabindex="-1">Estudo</button><button role="tab" aria-controls="arquivos" id="tab-arquivos" aria-selected="false" tabindex="-1">Arquivos</button></nav>
+<section id="partitura" role="tabpanel" aria-labelledby="tab-partitura">
+ <div class="cab">
+   <div><button id="ant" aria-label="Linha anterior">‹</button><select id="compasso" aria-label="Ir ao compasso"></select><button id="prox" aria-label="Próxima linha">›</button></div>
+   <a class="link" target="_blank" rel="noopener" href="partitura.pdf">PDF ↗</a>
+ </div>
+ <button id="papel" aria-label="Partitura aberta. Toque em uma nota para ir ao trecho"><img id="linha" alt="Linha da partitura"><i id="agulha"></i></button>
+ <div class="cab legenda"><span id="trecho"></span><span id="pag"></span></div>
+</section>
+<section id="estudo" role="tabpanel" aria-labelledby="tab-estudo" hidden>
+ <div class="cab"><h2>Trecho para repetir</h2><output id="selecao">Marque o início e o fim</output></div>
+ <div class="mapa"><canvas id="onda" width="1800" height="120" aria-hidden="true"></canvas><span id="intervalo" hidden></span><i id="tempo"></i><input type="range" min="0" value="0" step=".01" id="buscar" aria-label="Posição no trecho de estudo"></div>
+ <div id="atalhos"></div>
+ <p id="explica"></p>
+</section>
+<section id="arquivos" role="tabpanel" aria-labelledby="tab-arquivos" hidden>
+ <div class="arquivos">
+  <div class="cartao"><a target="_blank" rel="noopener" href="partitura.pdf"><img src="capa.jpg" alt=""><strong>PDF ↗</strong></a><a href="partitura.pdf" download aria-label="Baixar PDF"><svg><use href="#baixar"/></svg></a></div>
+  <div class="cartao"><a href="partitura.mscz" download><img src="miniatura.png" alt=""><strong>MSCZ</strong></a><a href="partitura.mscz" download aria-label="Baixar MSCZ"><svg><use href="#baixar"/></svg></a></div>
+ </div>
+ <div id="extras"></div>
+</section>
+<footer><span id="status" role="status"></span><span id="data"></span></footer>
+</div>
+</main>
+<script id="config" type="application/json">{"titulo":"Acalanto da Rosa","credito":"Cláudio Santoro e Vinicius de Moraes","descricao":"Rascunho automático. O sinal ? indica cifra provisória. As notas, a letra e as durações ainda precisam de revisão.","tipo":"Canto e violão","explicacao":"A grade de quatro segundos serve para acompanhar a gravação. Ela não determina o compasso da interpretação. A voz e o violão foram separados da gravação e podem conter sons um do outro.","data":"09/10/2026","duracao":161.947625,"onda":[27,45,49,71,84,87,54,52,55,73,58,43,58,67,90,72,52,61,64,65,91,101,66,55,69,86,101,76,60,43,37,54,77,55,44,52,58,91,68,53,54,68,64,59,86,82,73,40,40,39,101,76,66,66,69,73,73,62,51,36,47,42,41,71,53,42,58,77,59,64,95,83,49,51,69,58,90,104,117,77,88,67,64,72,82,61,48,59,54,49,49,43,55,51,46,47,80,72,59,49,47,44,52,39,69,71,49,56,39,43,44,63,72,63,47,34,49,50,50,60,79,65,65,63,66,61,46,40,49,90,80,59,50,39,32,33,34,61,70,76,70,51,41,60,70,53,42,47,46,98,72,69,44,64,58,67,88,86,55,47,57,65,78,67,52,44,38,33,77,73,55,46,46,49,101,77,60,54,64,61,48,62,87,81,53,39,38,35,85,73,69,55,51,47,63,64,50,41,33,40,34,18,65,53,39,41,68,59,48,70,90,62,47,40,61,45,84,92,99,85,71,72,60,66,65,62,40,55,43,49,53,47,48,62,39,49,38,79,68,55,47,46,46,49,42,45,71,47,42,33,36,42,41,59,64,61,37,28,40,40,33,35,60,47,48,49,36,73,61,37,33,34,56,60,47,39,25,64,56,44,29,58,59,38,31,44,56,45,40,40,31,31,34,22,17,13,12,13,10,10,9,11,8,0,0,0,0,0,36,57,80,85,84,70,50,55,83,68,53,50,52,94,102,82,65,68,68,69,101,102,71,53,62,67,89,82,67,55,44,42,68,95,69,56,51,53,84,118,72,66,53,84,59,59,102,87,77,48,37,0],"video":"gravacao.mp4","tempos":[0.0,4.0,8.0,12.0,16.0,20.0,24.0,28.0,32.0,36.0,40.0,44.0,48.0,52.0,56.0,60.0,64.0,68.0,72.0,76.0,80.0,84.0,88.0,92.0,96.0,100.0,104.0,108.0,112.0,116.0,120.0,124.0,128.0,132.0,136.0,140.0,144.0,148.0,152.0,156.0,160.0,161.947625],"linhas":[{"imagem":"linha-01.png","w":1704,"h":214,"pag":1,"de":0,"ate":2,"pontos":[[0.0,0.126453],[0.25,0.166587],[0.75,0.232969],[1.25,0.236727],[1.5,0.257146],[2.5,0.306464],[2.75,0.323503],[3.0,0.351975],[3.25,0.375459],[3.5,0.388478],[4.0,0.430773],[5.0,0.477004],[5.25,0.517138],[5.75,0.564079],[6.25,0.577557],[6.5,0.601648],[7.25,0.644677],[7.5,0.669777],[7.75,0.682796],[8.0,0.737812],[8.25,0.741402],[9.0,0.780226],[9.75,0.815378],[10.25,0.846297],[10.5,0.890921],[10.75,0.8958],[11.0,0.924541],[11.25,0.949227],[11.75,0.966505],[12.0,0.985521]]},{"imagem":"linha-02.png","w":1704,"h":232,"pag":1,"de":3,"ate":6,"pontos":[[12.0,0.06731],[13.0,0.108614],[13.25,0.131317],[13.75,0.160041],[14.0,0.165789],[15.0,0.205468],[15.25,0.222276],[15.75,0.266768],[16.0,0.302855],[16.25,0.329375],[17.0,0.379868],[18.0,0.401474],[18.5,0.4231],[19.0,0.443848],[19.25,0.471258],[19.5,0.484534],[20.0,0.516077],[21.0,0.550812],[21.5,0.604433],[22.0,0.614337],[22.5,0.649071],[22.75,0.670204],[23.75,0.707469],[24.0,0.747156],[24.25,0.757952],[24.5,0.782993],[24.75,0.802206],[25.25,0.826102],[26.25,0.856422],[26.5,0.872514],[26.75,0.906268],[27.0,0.918873],[27.5,0.971612],[28.0,0.985521]]},{"imagem":"linha-03.png","w":1704,"h":212,"pag":1,"de":7,"ate":10,"pontos":[[28.0,0.07528],[28.5,0.096615],[29.25,0.130437],[29.5,0.150332],[29.75,0.18472],[30.5,0.208277],[31.25,0.240768],[32.0,0.285394],[32.25,0.303262],[32.5,0.33148],[32.75,0.347057],[33.0,0.37713],[33.25,0.391613],[33.75,0.412245],[34.0,0.44438],[35.5,0.484449],[35.75,0.532097],[36.0,0.546153],[36.5,0.570863],[36.75,0.595256],[37.25,0.619698],[37.5,0.644352],[38.5,0.687492],[38.75,0.696751],[39.0,0.731275],[39.25,0.744179],[39.5,0.764073],[40.0,0.797557],[41.0,0.840082],[41.25,0.856763],[42.0,0.885877],[42.25,0.948561],[43.25,0.96053],[44.0,0.985521]]},{"imagem":"linha-04.png","w":1704,"h":218,"pag":1,"de":11,"ate":14,"pontos":[[44.0,0.06731],[45.0,0.111093],[45.25,0.127901],[45.75,0.175123],[46.25,0.232327],[47.0,0.251181],[47.75,0.286488],[48.0,0.314826],[48.5,0.337226],[48.75,0.370988],[49.0,0.403745],[49.75,0.435435],[51.75,0.487769],[52.0,0.524093],[52.25,0.556785],[52.75,0.591686],[53.25,0.609674],[53.5,0.640385],[53.75,0.667853],[54.0,0.682138],[54.25,0.703635],[55.0,0.731853],[55.5,0.761801],[55.75,0.782303],[56.0,0.811385],[56.75,0.849595],[57.25,0.867623],[57.5,0.887931],[57.75,0.902853],[59.75,0.966439],[60.0,0.985521]]},{"imagem":"linha-05.png","w":1704,"h":211,"pag":1,"de":15,"ate":18,"pontos":[[60.0,0.070182],[60.75,0.160822],[62.25,0.168783],[63.25,0.204909],[63.5,0.229805],[63.75,0.254459],[64.0,0.283972],[64.25,0.300024],[64.5,0.316077],[65.0,0.346512],[65.75,0.370984],[66.0,0.389435],[66.5,0.410822],[67.0,0.434901],[67.25,0.450954],[67.5,0.467014],[67.75,0.483067],[68.0,0.517582],[68.25,0.533634],[68.5,0.549687],[68.75,0.56574],[69.0,0.598291],[69.25,0.61777],[70.0,0.644485],[71.5,0.686905],[71.75,0.706809],[72.0,0.741381],[72.25,0.769854],[72.5,0.780904],[72.75,0.809377],[73.0,0.825587],[73.75,0.856522],[74.0,0.868495],[74.25,0.884547],[74.5,0.909443],[74.75,0.921685],[75.0,0.95066],[75.25,0.962495],[76.0,0.985521]]},{"imagem":"linha-06.png","w":1704,"h":222,"pag":1,"de":19,"ate":22,"pontos":[[76.0,0.06731],[77.0,0.105828],[77.5,0.13827],[77.75,0.15032],[78.25,0.181531],[78.5,0.194005],[79.5,0.233322],[79.75,0.258218],[80.0,0.293001],[80.25,0.306389],[80.75,0.332607],[81.25,0.362487],[82.75,0.412804],[83.0,0.429611],[83.5,0.477516],[84.0,0.500692],[84.75,0.54264],[85.25,0.563774],[85.5,0.587664],[85.75,0.616323],[86.0,0.626389],[86.5,0.6576],[87.0,0.682886],[87.25,0.713904],[87.75,0.728486],[88.0,0.763001],[88.5,0.796988],[88.75,0.809557],[89.5,0.847807],[89.75,0.890641],[90.25,0.892469],[91.0,0.930884],[91.25,0.940296],[91.75,0.971506],[92.0,0.985521]]},{"imagem":"linha-07.png","w":1704,"h":228,"pag":1,"de":23,"ate":26,"pontos":[[92.0,0.06731],[92.5,0.105461],[92.75,0.11358],[93.25,0.141432],[93.75,0.165784],[94.0,0.190428],[95.0,0.221463],[95.25,0.238271],[95.75,0.279885],[96.0,0.303338],[96.5,0.333883],[96.75,0.345904],[97.0,0.374377],[97.25,0.396468],[97.75,0.421819],[98.75,0.455131],[99.0,0.508857],[99.75,0.512404],[100.0,0.54678],[100.75,0.584373],[101.75,0.613799],[102.0,0.631124],[102.25,0.663429],[102.5,0.676326],[102.75,0.69622],[103.25,0.726626],[104.0,0.761998],[104.25,0.79047],[104.5,0.814036],[105.25,0.839224],[105.5,0.883775],[106.5,0.907251],[106.75,0.92398],[107.75,0.966439],[108.0,0.985521]]},{"imagem":"linha-08.png","w":1704,"h":222,"pag":1,"de":27,"ate":29,"pontos":[[108.0,0.071618],[108.5,0.101901],[109.25,0.159235],[109.5,0.166176],[109.75,0.216439],[110.5,0.237409],[110.75,0.261803],[111.25,0.288511],[111.5,0.32014],[111.75,0.330797],[112.0,0.379566],[112.25,0.392431],[112.5,0.418465],[112.75,0.443127],[113.0,0.471628],[113.5,0.491272],[113.75,0.523946],[114.75,0.568248],[115.0,0.588547],[115.5,0.617993],[115.75,0.63901],[116.0,0.674274],[116.5,0.716289],[116.75,0.74166],[117.0,0.765551],[117.25,0.791604],[117.5,0.804312],[117.75,0.825455],[118.0,0.85763],[118.5,0.88194],[119.0,0.92162],[119.5,0.945361],[119.75,0.975609],[120.0,0.985521]]},{"imagem":"linha-09.png","w":1704,"h":208,"pag":1,"de":30,"ate":35,"pontos":[[120.0,0.070982],[120.75,0.09435],[121.25,0.122822],[121.5,0.146109],[122.0,0.171523],[122.25,0.184389],[122.5,0.214501],[122.75,0.22083],[123.25,0.245834],[124.0,0.280871],[125.0,0.312861],[125.25,0.390074],[127.75,0.4092],[128.0,0.445263],[132.0,0.528914],[136.0,0.612574],[138.0,0.659767],[138.5,0.686207],[139.0,0.718982],[139.5,0.735312],[139.75,0.749531],[140.0,0.787717],[140.75,0.815165],[141.0,0.825304],[141.25,0.853768],[141.5,0.873662],[141.75,0.88407],[142.0,0.898289],[142.5,0.923293],[143.25,0.946955],[143.5,0.967627],[144.0,0.985521]]},{"imagem":"linha-10.png","w":1704,"h":185,"pag":1,"de":36,"ate":40,"pontos":[[144.0,0.06731],[144.5,0.088347],[144.75,0.10236],[145.0,0.116381],[145.25,0.130403],[145.5,0.144416],[145.75,0.158437],[146.0,0.172459],[146.25,0.186472],[146.5,0.200493],[146.75,0.218186],[147.5,0.241167],[147.75,0.255189],[148.0,0.289704],[149.0,0.321543],[149.25,0.336554],[149.75,0.365026],[150.0,0.388488],[150.5,0.408186],[151.25,0.431176],[151.5,0.445189],[151.75,0.45921],[152.0,0.493725],[152.25,0.522197],[152.5,0.542091],[153.0,0.559309],[153.5,0.580337],[154.0,0.601365],[154.25,0.615378],[154.5,0.629266],[155.0,0.656518],[155.25,0.667253],[155.75,0.695725],[156.0,0.72523],[157.0,0.765857],[157.25,0.781672],[157.75,0.798889],[158.25,0.819917],[158.75,0.840945],[159.75,0.876636],[160.0,0.911209],[160.25,0.939681],[160.5,0.951569],[161.947625,0.985523]]}],"gravacoes":[["Original","original.m4a"],["Voz","voz.m4a"],["Violão","violao.m4a"],["Só transcrição","transcricao.mp3"]],"extras":[["Voz","voz.m4a"],["Violão","violao.m4a"],["Gravação","gravacao.mp4"],["Transcrição","transcricao.mp3"]],"paginas":1,"rascunho":true,"faixa":[[0.0,0],[4.0,314.578],[8.0,812.048],[12.0,1335.483],[16.0,1806.99],[20.0,2292.693],[24.0,2764.2],[28.0,3311.216],[32.0,3767.012],[36.0,4272.478],[40.0,4799.577],[44.0,5249.342],[48.0,5704.055],[52.0,6106.872],[56.0,6654.121],[60.0,7056.937],[64.0,7530.547],[68.0,8077.843],[72.0,8559.463],[76.0,9122.748],[80.0,9594.255],[84.0,10039.937],[88.0,10567.299],[92.0,11070.816],[96.0,11572.215],[100.0,12069.686],[104.0,12543.296],[108.0,13036.838],[112.0,13560.288],[116.0,14107.305],[120.0,14678.445],[124.0,15181.901],[128.0,15593.857],[132.0,15808.803],[136.0,16023.75],[140.0,16430.449],[144.0,16953.898],[148.0,17541.059],[152.0,18038.53],[156.0,18372],[160.0,18372],[161.947625,18372]]}</script>
+<script>
+'use strict'
+function relogioSaida(c){
+ const agora=c.currentTime,t=c.getOutputTimestamp?.();
+ if(t?.performanceTime>0&&t.contextTime>0&&performance.now()-t.performanceTime<80){
+  const pos=t.contextTime+(performance.now()-t.performanceTime)/1000;
+  if(pos<=agora+.003&&pos>agora-.50)return Math.min(agora,pos);
+ }
+ return agora-Math.min(.50,(c.baseLatency||0)+(c.outputLatency||0));
+}
+let guia=null;
+function prepararGuia(b){
+ if(!b.getChannelData)return;
+ guia=b.getChannelData(0).slice();
+}
+function casarOndas(amostras,alvo,ant,sr){
+ const raio=Math.round(.009*sr),trecho=Math.round(.021*sr);
+ const esquerda=Math.max(0,alvo-raio),direita=Math.min(amostras.length-trecho-1,alvo+raio);
+ if(ant<0||ant+trecho>=amostras.length||direita<=esquerda)return alvo;
+ let melhor=alvo,pico=-Infinity;
+ function procurar(de,ate,salto,passo){
+  for(let p=de;p<=ate;p+=salto){
+   let xy=0,x2=1.e-12,y2=1.e-12;
+   for(let i=0;i<trecho;i+=passo){
+    const x=amostras[ant+i],y=amostras[p+i];
+    xy+=x*y;x2+=x*x;y2+=y*y;
+   }
+   const score=xy/Math.sqrt(x2*y2)-.055*Math.abs(p-alvo)/raio;
+   if(score>pico){pico=score;melhor=p}
+  }
+ }
+ procurar(esquerda,direita,5,7);
+ const centro=melhor;pico=-Infinity;
+ procurar(Math.max(esquerda,centro-5),Math.min(direita,centro+5),1,2);
+ return melhor;
+}
+function esticar(c,b,para,quando,de,fator){
+ const partes=new Set(),sr=b.sampleRate,passo=Math.round(.038*sr),salto=passo/sr;
+ let n=0,anterior=-1,parado=false;
+ function preencher(){
+  if(parado)return;
+  while(quando+n*salto<c.currentTime+.36){
+   const inicio=quando+n*salto;
+   const alvo=Math.round((de+n*salto*fator-salto*(1-fator))*sr);
+   if(alvo>=b.length)break;
+   const pos=n===0?Math.max(0,alvo):casarOndas(guia,Math.max(0,alvo),anterior+passo,sr);
+   const s=c.createBufferSource(),g=c.createGain();
+   s.buffer=b;s.connect(g);g.connect(para);
+   g.gain.setValueAtTime(n?0:1,inicio);
+   g.gain.linearRampToValueAtTime(1,inicio+salto);
+   g.gain.linearRampToValueAtTime(0,inicio+2*salto);
+   s.start(inicio,pos/sr,2*salto);
+   s.onended=()=>{s.disconnect();g.disconnect();partes.delete(s);if(!parado)preencher()};
+   partes.add(s);n++;anterior=pos;
+  }
+ }
+ preencher();
+ return {buffer:b,stop(){parado=true;for(const s of partes){s.onended=null;try{s.stop()}catch{}s.disconnect()}partes.clear()},disconnect(){},preencher};
+}
+
+const $=id=>document.getElementById(id),cfg=JSON.parse($('config').textContent)
+const {duracao,tempos,linhas,gravacoes,rascunho}=cfg
+const ctxNome=window.AudioContext||window.webkitAudioContext
+const v=$('v'),controles=[...document.querySelectorAll('[role="tab"]')]
+let ctx,buffer,divisor,fonte,tempo=0,relogio=0,taxa=1,preparo,tocando=false,espera=false,quadro=0
+let a=null,b=null,repetir=-1,visual=-1,bar=-1,posicoes=[],opcao=0,medindo=false
+const botoes=[],ganhos=[],paginas=[],faixa=new Image()
+const tTexto=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const preciso=t=>tTexto(t)+','+Math.floor(t*10)%10
+const rotulo=rascunho?'Trecho':'Compasso'
+const sel=(bt,x)=>bt.setAttribute('aria-pressed',String(x))
+const para=()=>tocando?Math.max(0,tempo+(relogioSaida(ctx)-relogio)*taxa):tempo
+const situacao=txt=>{$('status').textContent=txt}
+const ouvir=(n,mudar=true)=>{
+ if(!Number.isInteger(n)||n<0||n>=gravacoes.length)return
+ opcao=n;botoes.forEach((bt,i)=>sel(bt,i===n))
+ ganhos.forEach((par,i)=>par.forEach(g=>{
+  const p=g.gain
+  if(!tocando){p.value=+(i===opcao);return}
+  if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(ctx.currentTime)
+  else p.cancelScheduledValues(ctx.currentTime)
+  p.linearRampToValueAtTime(+(i===opcao),ctx.currentTime+.010)
+ }))
+ $('nota').textContent=gravacoes[opcao][0]+' · '+String(taxa).replace('.',',')+'×'
+ if(mudar){
+  const url=new URL(location.href);url.searchParams.set('audio',gravacoes[opcao][1].split('.')[0])
+  history.replaceState(null,'',url.href)
+ }
+}
+function estado(){
+ const s=espera?'Preparando…':tocando?'Pausar':'Reproduzir'
+ $('acao').textContent=s;$('play').setAttribute('aria-label',s);$('play').title=s
+ $('simbolo').setAttribute('d',tocando?'M5 3H10V21H5ZM14 3H19V21H14Z':'M6 3L21 12L6 21Z')
+}
+async function preparar(){
+ const hz=navigator.deviceMemory&&navigator.deviceMemory<=4?32000:44100
+ const off=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,hz)
+ const todas=off.createBuffer(gravacoes.length*2,Math.round(duracao*hz),hz)
+ const falta=gravacoes.map((g,i)=>[g[1],i])
+ async function puxar(){
+  while(falta.length){
+   const [arq,i]=falta.shift()
+   const res=await fetch(arq)
+   if(!res.ok)throw Error('áudio')
+   const som=await off.decodeAudioData(await res.arrayBuffer())
+   if(Math.abs(som.duration-duracao)>.2)throw Error('duração')
+   for(let j=0;j<2;j++)todas.copyToChannel(som.getChannelData(Math.min(som.numberOfChannels-1,j)),2*i+j)
+  }
+ }
+ await Promise.all([puxar(),puxar()])
+ buffer=todas;prepararGuia(todas)
+ situacao('Use Início e Fim para repetir um trecho.')
+ return true
+}
+function antecipar(){
+ if(!preparo)preparo=preparar().catch(()=>{situacao('Falha ao abrir o áudio. Toque em Reproduzir para tentar de novo.');preparo=null;return false})
+ return preparo
+}
+function contexto(){
+ if(ctx)return ctx
+ ctx=new ctxNome()
+ divisor=ctx.createChannelSplitter(gravacoes.length*2)
+ const saida=ctx.createChannelMerger(2);saida.connect(ctx.destination)
+ gravacoes.forEach((g,i)=>{
+  const par=[]
+  for(let j=0;j<2;j++){
+   const ganho=ctx.createGain();ganho.gain.value=+(i===opcao)
+   divisor.connect(ganho,2*i+j);ganho.connect(saida,0,j);par.push(ganho)
+  }
+  ganhos.push(par)
+ })
+ return ctx
+}
+function cortar(){
+ if(!fonte)return
+ try{fonte.stop();fonte.disconnect()}catch{}
+ fonte=null
+}
+function iniciar(){
+ cortar()
+ const agora=ctx.currentTime,atraso=Math.max(0,agora-relogioSaida(ctx))
+ relogio=agora-atraso
+ const inicio=Math.min(buffer.duration-.001,tempo+atraso*taxa)
+ if(taxa===1){
+  fonte=ctx.createBufferSource();fonte.buffer=buffer;fonte.connect(divisor);fonte.start(agora,inicio)
+ }else fonte=esticar(ctx,buffer,divisor,agora,inicio,taxa)
+ if(cfg.video){
+  v.playbackRate=taxa
+  if(Math.abs(v.currentTime-tempo)>.05)v.currentTime=tempo
+  if(v.paused)v.play().catch(()=>situacao('Toque no vídeo para liberar a imagem.'))
+ }
+}
+async function tocar(){
+ if(espera){espera=false;estado();return}
+ if(tocando){
+  tempo=Math.min(duracao,para());tocando=false;cortar();v.pause();cancelAnimationFrame(quadro);estado();mostrar(tempo);return
+ }
+ espera=true;estado()
+ try{
+  const [ok]=await Promise.all([antecipar(),contexto().resume()])
+  if(!espera||!ok)return
+  if(tempo>=duracao-.02)tempo=a??0
+  iniciar();tocando=true;animar()
+ }catch{situacao('Abra o áudio em um navegador com suporte a Web Audio.')}
+ finally{espera=false;estado()}
+}
+function compasso(t){
+ let i=0;while(i<tempos.length-2&&tempos[i+1]<=t)i++
+ return i
+}
+function interpolar(p,t){
+ let n=0;while(n<p.length-2&&p[n+1][0]<=t)n++
+ const x=p[n],y=p[n+1];return x[1]+(y[1]-x[1])*Math.min(1,Math.max(0,(t-x[0])/Math.max(.001,y[0]-x[0])))
+}
+function ir(t){
+ tempo=Math.max(0,Math.min(duracao,t))
+ if(b!==null&&(tempo<a-.01||tempo>=b))definir(null,null)
+ if(cfg.video)v.currentTime=tempo
+ if(tocando)iniciar()
+ mostrar(tempo)
+}
+function animar(){
+ if(!tocando)return
+ let t=para()
+ if(b!==null&&t>=b-.005){t=a;ir(t)}
+ else if(t>=duracao){tocar();return}
+ if(cfg.video&&!v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-t)>.12&&t<v.duration-.07)v.currentTime=t
+ mostrar(t)
+ quadro=requestAnimationFrame(animar)
+}
+function definir(ini,fim,indice=-1){
+ a=ini;b=fim;repetir=indice
+ const texto=a===null?'Use Início e Fim para repetir um trecho.':b===null?'Início em '+preciso(a)+' · marque o fim':'Repetindo '+preciso(a)+' – '+preciso(b)
+ $('selecao').textContent=texto;situacao(texto)
+ sel($('inicio'),a!==null);sel($('termino'),b!==null);sel($('loop'),repetir>=0)
+ $('limpar').disabled=a===null;$('intervalo').hidden=a===null
+ $('intervalo').style.left=100*(a||0)/duracao+'%'
+ $('intervalo').style.width=b===null?'3px':100*(b-a)/duracao+'%'
+}
+function posicionar(e,i){
+ const li=linhas[i],r=e.currentTarget.getBoundingClientRect()
+ const x=e.detail?Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)):0
+ const k=li.pontos.reduce((mais,p)=>Math.abs(p[1]-x)<Math.abs(mais[1]-x)?p:mais)
+ ir(Math.min(k[0],tempos[li.ate+1]-.02))
+}
+function medir(){
+ posicoes=paginas.map(p=>[p.offsetTop,p.offsetHeight])
+ medindo=false;mostrar(para())
+}
+function mostrar(t){
+ const c=compasso(t),i=linhas.findIndex(l=>c>=l.de&&c<=l.ate),l=linhas[i]
+ if(!l)return
+ const x=interpolar(l.pontos,t)
+ const txt=tTexto(t)
+ $('agora').textContent=txt
+ for(const e of [$('posicao'),$('buscar')]){e.value=t;e.setAttribute('aria-valuetext',txt+' de '+tTexto(duracao))}
+ $('tempo').style.left=100*t/duracao+'%'
+ if(c!==bar){bar=c;$('compasso').value=String(c)}
+ if(i!==visual){
+  visual=i;$('linha').src=l.imagem;$('linha').alt='Partitura · '+(l.de+1)+' a '+(l.ate+1)
+  $('papel').style.setProperty('--ratio',String(l.w/l.h))
+  $('trecho').textContent=(rascunho?'Trechos ':'Compassos ')+(l.de+1)+'–'+(l.ate+1)
+  $('pag').textContent='Página '+l.pag+' de '+cfg.paginas
+  $('ant').disabled=!i;$('prox').disabled=i===linhas.length-1
+  paginas.forEach((p,k)=>{p.classList.toggle('atual',k===i);p.lastChild.hidden=k!==i})
+ }
+ $('agulha').style.left=x*100+'%'
+ if(cfg.video){
+  if(faixa.naturalWidth){
+   const g=$('faixa').getContext('2d')
+   g.drawImage(faixa,interpolar(cfg.faixa,t),0,1200,180,0,0,1200,180)
+  }
+ }else if(posicoes[i]){
+  const [y,h]=posicoes[i],altura=$('rolagem').clientHeight
+  const f=(t-tempos[l.de])/(tempos[l.ate+1]-tempos[l.de])
+  const proxima=posicoes[i+1]||[y+h,h],dist=proxima[0]+proxima[1]/2-y-h/2
+  const foco=y+h/2+dist*Math.min(1,Math.max(0,f-.57)/.43)*.44
+  const max=Math.max(0,posicoes.at(-1)[0]+posicoes.at(-1)[1]+24-altura)
+  const descer=Math.min(max,Math.max(-14,foco-altura*.42))
+  $('andante').style.transform='translate3d(0,'+(-descer)+'px,0)'
+  paginas[i].lastChild.style.left=x*100+'%'
+ }
+}
+function aba(i){
+ controles.forEach((bt,j)=>{
+  bt.setAttribute('aria-selected',String(i===j));bt.tabIndex=i===j?0:-1
+  $(bt.getAttribute('aria-controls')).hidden=i!==j
+ })
+ if(i===1)desenhar()
+}
+function desenhar(){
+ const can=$('onda'),g=can.getContext('2d');g.clearRect(0,0,can.width,can.height)
+ g.fillStyle=document.documentElement.dataset.tema==='escuro'?'#bdc2c5':'#666159'
+ cfg.onda.forEach((h,i)=>g.fillRect(i*5,(120-h)/2,3,Math.max(h,2)))
+}
+function tema(claro){
+ document.documentElement.dataset.tema=claro?'claro':'escuro'
+ $('tema').textContent=claro?'☾':'☀';$('tema').setAttribute('aria-label',claro?'Tema escuro':'Tema claro')
+ desenhar()
+}
+$('tema').onclick=()=>{
+ const novo=document.documentElement.dataset.tema!=='claro'
+ tema(novo)
+ try{localStorage.setItem('pm-tema',novo?'claro':'escuro')}catch{}
+}
+try{tema(localStorage.getItem('pm-tema')==='claro')}catch{}
+for(const [i,bt] of controles.entries()){
+ bt.onclick=()=>aba(i)
+ bt.onkeydown=e=>{
+  const j={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key]
+  if(j===undefined)return
+  e.preventDefault();controles[j].click();controles[j].focus()
+ }
+}
+$('fim').textContent=tTexto(duracao);$('data').textContent=cfg.data;$('explica').textContent=cfg.explicacao
+$('play').onclick=tocar
+$('ampliar').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('player').requestFullscreen()}catch{situacao('Tela cheia indisponível neste navegador.')}}
+$('ampliar').hidden=!document.fullscreenEnabled
+for(const range of [$('posicao'),$('buscar')]){
+ range.max=duracao;range.oninput=()=>ir(+range.value)
+}
+$('inicio').onclick=()=>definir(Math.min(para(),duracao-.15),null)
+$('termino').onclick=()=>{
+ const t=para()
+ if(a===null||t-a<.12){situacao(a===null?'Marque o início primeiro.':'Escolha um fim depois do início.');return}
+ definir(a,t);ir(a);if(!tocando&&!espera)tocar()
+}
+$('limpar').onclick=()=>definir(null,null)
+$('loop').textContent='↻ '+rotulo;$('loop').title='Repetir '+rotulo.toLowerCase()
+$('loop').onclick=()=>{if(repetir>=0)definir(null,null);else{const i=compasso(para());definir(tempos[i],tempos[i+1],i);ir(a)}}
+$('rate').onchange=()=>{tempo=para();taxa=+$('rate').value;if(tocando)iniciar();ouvir(opcao,false)}
+$('ant').onclick=()=>{if(visual>0)ir(tempos[linhas[visual-1].de])}
+$('prox').onclick=()=>{if(visual<linhas.length-1)ir(tempos[linhas[visual+1].de])}
+$('papel').onclick=e=>posicionar(e,visual)
+tempos.slice(0,-1).forEach((t,i)=>$('compasso').add(new Option(rotulo+' '+(i+1),i)))
+$('compasso').onchange=e=>ir(tempos[+e.target.value])
+gravacoes.forEach(([nome],i)=>{
+ const bt=document.createElement('button');bt.textContent=nome;bt.onclick=()=>ouvir(i)
+ $('audios').append(bt);botoes.push(bt)
+})
+function pelaURL(){
+ const opt=new URL(location.href).searchParams.get('audio')
+ ouvir(Math.max(0,gravacoes.findIndex(g=>g[1].split('.')[0]===opt)),false)
+}
+pelaURL();window.addEventListener('popstate',pelaURL)
+for(const [titulo,url] of [['MIDI','partitura.mid'],['MusicXML','partitura.musicxml'],...cfg.extras]){
+ const a=document.createElement('a');a.href=url
+ if(url.endsWith('.pdf')){a.target='_blank';a.rel='noopener';a.textContent=titulo+' ↗'}
+ else{a.setAttribute('download','');a.textContent=titulo;a.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#baixar"/></svg>')}
+ $('extras').append(a)
+}
+if(cfg.video){
+ $('filme').hidden=false;v.src=cfg.video;$('filme').onclick=tocar
+ faixa.onload=()=>mostrar(para());faixa.src='faixa.png'
+}else $('rolagem').hidden=false
+linhas.forEach((li,i)=>{
+ const img=new Image();img.src=li.imagem;img.alt='Compassos '+(li.de+1)+' a '+(li.ate+1)
+ if(!cfg.video){
+  const bt=document.createElement('button');bt.append(img,document.createElement('i'))
+  bt.style.aspectRatio=String(li.w/li.h);bt.onclick=e=>posicionar(e,i)
+  $('andante').append(bt);paginas.push(bt)
+ }
+ if(i%2===0){
+  const bt=document.createElement('button');bt.textContent=tTexto(tempos[li.de]);bt.onclick=()=>ir(tempos[li.de]);$('atalhos').append(bt)
+ }
+})
+if(!cfg.video)new ResizeObserver(()=>{if(!medindo){medindo=true;requestAnimationFrame(medir)}}).observe($('rolagem'))
+window.addEventListener('keydown',e=>{
+ if(e.target.matches('button,a,select,input,[contenteditable]')||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key===' '){e.preventDefault();tocar()}
+ if(e.key.toLowerCase()==='i')$('inicio').click()
+ if(e.key.toLowerCase()==='o')$('termino').click()
+})
+estado();medir();situacao('Preparando as gravações…');antecipar()
+
+</script></body></html>

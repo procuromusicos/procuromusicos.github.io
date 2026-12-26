@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Arranjo de Gustavo para sax soprano, dois saxes altos e sax tenor.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://procuromusicos.org/escola/transcri%C3%A7%C3%B5es/louna_s_intro_2023_09_23/capa.jpg">
+<meta property="og:title" content="LOUNA’S iNTRO · DOMi &amp; JD BECK">
+<meta property="og:description" content="Arranjo de Gustavo para sax soprano, dois saxes altos e sax tenor.">
+<link rel="canonical" href="https://procuromusicos.org/escola/transcri%C3%A7%C3%B5es/louna_s_intro_2023_09_23/">
+<title>LOUNA’S iNTRO · DOMi &amp; JD BECK | procuromusicos.org</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.45 "Segoe UI",system-ui,sans-serif;color-scheme:dark;--bg:#111314;--fg:#faf8f2;--suave:#c1c2bf;--preenchimento:#202324;--linha:#393c3c;--ac:#ffda68;--on:#141415;color:var(--fg);background:var(--bg);accent-color:var(--ac)}
+:root[data-tema=claro]{color-scheme:light;--bg:#f9f8f3;--fg:#212224;--suave:#5c5e5e;--preenchimento:#efeee9;--linha:#d7d7ce;--ac:#8c4309;--on:white}
+body,h1,h2,p{margin:0}
+[hidden]{display:none!important}
+a,button,select,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none;min-width:0}
+button,select,.link{background:var(--preenchimento);border:1px solid var(--linha);border-radius:10px;padding:8px 12px;font-weight:600;line-height:1.22}
+button:not(:disabled):hover,select:hover,.link:hover{border-color:var(--ac)}
+a:hover{color:var(--ac);text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+svg{width:22px;height:22px;display:block;flex:none}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+main{display:grid;grid-template-columns:min(44vw,86dvh) minmax(0,1fr);height:100dvh;overflow:hidden}
+#player{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) 57px 48px;background:#0a0b0c;isolation:isolate;overflow:hidden}
+#player:fullscreen{width:100vw}
+#quadro{position:relative;min-height:0;display:grid;align-items:center;overflow:hidden}
+#rolagem{position:absolute;inset:0;overflow:hidden;background:#191b1c;mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
+#andante{position:absolute;width:100%;top:0;left:0;display:flex;flex-direction:column;gap:14px;will-change:transform}
+#andante button,#papel{display:block;width:100%;position:relative;border:0;padding:0;overflow:hidden;background:#191b1c;border-radius:6px}
+#andante button{opacity:.47;transition:opacity .12s}
+#andante button:hover,#andante button.atual{opacity:1}
+#andante button:focus-visible{outline-offset:-4px}
+#andante img,#papel img,#andante canvas,#papel canvas{display:block;width:100%}
+#andante i,#agulha,#tempo{position:absolute;inset:3% auto 3% 0;width:3px;border-radius:3px;background:var(--ac);pointer-events:none;transform:translateX(-1px);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 15%,transparent)}
+#filme{margin:auto;width:min(100%,calc((100dvh - 150px) * 1.11));cursor:pointer}
+.etiqueta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#ffda68;font-size:clamp(13px,1.17vw,18px);padding:12px 16px}
+.etiqueta span{color:#c4c5c3;font-size:.86em}
+#v,#faixa{display:block;width:100%;height:auto}
+#faixa{background:#fff}
+html[data-tema=escuro] #faixa{filter:invert(.91) hue-rotate(180deg)}
+html[data-tema=escuro] :is(#andante img,#papel img){filter:invert(.9) hue-rotate(180deg)}
+html[data-tema=claro] :is(#rolagem,#andante button,#papel){background:white}
+.comandos,.laco{display:flex;align-items:center;justify-content:center;gap:10px;font-variant-numeric:tabular-nums;background:#121415;color:#faf8f2;padding:6px 14px;font-size:14px}
+.comandos{border-top:1px solid #fff2}
+#play,#ampliar{border-radius:50px;display:flex;align-items:center;justify-content:center;min-height:42px;background:#ffda68;color:#111;gap:4px;padding:8px 14px}
+#ampliar{background:none;color:#faf8f2;border:0;padding:4px}
+#posicao{flex:1;width:4em;height:34px;min-width:18px;accent-color:#ffda68}
+.laco{font-size:13px;padding-top:0}
+.laco :is(button,select){background:#222526;color:#faf8f2;border:1px solid #fff2;white-space:nowrap}
+.laco #rate{color:#ffda68}
+.laco [aria-pressed=true]{background:#ffda68;color:#141415}
+#painel{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(11px,2.1dvh,27px);padding:0 clamp(22px,3.4vw,88px);min-height:0;overflow:auto;container-type:inline-size}
+header,.cab,footer,.marca,.brand,.topo,.cab>div,.cartao,.cartao>a,nav,#audios,#atalhos,#extras>a{display:flex;align-items:center;gap:10px}
+header,.cab,footer,.cartao,#extras>a{justify-content:space-between}
+header{padding:15px 0;border-bottom:1px solid var(--linha)}
+.marca,.topo,.cab{white-space:nowrap;color:var(--suave)}
+.brand{font:900 18px/1 system-ui;letter-spacing:-.045em;gap:6px;color:var(--fg)}
+.mark{height:26px;width:26px;color:var(--ac)}
+.versao,#tema{font-size:15px;font-weight:600;padding:.46em .8em;color:var(--ac);border:1px solid var(--linha);border-radius:30px;background:var(--preenchimento)}
+#tema{color:var(--fg);font-size:20px;padding:4px 8px}
+.intro .tipo{color:var(--ac);font-size:13px;font-weight:750;letter-spacing:.17em;text-transform:uppercase}
+h1{font:normal clamp(33px,5.8cqw,72px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:.15em 0}
+h1 small{font:italic .5em/1.25 Georgia,serif;letter-spacing:-.03em;display:inline-block;white-space:nowrap;color:var(--suave)}
+p,footer,.legenda,#nota,#selecao{color:var(--suave);font-size:clamp(13px,1.7cqw,17px)}
+h2{font-size:clamp(16px,2cqw,21px);color:var(--fg);font-weight:650}
+#audios{margin-top:9px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19%,125px),1fr));gap:6px}
+#audios button{min-height:46px;font-size:clamp(13px,1.8cqw,19px);padding:6px 3px}
+#audios [aria-pressed=true]{color:var(--on);background:var(--ac)}
+nav{gap:clamp(13px,3.3cqw,44px);border-bottom:1px solid var(--linha)}
+nav button{border:none;border-bottom:3px solid transparent;color:var(--suave);background:none;border-radius:0;font-size:clamp(15px,1.85cqw,19px);padding:8px 1px 12px}
+nav [aria-selected=true]{color:var(--ac);border-bottom-color:var(--ac)}
+[role=tabpanel]{display:flex;flex:1;min-height:160px;flex-direction:column;gap:13px;justify-content:safe center;overflow:auto}
+#partitura{container-type:size}
+#papel{max-width:100%;width:min(100%,calc((100cqh - 99px) * var(--ratio,3.5)));min-width:45%;aspect-ratio:var(--ratio,3.5);align-self:center;cursor:crosshair;flex:none}
+.cab .link{color:var(--ac)}
+#compasso{color:var(--fg)}
+#ant,#prox{font-size:22px;line-height:1;padding:7px 14px}
+#estudo{background:var(--preenchimento);border-radius:12px;padding:clamp(10px,2cqw,22px);gap:16px}
+#estudo .cab{white-space:normal}
+.mapa{height:clamp(52px,12vh,150px);position:relative;flex:none}
+#onda,#intervalo,#buscar{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#intervalo{background:color-mix(in srgb,var(--ac) 16%,transparent);border-inline:2px solid var(--ac)}
+#buscar{opacity:0;cursor:crosshair}
+#atalhos{gap:6px;flex-wrap:wrap}
+#atalhos button{flex:1;background:var(--bg);white-space:nowrap;padding-inline:4px;font-size:clamp(13px,1.8cqw,17px)}
+.arquivos,#extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#extras{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cartao,#extras a{border-radius:11px;border:1px solid var(--linha);padding:8px 12px;background:var(--preenchimento)}
+.cartao img{height:clamp(64px,13dvh,160px);max-width:45%;border-radius:5px;object-fit:contain}
+.cartao a[download]:last-child{padding:9px}
+#extras a{font-size:clamp(13px,1.7cqw,16px)}
+.cartao svg,#extras svg{color:var(--ac);width:18px}
+.cartao:hover,#extras a:hover{border-color:var(--ac)}
+footer{margin-top:auto;padding-bottom:15px;gap:12px}
+#data{white-space:nowrap}
+@container (width<620px){
+ .marca,.topo{font-size:13px;gap:5px}.brand{font-size:15px}
+ #escuta #audios{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #audios button{min-height:35px}
+ .cartao{padding:4px;gap:2px}.cartao a{gap:5px;font-size:14px}.cartao a[download]:last-child{padding:4px}
+ #extras{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:810px){
+ header{padding:8px 0}.tipo{display:none}
+ #painel{gap:10px}.cab{gap:6px}#audios{margin-top:4px}#audios button{min-height:34px}
+ [role=tabpanel]{gap:7px}#estudo{gap:8px}footer{padding-bottom:8px}
+ .laco{gap:5px}.laco :is(button,select){padding-inline:7px}
+}
+@media(max-width:980px){
+ .marca,.topo{gap:5px}.marca .identity{display:none}.laco{gap:5px;padding-inline:3px}#acao{display:none}
+ .laco :is(button,select){font-size:12px;padding:5px 6px}#play{padding:6px 8px}
+ #painel{padding-inline:16px}
+}
+@media(max-width:800px) and (orientation:portrait),(max-width:620px){
+ main{display:flex;flex-direction:column;height:100dvh;gap:6px;padding:0 10px;overflow:auto}
+ #painel{display:contents;container-type:normal}
+ header{order:0;padding:4px 0}#player{order:1;flex:1 0 215px;grid-template-rows:minmax(0,1fr) 40px 38px;height:auto}
+ #player:fullscreen{height:100dvh}#filme{width:min(100%,calc((100cqh - 29px)*1.10))}
+ #quadro{container-type:size}.etiqueta{padding:3px 5px;font-size:11px}
+ .intro{order:2}.tipo{display:none}h1{font-size:22px;margin:0 0 3px}h1 small{font-size:14px}
+ p,footer,.cab,#nota,#selecao{font-size:12px;line-height:1.3}
+ #escuta{order:3}#escuta .cab,.legenda{display:none}#escuta #audios{grid-template-columns:repeat(auto-fit,minmax(19%,1fr));margin:0;gap:4px}
+ #audios button{font-size:12px;min-height:32px;padding:4px 2px}
+ .comandos{gap:7px;padding:1px 8px}.laco{padding:2px 3px 4px}
+ #play,#ampliar{min-height:32px}
+ nav{order:4;gap:24px}nav button{font-size:14px;padding:4px 1px 7px}
+ [role=tabpanel]{order:5;flex:0 0 min(208px,23dvh);min-height:135px;gap:6px}
+ #papel{width:min(100%,calc((100cqh - 42px) * var(--ratio,3.5)))}
+ #ant,#prox,#compasso,.link{padding:4px 10px}
+ #extras,.arquivos{gap:5px}#extras{grid-template-columns:repeat(2,1fr)}
+ .cartao,#extras a{padding:4px 6px;font-size:13px}.cartao img{height:59px}.cartao a{gap:4px}
+ #atalhos button{font-size:11px;min-width:50px}#atalhos{gap:3px}
+ #estudo{padding:9px;gap:7px}#onda,.mapa{height:42px}
+ footer{order:6;margin:0;padding:0 0 6px}
+}
+@media(max-height:680px) and (orientation:portrait){.intro p{font-size:11px}#data{display:none}main{gap:4px}[role=tabpanel]{flex-basis:135px}}
+@media(orientation:landscape) and (max-height:500px){#painel{gap:5px}header{padding:2px 0}.tipo,#descricao,footer,#nota{display:none}h1{font-size:20px}#escuta .cab{display:none}#escuta #audios{grid-template-columns:repeat(auto-fit,minmax(17%,1fr))}#audios button{font-size:12px;padding:2px}nav button{padding:3px 0}#player{grid-template-rows:minmax(0,1fr) 44px 38px}#ant,#prox,#compasso,.link{padding:3px 8px}[role=tabpanel]{min-height:125px}#papel{width:min(100%,calc((100cqh - 62px)*var(--ratio,3.5)))}}
+</style>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<symbol viewBox="0 0 24 24" id="baixar"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<main>
+<section id="player" aria-label="Reprodutor">
+ <div id="quadro">
+  <section id="rolagem" aria-label="Partitura rolando" hidden><div class="andante" id="andante"></div></section>
+  <div id="filme" hidden>
+    <div class="etiqueta"><strong>Rascunho automático</strong><span>Cifras provisórias (?)</span></div>
+    <canvas width="1200" height="180" id="faixa" aria-label="Pauta sincronizada com a gravação"></canvas>
+    <video preload="auto" id="v" muted playsinline aria-label="Gravação de Acalanto da Rosa"></video>
+  </div>
+ </div>
+ <div class="comandos">
+  <button id="play" aria-label="Reproduzir"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="simbolo" fill="currentColor" d="M6 3L21 12L6 21Z"/></svg><span id="acao">Reproduzir</span></button>
+  <time id="agora">0:00</time><input aria-label="Posição na gravação" id="posicao" type="range" min="0" step=".01" value="0"><time id="fim"></time>
+  <button id="ampliar" aria-label="Tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+ </div>
+ <div class="laco">
+  <select id="rate" aria-label="Velocidade sem mudar o tom"><option value=".25">0,25×</option><option value=".4">0,4×</option><option value=".5">0,5×</option><option value=".6">0,6×</option><option value=".75">0,75×</option><option value=".85">0,85×</option><option value="1" selected>1×</option></select>
+  <button id="loop" aria-pressed="false" title="Repetir compasso">↻ Compasso</button><button id="inicio" aria-pressed="false">[ Início</button><button id="termino" aria-pressed="false">Fim ]</button><button id="limpar" aria-label="Limpar trecho" disabled>×</button>
+ </div>
+</section>
+<div id="painel">
+<header><div class="marca"><a class="brand" href="https://procuromusicos.org/"><svg class="mark" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8.6 3.2 L19 5 V8 L8.6 6.2 Z"/>
+        <rect x="7.4" y="4" width="1.3" height="13"/>
+        <rect x="17.7" y="6" width="1.3" height="11.5"/>
+        <ellipse cx="5.7" cy="17.4" rx="2.7" ry="2.1"/>
+        <ellipse cx="16" cy="18.5" rx="2.7" ry="2.1"/>
+      </svg><span class="identity"><strong>procuromusicos.org</strong></span></a><span>/</span><a href="../">transcrições</a></div><div class="topo"><span class="versao">v1.0</span><button id="tema" aria-label="Tema claro">☀</button></div></header>
+<section class="intro"><p class="tipo">Quarteto de saxofones</p><h1>LOUNA’S iNTRO <small>DOMi &amp; JD BECK</small></h1><p id="descricao">Arranjo de Gustavo para sax soprano, dois saxes altos e sax tenor.</p></section>
+<section id="escuta" aria-label="Escolha a gravação"><div class="cab"><h2>Ouvir</h2><span id="nota"></span></div><div id="audios"></div></section>
+<nav role="tablist" aria-label="Transcrição"><button role="tab" aria-controls="partitura" id="tab-partitura" aria-selected="true">Partitura</button><button role="tab" aria-controls="estudo" id="tab-estudo" aria-selected="false" tabindex="-1">Estudo</button><button role="tab" aria-controls="arquivos" id="tab-arquivos" aria-selected="false" tabindex="-1">Arquivos</button></nav>
+<section id="partitura" role="tabpanel" aria-labelledby="tab-partitura">
+ <div class="cab">
+   <div><button id="ant" aria-label="Linha anterior">‹</button><select id="compasso" aria-label="Ir ao compasso"></select><button id="prox" aria-label="Próxima linha">›</button></div>
+   <a class="link" target="_blank" rel="noopener" href="partitura.pdf">PDF ↗</a>
+ </div>
+ <button id="papel" aria-label="Partitura aberta. Toque em uma nota para ir ao trecho"><img id="linha" alt="Linha da partitura"><i id="agulha"></i></button>
+ <div class="cab legenda"><span id="trecho"></span><span id="pag"></span></div>
+</section>
+<section id="estudo" role="tabpanel" aria-labelledby="tab-estudo" hidden>
+ <div class="cab"><h2>Trecho para repetir</h2><output id="selecao">Marque o início e o fim</output></div>
+ <div class="mapa"><canvas id="onda" width="1800" height="120" aria-hidden="true"></canvas><span id="intervalo" hidden></span><i id="tempo"></i><input type="range" min="0" value="0" step=".01" id="buscar" aria-label="Posição no trecho de estudo"></div>
+ <div id="atalhos"></div>
+ <p id="explica"></p>
+</section>
+<section id="arquivos" role="tabpanel" aria-labelledby="tab-arquivos" hidden>
+ <div class="arquivos">
+  <div class="cartao"><a target="_blank" rel="noopener" href="partitura.pdf"><img src="capa.jpg" alt=""><strong>PDF ↗</strong></a><a href="partitura.pdf" download aria-label="Baixar PDF"><svg><use href="#baixar"/></svg></a></div>
+  <div class="cartao"><a href="partitura.mscz" download><img src="miniatura.png" alt=""><strong>MSCZ</strong></a><a href="partitura.mscz" download aria-label="Baixar MSCZ"><svg><use href="#baixar"/></svg></a></div>
+ </div>
+ <div id="extras"></div>
+</section>
+<footer><span id="status" role="status"></span><span id="data"></span></footer>
+</div>
+</main>
+<script id="config" type="application/json">{"titulo":"LOUNA’S iNTRO","credito":"DOMi & JD BECK","descricao":"Arranjo de Gustavo para sax soprano, dois saxes altos e sax tenor.","tipo":"Quarteto de saxofones","explicacao":"Escolha uma das duas gravações. As duas seguem os mesmos 29 compassos. Em Arquivos, abra a partitura geral ou baixe a parte do seu instrumento.","data":"23/09/2023","duracao":60.708625,"onda":[78,95,98,100,95,91,95,97,99,97,99,97,95,99,98,94,98,98,94,98,101,98,97,98,95,97,96,91,88,90,102,95,105,99,95,92,105,104,105,104,104,98,115,101,95,91,95,102,100,101,100,96,98,98,98,101,101,100,99,97,97,103,100,103,104,98,99,96,91,93,93,96,101,97,99,96,98,96,101,94,90,88,93,96,96,93,100,97,97,94,96,106,104,98,98,85,98,97,113,98,98,88,103,103,100,99,94,102,96,91,95,100,102,103,98,101,100,98,96,98,94,94,99,100,93,96,99,99,98,98,100,96,92,90,95,100,94,96,100,96,99,102,93,95,93,93,95,92,89,88,96,89,87,102,90,93,89,91,91,97,94,96,92,91,91,101,98,91,87,88,90,91,94,93,90,91,86,95,98,88,96,97,92,92,95,92,96,94,96,93,95,91,93,95,88,87,92,92,92,94,92,87,95,96,93,97,100,99,101,98,95,94,97,95,98,101,85,97,90,92,107,109,105,99,88,95,91,107,106,110,114,110,109,105,107,118,111,104,90,89,89,93,99,88,75,89,83,81,83,92,94,93,96,93,99,97,97,96,98,88,94,93,89,91,93,85,90,93,79,86,91,85,87,92,104,109,110,106,110,106,109,109,110,109,109,95,100,100,96,96,98,99,97,98,99,96,91,70,47,38,59,55,35,49,60,41,54,43,57,97,76,64,70,60,69,95,71,75,65,70,77,97,68,71,65,65,82,99,65,71,73,71,67,62,65,68,75,65,68,72,74,77,79,77,57,17,12,8,6,4,2,2,1,1,0,0,0,0,0,0],"video":"","tempos":[0.0,2.0,4.0,6.0,8.0,10.0,12.0,14.0,16.0,18.0,20.0,22.0,24.0,26.0,28.0,30.0,32.0,34.0,36.0,38.0,40.0,42.0,44.0,46.0,48.0,51.999,53.999,55.999,57.999,60.708625],"linhas":[{"imagem":"linha-01.png","w":1634,"h":580,"pag":1,"de":0,"ate":6,"pontos":[[0.0,0.197726],[1.0,0.250156],[2.0,0.303757],[3.0,0.351227],[4.0,0.413945],[5.0,0.459177],[6.0,0.52696],[7.0,0.564296],[8.0,0.63223],[9.0,0.677462],[10.0,0.746252],[11.0,0.791475],[12.0,0.859267],[13.0,0.90181],[14.0,0.937831]]},{"imagem":"linha-02.png","w":1634,"h":614,"pag":1,"de":7,"ate":10,"pontos":[[14.0,0.139349],[15.0,0.214258],[16.0,0.300706],[16.167,0.319218],[16.333,0.348971],[16.5,0.373517],[16.667,0.392838],[16.833,0.422599],[17.0,0.452131],[17.167,0.47175],[17.333,0.505648],[17.5,0.534627],[17.667,0.559953],[17.833,0.580568],[18.0,0.623842],[19.0,0.693842],[20.0,0.786394],[20.5,0.830378],[21.0,0.877041],[22.0,0.937831]]},{"imagem":"linha-03.png","w":1634,"h":607,"pag":1,"de":11,"ate":13,"pontos":[[22.0,0.137188],[22.125,0.154887],[22.25,0.173412],[22.375,0.191929],[22.5,0.210445],[22.625,0.231947],[22.75,0.26431],[22.875,0.278534],[23.0,0.312431],[23.125,0.326664],[23.25,0.345807],[23.375,0.364949],[23.5,0.38633],[23.625,0.39963],[23.75,0.429323],[23.875,0.442623],[24.0,0.48067],[24.25,0.507632],[24.5,0.535419],[24.75,0.563198],[25.0,0.590977],[25.25,0.618755],[25.5,0.646534],[25.75,0.674313],[26.0,0.724803],[26.25,0.747366],[26.5,0.775145],[26.75,0.808139],[27.0,0.830711],[27.25,0.858489],[27.5,0.891484],[27.75,0.917025],[28.0,0.937831]]},{"imagem":"linha-04.png","w":1634,"h":620,"pag":2,"de":14,"ate":15,"pontos":[[28.0,0.144357],[28.25,0.170539],[28.5,0.206327],[28.75,0.233327],[29.0,0.272612],[29.25,0.296114],[29.5,0.332719],[29.75,0.358893],[30.0,0.414634],[30.083,0.425417],[30.167,0.449516],[30.25,0.478495],[30.333,0.503745],[30.417,0.519212],[30.5,0.53305],[30.583,0.557148],[30.667,0.581072],[30.75,0.603086],[30.833,0.615205],[30.917,0.644889],[31.0,0.667728],[31.083,0.679021],[31.167,0.708705],[31.25,0.734224],[31.333,0.756012],[31.417,0.778034],[31.5,0.804757],[31.583,0.827788],[31.667,0.848535],[31.75,0.869473],[31.833,0.896917],[31.917,0.925896],[32.0,0.937831]]},{"imagem":"linha-05.png","w":1634,"h":610,"pag":2,"de":16,"ate":18,"pontos":[[32.0,0.149421],[32.25,0.178628],[32.5,0.210515],[32.75,0.242402],[33.0,0.272059],[33.25,0.300968],[33.5,0.332855],[33.75,0.364742],[34.0,0.41934],[34.25,0.446011],[34.5,0.483113],[34.75,0.509784],[35.0,0.546198],[35.25,0.578782],[35.5,0.608431],[35.75,0.645236],[36.0,0.691939],[36.25,0.723825],[36.5,0.755712],[36.75,0.787599],[37.0,0.822166],[37.25,0.851381],[37.5,0.878052],[37.75,0.915155],[38.0,0.937831]]},{"imagem":"linha-06.png","w":1634,"h":645,"pag":2,"de":19,"ate":21,"pontos":[[38.0,0.143902],[38.167,0.166278],[38.333,0.197937],[38.5,0.218199],[38.667,0.248323],[38.75,0.25168],[38.833,0.268148],[39.0,0.288405],[39.167,0.315712],[39.25,0.321748],[39.333,0.33597],[39.5,0.360712],[39.667,0.38518],[39.75,0.396433],[39.833,0.402469],[40.0,0.448997],[40.25,0.472306],[40.5,0.500822],[40.75,0.532325],[41.0,0.557872],[41.167,0.580368],[41.25,0.592606],[41.333,0.610052],[41.5,0.630318],[41.667,0.649836],[41.75,0.668984],[41.833,0.672332],[42.0,0.718868],[42.25,0.742177],[42.5,0.778589],[42.75,0.802196],[43.0,0.830712],[43.25,0.85626],[43.5,0.89268],[43.75,0.916278],[44.0,0.937831]]},{"imagem":"linha-07.png","w":1634,"h":891,"pag":3,"de":22,"ate":25,"pontos":[[44.0,0.136371],[44.25,0.158635],[44.5,0.186115],[44.75,0.203164],[45.0,0.228405],[45.25,0.247692],[45.5,0.277384],[45.75,0.294433],[46.0,0.347657],[46.125,0.370129],[46.167,0.375077],[46.25,0.387654],[46.333,0.389656],[46.375,0.397582],[46.5,0.412419],[46.625,0.44419],[46.75,0.458423],[46.833,0.474349],[46.875,0.490785],[47.0,0.516035],[47.125,0.53151],[47.167,0.534827],[47.25,0.548525],[47.333,0.559237],[47.375,0.565541],[47.5,0.580387],[47.625,0.592246],[47.75,0.610069],[47.875,0.621937],[48.0,0.675161],[51.999,0.76937],[52.249,0.783738],[52.499,0.806002],[52.749,0.828266],[52.999,0.856424],[53.249,0.873472],[53.499,0.89971],[53.749,0.918001],[53.999,0.937831]]},{"imagem":"linha-08.png","w":1634,"h":928,"pag":3,"de":26,"ate":28,"pontos":[[53.999,0.149421],[54.124,0.178401],[54.249,0.18752],[54.374,0.207625],[54.499,0.217297],[54.624,0.232177],[54.749,0.247066],[54.874,0.261954],[54.999,0.283225],[55.124,0.295136],[55.249,0.316669],[55.374,0.346891],[55.499,0.370023],[55.624,0.385489],[55.749,0.3974],[55.874,0.41228],[55.999,0.458817],[56.124,0.468481],[56.249,0.483369],[56.374,0.513053],[56.499,0.522726],[56.624,0.549964],[56.749,0.560453],[56.874,0.575333],[56.999,0.598118],[57.124,0.618379],[57.249,0.642848],[57.374,0.65252],[57.499,0.682204],[57.624,0.705146],[57.749,0.733143],[57.874,0.760596],[57.999,0.805924],[58.998,0.835927],[59.498,0.869417],[59.998,0.905596],[60.708625,0.937831]]}],"gravacoes":[["Quarteto","quarteto.mp3"],["Versão STR","quarteto-str.mp3"]],"extras":[["Quarteto","quarteto.mp3"],["Versão STR","quarteto-str.mp3"],["Sax soprano","soprano.pdf"],["Sax alto 1","alto1.pdf"],["Sax alto 2","alto2.pdf"],["Sax tenor","tenor.pdf"]],"paginas":3,"rascunho":false}</script>
+<script>
+'use strict'
+function relogioSaida(c){
+ const agora=c.currentTime,t=c.getOutputTimestamp?.();
+ if(t?.performanceTime>0&&t.contextTime>0&&performance.now()-t.performanceTime<80){
+  const pos=t.contextTime+(performance.now()-t.performanceTime)/1000;
+  if(pos<=agora+.003&&pos>agora-.50)return Math.min(agora,pos);
+ }
+ return agora-Math.min(.50,(c.baseLatency||0)+(c.outputLatency||0));
+}
+let guia=null;
+function prepararGuia(b){
+ if(!b.getChannelData)return;
+ guia=b.getChannelData(0).slice();
+}
+function casarOndas(amostras,alvo,ant,sr){
+ const raio=Math.round(.009*sr),trecho=Math.round(.021*sr);
+ const esquerda=Math.max(0,alvo-raio),direita=Math.min(amostras.length-trecho-1,alvo+raio);
+ if(ant<0||ant+trecho>=amostras.length||direita<=esquerda)return alvo;
+ let melhor=alvo,pico=-Infinity;
+ function procurar(de,ate,salto,passo){
+  for(let p=de;p<=ate;p+=salto){
+   let xy=0,x2=1.e-12,y2=1.e-12;
+   for(let i=0;i<trecho;i+=passo){
+    const x=amostras[ant+i],y=amostras[p+i];
+    xy+=x*y;x2+=x*x;y2+=y*y;
+   }
+   const score=xy/Math.sqrt(x2*y2)-.055*Math.abs(p-alvo)/raio;
+   if(score>pico){pico=score;melhor=p}
+  }
+ }
+ procurar(esquerda,direita,5,7);
+ const centro=melhor;pico=-Infinity;
+ procurar(Math.max(esquerda,centro-5),Math.min(direita,centro+5),1,2);
+ return melhor;
+}
+function esticar(c,b,para,quando,de,fator){
+ const partes=new Set(),sr=b.sampleRate,passo=Math.round(.038*sr),salto=passo/sr;
+ let n=0,anterior=-1,parado=false;
+ function preencher(){
+  if(parado)return;
+  while(quando+n*salto<c.currentTime+.36){
+   const inicio=quando+n*salto;
+   const alvo=Math.round((de+n*salto*fator-salto*(1-fator))*sr);
+   if(alvo>=b.length)break;
+   const pos=n===0?Math.max(0,alvo):casarOndas(guia,Math.max(0,alvo),anterior+passo,sr);
+   const s=c.createBufferSource(),g=c.createGain();
+   s.buffer=b;s.connect(g);g.connect(para);
+   g.gain.setValueAtTime(n?0:1,inicio);
+   g.gain.linearRampToValueAtTime(1,inicio+salto);
+   g.gain.linearRampToValueAtTime(0,inicio+2*salto);
+   s.start(inicio,pos/sr,2*salto);
+   s.onended=()=>{s.disconnect();g.disconnect();partes.delete(s);if(!parado)preencher()};
+   partes.add(s);n++;anterior=pos;
+  }
+ }
+ preencher();
+ return {buffer:b,stop(){parado=true;for(const s of partes){s.onended=null;try{s.stop()}catch{}s.disconnect()}partes.clear()},disconnect(){},preencher};
+}
+
+const $=id=>document.getElementById(id),cfg=JSON.parse($('config').textContent)
+const {duracao,tempos,linhas,gravacoes,rascunho}=cfg
+const ctxNome=window.AudioContext||window.webkitAudioContext
+const v=$('v'),controles=[...document.querySelectorAll('[role="tab"]')]
+let ctx,buffer,divisor,fonte,tempo=0,relogio=0,taxa=1,preparo,tocando=false,espera=false,quadro=0
+let a=null,b=null,repetir=-1,visual=-1,bar=-1,posicoes=[],opcao=0,medindo=false
+const botoes=[],ganhos=[],paginas=[],faixa=new Image()
+const tTexto=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const preciso=t=>tTexto(t)+','+Math.floor(t*10)%10
+const rotulo=rascunho?'Trecho':'Compasso'
+const sel=(bt,x)=>bt.setAttribute('aria-pressed',String(x))
+const para=()=>tocando?Math.max(0,tempo+(relogioSaida(ctx)-relogio)*taxa):tempo
+const situacao=txt=>{$('status').textContent=txt}
+const ouvir=(n,mudar=true)=>{
+ if(!Number.isInteger(n)||n<0||n>=gravacoes.length)return
+ opcao=n;botoes.forEach((bt,i)=>sel(bt,i===n))
+ ganhos.forEach((par,i)=>par.forEach(g=>{
+  const p=g.gain
+  if(!tocando){p.value=+(i===opcao);return}
+  if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(ctx.currentTime)
+  else p.cancelScheduledValues(ctx.currentTime)
+  p.linearRampToValueAtTime(+(i===opcao),ctx.currentTime+.010)
+ }))
+ $('nota').textContent=gravacoes[opcao][0]+' · '+String(taxa).replace('.',',')+'×'
+ if(mudar){
+  const url=new URL(location.href);url.searchParams.set('audio',gravacoes[opcao][1].split('.')[0])
+  history.replaceState(null,'',url.href)
+ }
+}
+function estado(){
+ const s=espera?'Preparando…':tocando?'Pausar':'Reproduzir'
+ $('acao').textContent=s;$('play').setAttribute('aria-label',s);$('play').title=s
+ $('simbolo').setAttribute('d',tocando?'M5 3H10V21H5ZM14 3H19V21H14Z':'M6 3L21 12L6 21Z')
+}
+async function preparar(){
+ const hz=navigator.deviceMemory&&navigator.deviceMemory<=4?32000:44100
+ const off=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,hz)
+ const todas=off.createBuffer(gravacoes.length*2,Math.round(duracao*hz),hz)
+ const falta=gravacoes.map((g,i)=>[g[1],i])
+ async function puxar(){
+  while(falta.length){
+   const [arq,i]=falta.shift()
+   const res=await fetch(arq)
+   if(!res.ok)throw Error('áudio')
+   const som=await off.decodeAudioData(await res.arrayBuffer())
+   if(Math.abs(som.duration-duracao)>.2)throw Error('duração')
+   for(let j=0;j<2;j++)todas.copyToChannel(som.getChannelData(Math.min(som.numberOfChannels-1,j)),2*i+j)
+  }
+ }
+ await Promise.all([puxar(),puxar()])
+ buffer=todas;prepararGuia(todas)
+ situacao('Use Início e Fim para repetir um trecho.')
+ return true
+}
+function antecipar(){
+ if(!preparo)preparo=preparar().catch(()=>{situacao('Falha ao abrir o áudio. Toque em Reproduzir para tentar de novo.');preparo=null;return false})
+ return preparo
+}
+function contexto(){
+ if(ctx)return ctx
+ ctx=new ctxNome()
+ divisor=ctx.createChannelSplitter(gravacoes.length*2)
+ const saida=ctx.createChannelMerger(2);saida.connect(ctx.destination)
+ gravacoes.forEach((g,i)=>{
+  const par=[]
+  for(let j=0;j<2;j++){
+   const ganho=ctx.createGain();ganho.gain.value=+(i===opcao)
+   divisor.connect(ganho,2*i+j);ganho.connect(saida,0,j);par.push(ganho)
+  }
+  ganhos.push(par)
+ })
+ return ctx
+}
+function cortar(){
+ if(!fonte)return
+ try{fonte.stop();fonte.disconnect()}catch{}
+ fonte=null
+}
+function iniciar(){
+ cortar()
+ const agora=ctx.currentTime,atraso=Math.max(0,agora-relogioSaida(ctx))
+ relogio=agora-atraso
+ const inicio=Math.min(buffer.duration-.001,tempo+atraso*taxa)
+ if(taxa===1){
+  fonte=ctx.createBufferSource();fonte.buffer=buffer;fonte.connect(divisor);fonte.start(agora,inicio)
+ }else fonte=esticar(ctx,buffer,divisor,agora,inicio,taxa)
+ if(cfg.video){
+  v.playbackRate=taxa
+  if(Math.abs(v.currentTime-tempo)>.05)v.currentTime=tempo
+  if(v.paused)v.play().catch(()=>situacao('Toque no vídeo para liberar a imagem.'))
+ }
+}
+async function tocar(){
+ if(espera){espera=false;estado();return}
+ if(tocando){
+  tempo=Math.min(duracao,para());tocando=false;cortar();v.pause();cancelAnimationFrame(quadro);estado();mostrar(tempo);return
+ }
+ espera=true;estado()
+ try{
+  const [ok]=await Promise.all([antecipar(),contexto().resume()])
+  if(!espera||!ok)return
+  if(tempo>=duracao-.02)tempo=a??0
+  iniciar();tocando=true;animar()
+ }catch{situacao('Abra o áudio em um navegador com suporte a Web Audio.')}
+ finally{espera=false;estado()}
+}
+function compasso(t){
+ let i=0;while(i<tempos.length-2&&tempos[i+1]<=t)i++
+ return i
+}
+function interpolar(p,t){
+ let n=0;while(n<p.length-2&&p[n+1][0]<=t)n++
+ const x=p[n],y=p[n+1];return x[1]+(y[1]-x[1])*Math.min(1,Math.max(0,(t-x[0])/Math.max(.001,y[0]-x[0])))
+}
+function ir(t){
+ tempo=Math.max(0,Math.min(duracao,t))
+ if(b!==null&&(tempo<a-.01||tempo>=b))definir(null,null)
+ if(cfg.video)v.currentTime=tempo
+ if(tocando)iniciar()
+ mostrar(tempo)
+}
+function animar(){
+ if(!tocando)return
+ let t=para()
+ if(b!==null&&t>=b-.005){t=a;ir(t)}
+ else if(t>=duracao){tocar();return}
+ if(cfg.video&&!v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-t)>.12&&t<v.duration-.07)v.currentTime=t
+ mostrar(t)
+ quadro=requestAnimationFrame(animar)
+}
+function definir(ini,fim,indice=-1){
+ a=ini;b=fim;repetir=indice
+ const texto=a===null?'Use Início e Fim para repetir um trecho.':b===null?'Início em '+preciso(a)+' · marque o fim':'Repetindo '+preciso(a)+' – '+preciso(b)
+ $('selecao').textContent=texto;situacao(texto)
+ sel($('inicio'),a!==null);sel($('termino'),b!==null);sel($('loop'),repetir>=0)
+ $('limpar').disabled=a===null;$('intervalo').hidden=a===null
+ $('intervalo').style.left=100*(a||0)/duracao+'%'
+ $('intervalo').style.width=b===null?'3px':100*(b-a)/duracao+'%'
+}
+function posicionar(e,i){
+ const li=linhas[i],r=e.currentTarget.getBoundingClientRect()
+ const x=e.detail?Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)):0
+ const k=li.pontos.reduce((mais,p)=>Math.abs(p[1]-x)<Math.abs(mais[1]-x)?p:mais)
+ ir(Math.min(k[0],tempos[li.ate+1]-.02))
+}
+function medir(){
+ posicoes=paginas.map(p=>[p.offsetTop,p.offsetHeight])
+ medindo=false;mostrar(para())
+}
+function mostrar(t){
+ const c=compasso(t),i=linhas.findIndex(l=>c>=l.de&&c<=l.ate),l=linhas[i]
+ if(!l)return
+ const x=interpolar(l.pontos,t)
+ const txt=tTexto(t)
+ $('agora').textContent=txt
+ for(const e of [$('posicao'),$('buscar')]){e.value=t;e.setAttribute('aria-valuetext',txt+' de '+tTexto(duracao))}
+ $('tempo').style.left=100*t/duracao+'%'
+ if(c!==bar){bar=c;$('compasso').value=String(c)}
+ if(i!==visual){
+  visual=i;$('linha').src=l.imagem;$('linha').alt='Partitura · '+(l.de+1)+' a '+(l.ate+1)
+  $('papel').style.setProperty('--ratio',String(l.w/l.h))
+  $('trecho').textContent=(rascunho?'Trechos ':'Compassos ')+(l.de+1)+'–'+(l.ate+1)
+  $('pag').textContent='Página '+l.pag+' de '+cfg.paginas
+  $('ant').disabled=!i;$('prox').disabled=i===linhas.length-1
+  paginas.forEach((p,k)=>{p.classList.toggle('atual',k===i);p.lastChild.hidden=k!==i})
+ }
+ $('agulha').style.left=x*100+'%'
+ if(cfg.video){
+  if(faixa.naturalWidth){
+   const g=$('faixa').getContext('2d')
+   g.drawImage(faixa,interpolar(cfg.faixa,t),0,1200,180,0,0,1200,180)
+  }
+ }else if(posicoes[i]){
+  const [y,h]=posicoes[i],altura=$('rolagem').clientHeight
+  const f=(t-tempos[l.de])/(tempos[l.ate+1]-tempos[l.de])
+  const proxima=posicoes[i+1]||[y+h,h],dist=proxima[0]+proxima[1]/2-y-h/2
+  const foco=y+h/2+dist*Math.min(1,Math.max(0,f-.57)/.43)*.44
+  const max=Math.max(0,posicoes.at(-1)[0]+posicoes.at(-1)[1]+24-altura)
+  const descer=Math.min(max,Math.max(-14,foco-altura*.42))
+  $('andante').style.transform='translate3d(0,'+(-descer)+'px,0)'
+  paginas[i].lastChild.style.left=x*100+'%'
+ }
+}
+function aba(i){
+ controles.forEach((bt,j)=>{
+  bt.setAttribute('aria-selected',String(i===j));bt.tabIndex=i===j?0:-1
+  $(bt.getAttribute('aria-controls')).hidden=i!==j
+ })
+ if(i===1)desenhar()
+}
+function desenhar(){
+ const can=$('onda'),g=can.getContext('2d');g.clearRect(0,0,can.width,can.height)
+ g.fillStyle=document.documentElement.dataset.tema==='escuro'?'#bdc2c5':'#666159'
+ cfg.onda.forEach((h,i)=>g.fillRect(i*5,(120-h)/2,3,Math.max(h,2)))
+}
+function tema(claro){
+ document.documentElement.dataset.tema=claro?'claro':'escuro'
+ $('tema').textContent=claro?'☾':'☀';$('tema').setAttribute('aria-label',claro?'Tema escuro':'Tema claro')
+ desenhar()
+}
+$('tema').onclick=()=>{
+ const novo=document.documentElement.dataset.tema!=='claro'
+ tema(novo)
+ try{localStorage.setItem('pm-tema',novo?'claro':'escuro')}catch{}
+}
+try{tema(localStorage.getItem('pm-tema')==='claro')}catch{}
+for(const [i,bt] of controles.entries()){
+ bt.onclick=()=>aba(i)
+ bt.onkeydown=e=>{
+  const j={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key]
+  if(j===undefined)return
+  e.preventDefault();controles[j].click();controles[j].focus()
+ }
+}
+$('fim').textContent=tTexto(duracao);$('data').textContent=cfg.data;$('explica').textContent=cfg.explicacao
+$('play').onclick=tocar
+$('ampliar').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('player').requestFullscreen()}catch{situacao('Tela cheia indisponível neste navegador.')}}
+$('ampliar').hidden=!document.fullscreenEnabled
+for(const range of [$('posicao'),$('buscar')]){
+ range.max=duracao;range.oninput=()=>ir(+range.value)
+}
+$('inicio').onclick=()=>definir(Math.min(para(),duracao-.15),null)
+$('termino').onclick=()=>{
+ const t=para()
+ if(a===null||t-a<.12){situacao(a===null?'Marque o início primeiro.':'Escolha um fim depois do início.');return}
+ definir(a,t);ir(a);if(!tocando&&!espera)tocar()
+}
+$('limpar').onclick=()=>definir(null,null)
+$('loop').textContent='↻ '+rotulo;$('loop').title='Repetir '+rotulo.toLowerCase()
+$('loop').onclick=()=>{if(repetir>=0)definir(null,null);else{const i=compasso(para());definir(tempos[i],tempos[i+1],i);ir(a)}}
+$('rate').onchange=()=>{tempo=para();taxa=+$('rate').value;if(tocando)iniciar();ouvir(opcao,false)}
+$('ant').onclick=()=>{if(visual>0)ir(tempos[linhas[visual-1].de])}
+$('prox').onclick=()=>{if(visual<linhas.length-1)ir(tempos[linhas[visual+1].de])}
+$('papel').onclick=e=>posicionar(e,visual)
+tempos.slice(0,-1).forEach((t,i)=>$('compasso').add(new Option(rotulo+' '+(i+1),i)))
+$('compasso').onchange=e=>ir(tempos[+e.target.value])
+gravacoes.forEach(([nome],i)=>{
+ const bt=document.createElement('button');bt.textContent=nome;bt.onclick=()=>ouvir(i)
+ $('audios').append(bt);botoes.push(bt)
+})
+function pelaURL(){
+ const opt=new URL(location.href).searchParams.get('audio')
+ ouvir(Math.max(0,gravacoes.findIndex(g=>g[1].split('.')[0]===opt)),false)
+}
+pelaURL();window.addEventListener('popstate',pelaURL)
+for(const [titulo,url] of [['MIDI','partitura.mid'],['MusicXML','partitura.musicxml'],...cfg.extras]){
+ const a=document.createElement('a');a.href=url
+ if(url.endsWith('.pdf')){a.target='_blank';a.rel='noopener';a.textContent=titulo+' ↗'}
+ else{a.setAttribute('download','');a.textContent=titulo;a.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><use href="#baixar"/></svg>')}
+ $('extras').append(a)
+}
+if(cfg.video){
+ $('filme').hidden=false;v.src=cfg.video;$('filme').onclick=tocar
+ faixa.onload=()=>mostrar(para());faixa.src='faixa.png'
+}else $('rolagem').hidden=false
+linhas.forEach((li,i)=>{
+ const img=new Image();img.src=li.imagem;img.alt='Compassos '+(li.de+1)+' a '+(li.ate+1)
+ if(!cfg.video){
+  const bt=document.createElement('button');bt.append(img,document.createElement('i'))
+  bt.style.aspectRatio=String(li.w/li.h);bt.onclick=e=>posicionar(e,i)
+  $('andante').append(bt);paginas.push(bt)
+ }
+ if(i%2===0){
+  const bt=document.createElement('button');bt.textContent=tTexto(tempos[li.de]);bt.onclick=()=>ir(tempos[li.de]);$('atalhos').append(bt)
+ }
+})
+if(!cfg.video)new ResizeObserver(()=>{if(!medindo){medindo=true;requestAnimationFrame(medir)}}).observe($('rolagem'))
+window.addEventListener('keydown',e=>{
+ if(e.target.matches('button,a,select,input,[contenteditable]')||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key===' '){e.preventDefault();tocar()}
+ if(e.key.toLowerCase()==='i')$('inicio').click()
+ if(e.key.toLowerCase()==='o')$('termino').click()
+})
+estado();medir();situacao('Preparando as gravações…');antecipar()
+
+</script></body></html>
