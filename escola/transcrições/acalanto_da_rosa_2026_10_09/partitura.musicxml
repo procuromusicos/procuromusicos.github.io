@@ -729,7 +729,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="9" width="321.88">
+    <measure number="9" width="310.41">
       <print new-system="yes">
         <system-layout>
           <system-margins>
@@ -762,7 +762,7 @@
           </lyric>
         </note>
       <sound tempo="65.22"/>
-      <note default-x="121.79" default-y="-45">
+      <note default-x="119" default-y="-45">
         <pitch>
           <step>D</step>
           <alter>0.38</alter>
@@ -779,7 +779,7 @@
           </lyric>
         </note>
       <sound tempo="68.18"/>
-      <note default-x="172.56" default-y="-40">
+      <note default-x="167.55" default-y="-40">
         <pitch>
           <step>E</step>
           <alter>-0.62</alter>
@@ -798,7 +798,7 @@
           </lyric>
         </note>
       <sound tempo="71.43"/>
-      <note default-x="217.89" default-y="-40">
+      <note default-x="210.89" default-y="-40">
         <pitch>
           <step>E</step>
           <alter>-0.62</alter>
@@ -816,7 +816,7 @@
           </lyric>
         </note>
       <sound tempo="85.71"/>
-      <note default-x="263.22" default-y="-30">
+      <note default-x="254.24" default-y="-30">
         <pitch>
           <step>G</step>
           <alter>0.38</alter>
@@ -832,7 +832,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="10" width="288.85">
+    <measure number="10" width="319.76">
       <harmony print-frame="no">
         <root>
           <root-step>A</root-step>
@@ -863,14 +863,14 @@
           </lyric>
         </note>
       <sound tempo="66.67"/>
-      <note default-x="77.88" default-y="-20">
+      <note default-x="75.22" default-y="-20">
         <rest/>
         <duration>2</duration>
         <voice>1</voice>
         <type>eighth</type>
         </note>
       <sound tempo="93.75"/>
-      <note default-x="128.65" default-y="-25">
+      <note default-x="123.77" default-y="-25">
         <pitch>
           <step>A</step>
           <alter>0.38</alter>
@@ -887,7 +887,7 @@
           </lyric>
         </note>
       <sound tempo="54.55"/>
-      <note default-x="179.42" default-y="-30">
+      <note default-x="172.31" default-y="-30">
         <pitch>
           <step>G</step>
           <alter>0.38</alter>
@@ -897,31 +897,39 @@
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
-        <beam number="1">end</beam>
+        <beam number="1">continue</beam>
         <lyric number="1" default-y="-50.47" relative-y="-30">
           <syllabic>single</syllabic>
           <text>é</text>
           </lyric>
         </note>
       <sound tempo="120"/>
-      <note default-x="230.19" default-y="-40">
+      <note default-x="220.86" default-y="-35">
         <pitch>
-          <step>E</step>
+          <step>F</step>
           <alter>0.38</alter>
           <octave>4</octave>
           </pitch>
-        <duration>4</duration>
+        <duration>2</duration>
         <voice>1</voice>
-        <type>quarter</type>
+        <type>eighth</type>
         <stem color="#C26A15">up</stem>
         <notehead color="#C26A15">normal</notehead>
+        <beam number="1">end</beam>
         <lyric number="1" default-y="-50.47" relative-y="-30">
           <syllabic>begin</syllabic>
           <text>pre</text>
           </lyric>
         </note>
+      <sound tempo="120"/>
+      <note default-x="269.41" default-y="-20">
+        <rest/>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        </note>
       </measure>
-    <measure number="11" width="236.39">
+    <measure number="11" width="226.66">
       <harmony print-frame="no">
         <root>
           <root-step>A</root-step>
@@ -951,7 +959,7 @@
           </lyric>
         </note>
       <sound tempo="58.82"/>
-      <note default-x="76.18" default-y="-45">
+      <note default-x="73.4" default-y="-45">
         <pitch>
           <step>D</step>
           <alter>0.38</alter>
@@ -973,7 +981,7 @@
         <kind text="9">dominant-ninth</kind>
         </harmony>
       <sound tempo="76.92"/>
-      <note default-x="126.95" default-y="-50">
+      <note default-x="121.94" default-y="-50">
         <pitch>
           <step>C</step>
           <alter>0.38</alter>
@@ -989,7 +997,7 @@
           </lyric>
         </note>
       <sound tempo="54.55"/>
-      <note default-x="183.82" default-y="-45">
+      <note default-x="176.32" default-y="-45">
         <pitch>
           <step>D</step>
           <alter>0.38</alter>
@@ -1005,7 +1013,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="12" width="236.39">
+    <measure number="12" width="226.66">
       <harmony print-frame="no">
         <root>
           <root-step>C</root-step>
@@ -1029,14 +1037,14 @@
           </lyric>
         </note>
       <sound tempo="49.18"/>
-      <note default-x="76.18" default-y="-20">
+      <note default-x="73.4" default-y="-20">
         <rest/>
         <duration>2</duration>
         <voice>1</voice>
         <type>eighth</type>
         </note>
       <sound tempo="85.71"/>
-      <note default-x="126.95" default-y="-30">
+      <note default-x="121.94" default-y="-30">
         <pitch>
           <step>G</step>
           <alter>0.38</alter>
@@ -1052,7 +1060,7 @@
           </lyric>
         </note>
       <sound tempo="81.08"/>
-      <note default-x="183.82" default-y="-15">
+      <note default-x="176.32" default-y="-15">
         <pitch>
           <step>C</step>
           <alter>0.38</alter>
@@ -2097,7 +2105,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="29" width="281.99">
+    <measure number="29" width="272.27">
       <print new-page="yes" page-number="2">
         <system-layout>
           <system-margins>
@@ -2142,7 +2150,7 @@
         <offset>2</offset>
         </harmony>
       <sound tempo="75"/>
-      <note default-x="121.79" default-y="-45">
+      <note default-x="119" default-y="-45">
         <pitch>
           <step>D</step>
           <alter>0.38</alter>
@@ -2153,7 +2161,7 @@
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <slur type="start" orientation="over" placement="above" bezier-x="10.271924" bezier-y="13.574226" number="1"/>
+          <slur type="start" orientation="over" placement="above" bezier-x="9.593744" bezier-y="13.282855" number="1"/>
           </notations>
         <lyric number="1" default-y="-65.65" relative-y="-30">
           <syllabic>single</syllabic>
@@ -2161,7 +2169,7 @@
           </lyric>
         </note>
       <sound tempo="75"/>
-      <note default-x="178.65" default-y="-30">
+      <note default-x="173.37" default-y="-30">
         <pitch>
           <step>G</step>
           <alter>0.38</alter>
@@ -2173,11 +2181,11 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-14.703803" bezier-y="8.577308"/>
+          <slur type="stop" number="1" bezier-x="-14.135361" bezier-y="8.28648"/>
           </notations>
         </note>
       <sound tempo="57.69"/>
-      <note default-x="229.42" default-y="-40">
+      <note default-x="221.92" default-y="-40">
         <pitch>
           <step>E</step>
           <alter>0.38</alter>
@@ -2194,7 +2202,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="30" width="236.39">
+    <measure number="30" width="226.66">
       <harmony print-frame="no">
         <root>
           <root-step>C</root-step>
@@ -2218,14 +2226,14 @@
           </lyric>
         </note>
       <sound tempo="41.1"/>
-      <note default-x="76.18" default-y="-20">
+      <note default-x="73.4" default-y="-20">
         <rest/>
         <duration>2</duration>
         <voice>1</voice>
         <type>eighth</type>
         </note>
       <sound tempo="56.6"/>
-      <note default-x="126.95" default-y="-60">
+      <note default-x="121.94" default-y="-60">
         <pitch>
           <step>A</step>
           <alter>0.38</alter>
@@ -2242,7 +2250,7 @@
           </lyric>
         </note>
       <sound tempo="115.38"/>
-      <note default-x="177.72" default-y="-55">
+      <note default-x="170.49" default-y="-55">
         <pitch>
           <step>B</step>
           <alter>0.38</alter>
@@ -2258,7 +2266,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="31" width="276.28">
+    <measure number="31" width="264.81">
       <harmony print-frame="no">
         <root>
           <root-step>F</root-step>
@@ -2282,7 +2290,7 @@
           </lyric>
         </note>
       <sound tempo="62.5"/>
-      <note default-x="76.18" default-y="-45">
+      <note default-x="73.4" default-y="-45">
         <pitch>
           <step>D</step>
           <alter>0.38</alter>
@@ -2299,7 +2307,7 @@
           </lyric>
         </note>
       <sound tempo="68.18"/>
-      <note default-x="126.95" default-y="-40">
+      <note default-x="121.94" default-y="-40">
         <pitch>
           <step>E</step>
           <alter>-0.62</alter>
@@ -2318,7 +2326,7 @@
           </lyric>
         </note>
       <sound tempo="51.72"/>
-      <note default-x="172.28" default-y="-40">
+      <note default-x="165.29" default-y="-40">
         <pitch>
           <step>E</step>
           <alter>-0.62</alter>
@@ -2336,7 +2344,7 @@
           </lyric>
         </note>
       <sound tempo="88.24"/>
-      <note default-x="217.61" default-y="-30">
+      <note default-x="208.64" default-y="-30">
         <pitch>
           <step>G</step>
           <alter>0.38</alter>
@@ -2352,7 +2360,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="32" width="288.85">
+    <measure number="32" width="319.76">
       <harmony print-frame="no">
         <root>
           <root-step>A</root-step>
@@ -2383,14 +2391,14 @@
           </lyric>
         </note>
       <sound tempo="38.46"/>
-      <note default-x="77.88" default-y="-20">
+      <note default-x="75.22" default-y="-20">
         <rest/>
         <duration>2</duration>
         <voice>1</voice>
         <type>eighth</type>
         </note>
       <sound tempo="76.92"/>
-      <note default-x="128.65" default-y="-25">
+      <note default-x="123.77" default-y="-25">
         <pitch>
           <step>A</step>
           <alter>0.38</alter>
@@ -2407,7 +2415,7 @@
           </lyric>
         </note>
       <sound tempo="65.22"/>
-      <note default-x="179.42" default-y="-30">
+      <note default-x="172.31" default-y="-30">
         <pitch>
           <step>G</step>
           <alter>0.38</alter>
@@ -2417,28 +2425,36 @@
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
-        <beam number="1">end</beam>
+        <beam number="1">continue</beam>
         <lyric number="1" default-y="-65.65" relative-y="-30">
           <syllabic>single</syllabic>
           <text>é</text>
           </lyric>
         </note>
-      <sound tempo="95.24"/>
-      <note default-x="230.19" default-y="-35">
+      <sound tempo="115.38"/>
+      <note default-x="220.86" default-y="-35">
         <pitch>
           <step>F</step>
           <alter>0.38</alter>
           <octave>4</octave>
           </pitch>
-        <duration>4</duration>
+        <duration>2</duration>
         <voice>1</voice>
-        <type>quarter</type>
+        <type>eighth</type>
         <stem color="#C26A15">up</stem>
         <notehead color="#C26A15">normal</notehead>
+        <beam number="1">end</beam>
         <lyric number="1" default-y="-65.65" relative-y="-30">
           <syllabic>begin</syllabic>
           <text>pre</text>
           </lyric>
+        </note>
+      <sound tempo="81.08"/>
+      <note default-x="269.41" default-y="-20">
+        <rest/>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
         </note>
       </measure>
     <measure number="33" width="320.48">
