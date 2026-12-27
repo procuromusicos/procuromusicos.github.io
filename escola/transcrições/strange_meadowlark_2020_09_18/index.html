@@ -1264,6 +1264,12 @@ html[data-tema=escuro] #folhas img{filter:invert(.9) hue-rotate(180deg)}
  #teclado #guiaDedos .comecarGuia .convite{margin:7px 0;font-size:12px}
 }
 
+#teclado #metaNota .indicacaoDedo{display:none}
+@container (min-width:610px){
+ #teclado #metaNota .notaAlvo:only-child:has(.indicacaoDedo) i{order:1;margin-inline-start:3px}
+ #teclado #metaNota .notaAlvo:only-child .indicacaoDedo{display:inline;font:500 14px/1.25 system-ui,sans-serif;color:var(--fg);white-space:normal}
+}
+
 #teclado #historicoMidi{
  margin:auto;inset:0;padding:20px;width:min(540px,95vw);max-width:95vw;max-height:calc(100dvh - 24px);
  border:1px solid var(--vlinha);border-radius:18px;background:var(--bg);color:var(--fg);overflow:auto;scrollbar-width:thin;
@@ -1398,7 +1404,12 @@ html.temPautaMidi.opcoesPautaMidi #console .editions{display:grid}
  .temPautaMidi #teclado #faixaPratica :is(button,select),.temPautaMidi #teclado .cabTeclado button{min-height:44px}
 }
 @media (min-width:620px) and (max-height:635px) and (orientation:landscape){
- .temPautaMidi #left #mp4side{left:auto;right:5px;top:5px;border-radius:10px;width:35px;height:35px;background:#171714d9;color:#ffda68}
+ .temPautaMidi #left #mp4side{left:calc(100% + 5px);right:auto;top:5px;transform:none;border-radius:10px;width:36px;height:36px}
+ .temPautaMidi #console header{padding-left:29px}
+}
+@media (min-width:620px) and (max-width:850px) and (max-height:635px) and (orientation:landscape){
+ .temPautaMidi #console header .brand .identity,.temPautaMidi #console header .divisor,.temPautaMidi #console header #diretorio{display:none}
+ .temPautaMidi #console header .brand svg{display:block}
 }
 
 </style>
@@ -4331,6 +4342,7 @@ function montarHistoricoMidi(app,nome){
 }
 ;
 'use strict';
+const nomesDosDedos=['polegar','indicador','médio','anelar','mindinho'];
 // Dedilhado de estudo, sem alterar a partitura. As vozes são as do mapa existente.
 // A mão esquerda vai do mínimo para o polegar à medida que o som sobe.
 function sugerirDedos(posicoes,mao){
@@ -4490,7 +4502,14 @@ function montarLicao({app,fonte,vozes,dados,agora,limites,posicionar,pausar,fisi
    el.className='notaAlvo';el.dataset.mao=item.mao;
    dedo.textContent=item.mao==='P'?'P':item.mao+(item.dedo||'');
    el.title=(item.mao==='P'?'Pedal':item.mao==='D'?'Mão direita':'Mão esquerda')+(item.dedo?' · dedo '+item.dedo:'');
-   el.append(dedo,document.createTextNode(nome(item.n)));meta.append(el);
+   el.append(dedo,document.createTextNode(nome(item.n)));
+   if(notas.length===1&&item.dedo&&item.mao!=='P'){
+    const indicacao=document.createElement('span');
+    indicacao.className='indicacaoDedo';
+    indicacao.textContent='com o '+nomesDosDedos[item.dedo-1]+' da mão '+(item.mao==='D'?'direita':'esquerda');
+    el.append(indicacao);
+   }
+   meta.append(el);
   }
   meta.title=notas.map(a=>nome(a.n)).join(' · ');
   $('dicaAula').hidden=!g.aberta;
@@ -4622,7 +4641,7 @@ function desenharPosicao(g,posicao,teclas,altura,w,escuro,tocadas){
 function montarGuiaMidi(midi,nome){
  const dialogo=$('guiaDedos'),ligar=$('conectarGuia'),seguir=$('seguirGuia'),anterior=$('voltarConexao');
  const primeiro=$('guiaConexao'),segundo=$('guiaPosicao'),porta=$('guiaPorta');
- const notas=[0,2,4,5,7],dedos=['polegar','indicador','médio','anelar','mindinho'];
+ const notas=[0,2,4,5,7],dedos=nomesDosDedos;
  const simulador=$('teclasTeste'),jogo=$('teclasGuia'),acesas=new Map();
  const teclaTeste=[],teclaDedo=new Map(),maos=[$('guiaEsquerda'),$('guiaDireita')];
  let mao=1,indice=0,emAcerto=null,ultima='',anteriorEntrada='',passo=0;
