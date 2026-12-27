@@ -592,6 +592,8 @@ html.semImagemAula #player :is(.picture,#filme){visibility:hidden}
 #papelEspelho button,#acoesEspelho button{flex:1}
 #origemEspelho,#destinoEspelho{display:flex;flex-direction:column;min-width:0}
 #teclado #espelhoMidi #estadoEspelho{color:var(--ac);font-weight:600}
+#teclado #espelhoMidi #seguirEspelho:not([hidden]){display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#teclado #espelhoMidi #seguirTreino{margin:0;width:20px;height:20px;accent-color:var(--ac)}
 #teclado #espelhoMidi #destinoEspelho label{margin:0;color:var(--vsuave);font-size:13px}
 #teclado #espelhoMidi #codigoEspelho{
  background:var(--vpainel);color:var(--fg);border:1px solid var(--vlinha);border-radius:11px;
@@ -1059,6 +1061,10 @@ html[data-tema=escuro] #folhas img{filter:invert(.9) hue-rotate(180deg)}
 #teclado #guiaDedos #iniciarAula{width:100%;padding:11px 14px;font-size:15px;min-height:44px;margin-bottom:9px}
 #teclado #iniciarAula span{font-size:20px;line-height:1}
 #teclado #linhaAula{display:flex;align-items:center;gap:6px;flex:none;min-width:0}
+#linhaAula:not(.acompanhando) #aulaPareada,
+#teclado #linhaAula.acompanhando button:not(#sairAula){display:none}
+#aulaPareada{font:600 13px/1.2 system-ui,sans-serif;color:var(--acerto);white-space:nowrap}
+@media(max-width:390px){#aulaPareada{display:none}}
 #posicaoAula{flex:1;display:flex;gap:9px;align-items:center;font-variant-numeric:tabular-nums;min-width:0}
 #contaAula,#voltasAula{font:650 14px/1.2 system-ui,sans-serif;white-space:nowrap}
 #voltasAula{color:var(--acerto)}
@@ -1478,11 +1484,12 @@ html.temPautaMidi.opcoesPautaMidi #console .editions{display:grid}
    <button type="submit" class="principalEspelho" id="aceitarEspelho">Conectar e tocar</button>
   </form>
   <p id="estadoEspelho" role="status" aria-live="polite"></p>
+  <label id="seguirEspelho" hidden><input type="checkbox" id="seguirTreino" checked> Acompanhar o treino do notebook</label>
   <div id="acoesEspelho" hidden>
    <button type="button" class="principalEspelho" id="usarEspelho">Voltar ao teclado</button>
    <button type="button" id="desligarEspelho">Desconectar</button>
   </div>
-  <small>O pareamento transmite só as teclas e o pedal. Cada aparelho toca com seu próprio volume e timbre. Mantenha a aula aberta nos dois.</small>
+  <small>Você compartilha teclas e pedal. Na conexão direta, a mesma aula também acompanha o trecho e a posição. Cada aparelho tem seu próprio volume e timbre.</small>
  </dialog>
  <div id="ajustesTeclas" data-privado hidden>
   <div class="gradePratica">
@@ -1541,6 +1548,7 @@ html.temPautaMidi.opcoesPautaMidi #console .editions{display:grid}
    <div id="progressoAula" role="progressbar" aria-label="Progresso do trecho" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
    <span id="voltasAula"></span>
   </div>
+  <span id="aulaPareada">No notebook</span>
   <button type="button" id="anteriorAula" title="Posição anterior" aria-label="Posição anterior">‹</button>
   <button type="button" id="reiniciarAula" title="Voltar à primeira posição" aria-label="Voltar à primeira posição"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7z"/></svg></button>
   <button type="button" id="loopAula" title="Repetir este trecho ao concluir" aria-label="Repetir trecho" aria-pressed="true">↻ <span>Loop</span></button>
@@ -4494,7 +4502,11 @@ function montarLicao({app,fonte,vozes,dados,agora,limites,posicionar,pausar,fisi
  const guia=$('guiaDedos'),botao=$('aprender'),linha=$('linhaAula'),parte=$('parteAula'),trecho=$('trechoAula');
  const repetir=$('repetirAula'),semPedal=$('semPedal'),placar=$('posicaoAula'),treinar=$('iniciarAula');
  let todos=[],lista=[],indice=0,voltas=0,aberta=false,completa=false,interno=false,id=null,pendente=false;
- const atual=()=>aberta&&!completa?lista[indice]:null;
+ // O acompanhamento tem uma vista própria. Ele não grava sobre o treino
+ // deste aparelho, nem muda a escolha de parte, trecho ou uso da pedaleira.
+ let copia=null,escolha=null;
+ const ativa=()=>aberta||!!copia;
+ const atual=()=>copia?(copia.completa?null:copia.lista[copia.indice]):aberta&&!completa?lista[indice]:null;
  const alvo=()=>atual()?.notas||null;
  const temPedal=vozes.some(s=>/pedal/i.test(s));
  $('notaPedal').hidden=!temPedal;
@@ -4504,6 +4516,7 @@ function montarLicao({app,fonte,vozes,dados,agora,limites,posicionar,pausar,fisi
  }
  if(vozes.length>1)parte.add(new Option(vozes.some(v=>/esquerda/i.test(v))?'Duas mãos':'Todas as vozes','todas'));
  function editar(){
+  if(copia)assumir();
   pausar();
   const [a,b]=limites();
   const marcado=trecho.querySelector('[value="marcado"]');
@@ -4521,12 +4534,19 @@ function montarLicao({app,fonte,vozes,dados,agora,limites,posicionar,pausar,fisi
  function texto(el,s){if(el.textContent!==s)el.textContent=s}
  const chave='aula:'+cfg.id;
  let ultimaGravada='';
+ function opcoes(){
+  return {parte:parte.value,trecho:trecho.value,semPedal:semPedal.checked,repetir:repetir.checked};
+ }
+ function estado(){
+  if(!aberta||!lista.length)return null;
+  return {id,...escolha,de:lista[0].i,ate:lista.at(-1).i+1,indice,voltas,completa};
+ }
  function salvar(){
-  if(!app?.guardar||!aberta||!lista.length)return;
-  const valor={id,parte:parte.value,trecho:trecho.value,semPedal:semPedal.checked,repetir:repetir.checked,
-    de:lista[0].i,ate:lista.at(-1).i+1,indice,voltas,completa};
-  const nova=[id,indice,voltas,valor.de,valor.ate,completa,repetir.checked,valor.parte].join(':');
-  if(ultimaGravada!==nova){ultimaGravada=nova;app.guardar(chave,valor)}
+  if(copia||!aberta||!lista.length)return;
+  const valor=estado(),nova=JSON.stringify(valor);
+  if(ultimaGravada===nova)return;
+  ultimaGravada=nova;app?.guardar?.(chave,valor);
+  document.dispatchEvent(new Event('pm:aula'));
  }
  function restaurar(){
   if(!app?.guardar||$('teclado').hidden||app.grupo||aberta)return;
@@ -4536,12 +4556,13 @@ function montarLicao({app,fonte,vozes,dados,agora,limites,posicionar,pausar,fisi
   semPedal.checked=!!a.semPedal;repetir.checked=!!a.repetir;atualizarGuia();
   todos=roteiroDeAula(fonte(),vozes,parte.value,semPedal.checked);
   lista=todos.slice(a.de,a.ate);if(!lista[a.indice])return;
-  id=a.id;voltas=Number(a.voltas)||0;aberta=true;
+  id=a.id;voltas=Number(a.voltas)||0;aberta=true;escolha=opcoes();
   linha.hidden=false;botao.setAttribute('aria-pressed','true');$('teclado').classList.add('estudando');
   ir(a.indice);if(a.completa){completa=true;cabecalho();repintar()}
  }
- function cabecalho(){
+ function cabecalho(vista=copia||{lista,indice,voltas,completa,id}){
   salvar();
+  const {lista,indice,voltas,completa,id}=vista;
   const g=atual(),numero=completa?lista.length:indice+1;
   texto($('contaAula'),completa?'Concluído':numero+' / '+lista.length);
   texto($('voltasAula'),voltas?'↻ '+voltas:'');
@@ -4549,8 +4570,8 @@ function montarLicao({app,fonte,vozes,dados,agora,limites,posicionar,pausar,fisi
   $('progressoAula').style.setProperty('--feito',(100*f)+'%');
   $('progressoAula').setAttribute('aria-valuenow',Math.round(100*f));
   $('anteriorAula').disabled=indice===0&&!completa;
-  $('proximoTrecho').hidden=!(completa&&lista.at(-1)?.i<todos.length-1);
-  $('loopAula').setAttribute('aria-pressed',String(repetir.checked));
+  $('proximoTrecho').hidden=!!copia||!(completa&&lista.at(-1)?.i<todos.length-1);
+  $('loopAula').setAttribute('aria-pressed',String((copia||escolha).repetir));
   const meta=$('metaNota');
   if(placar.dataset.g===String(g?.i??-1)&&placar.dataset.id===id&&meta.childElementCount)return;
   placar.dataset.g=String(g?.i??-1);placar.dataset.id=id;
@@ -4585,6 +4606,59 @@ function montarLicao({app,fonte,vozes,dados,agora,limites,posicionar,pausar,fisi
    e.animate([{transform:'translate(0,0) scale(.35) rotate(0deg)'},{transform:'translate('+dx*(18+i*2)+'px,'+(-6-i*3)+'px) scale(1.3) rotate(75deg)',opacity:0}],{duration:610,easing:'ease-out'});
   }
  }
+ function assumir(voltar=true){
+  acompanhar(null,voltar);
+  document.dispatchEvent(new Event('pm:treino-local'));
+ }
+ function acompanhar(a,voltar=true){
+  if(a===null){
+   if(!copia)return true;
+   const anterior=copia;copia=null;pendente=false;placar.dataset.g='';
+   linha.classList.remove('acompanhando');
+   $('sairAula').textContent='Sair';linha.hidden=!aberta;
+   botao.setAttribute('aria-pressed',String(aberta));
+   $('teclado').classList.toggle('estudando',aberta);
+   $('dicaAula').hidden=true;$('metaNota').replaceChildren();indicar('');
+   if(voltar&&anterior.id===dados()&&(aberta||!$('teclado').hidden)){
+    interno=true;
+    try{posicionar(anterior.tempo)}finally{interno=false}
+   }
+   if(aberta&&id===dados())cabecalho();
+   repintar();return true;
+  }
+  // O par envia apenas índices. As notas e os dedos vêm da mesma edição
+  // já aberta aqui. Nunca carregar uma URL ou aceitar comandos de mídia.
+  if(!a||a.id!==dados()||guia.open||$('teclado').hidden||app?.grupo||
+     ![a.indice,a.de,a.ate,a.voltas].every(x=>Number.isSafeInteger(x)&&x>=0)||
+     a.de>=a.ate||a.indice>=a.ate-a.de||a.voltas>999999||
+     ![a.completa,a.semPedal,a.repetir].every(x=>typeof x==='boolean')||
+     (a.completa&&(a.repetir||a.indice!==a.ate-a.de-1))||
+     ![...parte.options].some(o=>o.value===a.parte)||
+     ![...trecho.options].some(o=>o.value===a.trecho))return false;
+  const mesmo=copia&&copia.id===a.id&&copia.parte===a.parte&&copia.semPedal===a.semPedal;
+  const mapa=mesmo?copia.mapa:roteiroDeAula(fonte(),vozes,a.parte,a.semPedal);
+  if(a.ate>mapa.length)return false;
+  const bloco=mesmo&&copia.de===a.de&&copia.ate===a.ate;
+  const mudou=!bloco||a.indice!==copia.indice||a.voltas!==copia.voltas||a.completa!==copia.completa;
+  const acerto=bloco&&mudou&&(a.indice===copia.indice+1||a.voltas===copia.voltas+1);
+  const tempo=copia?.tempo??agora();
+  if(!copia){
+   pausar();linha.hidden=false;linha.classList.add('acompanhando');
+   $('sairAula').textContent='Estudar aqui';
+   botao.setAttribute('aria-pressed','true');$('teclado').classList.add('estudando');
+  }
+  const itens=bloco?copia.lista:mapa.slice(a.de,a.ate);
+  copia={id:a.id,parte:a.parte,semPedal:a.semPedal,repetir:a.repetir,de:a.de,ate:a.ate,
+   indice:a.indice,voltas:a.voltas,completa:a.completa,mapa,lista:itens,tempo};
+  if(mudou){
+   pendente=false;placar.dataset.g='';indicar('');
+   interno=true;
+   try{posicionar(itens[a.indice].t/1000)}finally{interno=false}
+  }
+  cabecalho();repintar();
+  if(acerto){indicar(a.completa?'✓ Muito bem':a.indice===0?'✓ Nova volta':'✓ Acertou','ok');efeito()}
+  return true;
+ }
  function ir(n){
   indice=n;completa=false;pendente=false;
   interno=true;
@@ -4593,12 +4667,12 @@ function montarLicao({app,fonte,vozes,dados,agora,limites,posicionar,pausar,fisi
  }
  function concluir(){
   voltas++;
-  if(repetir.checked)ir(0);
+  if(escolha.repetir)ir(0);
   else{completa=true;cabecalho();repintar()}
  }
  function avaliar(n){
-  if(!aberta)return false;
-  if(completa)return true;
+  if(!ativa())return false;
+  if(!atual())return true;
   const notas=alvo(),pressionadas=fisicas();
   if(guia.open)return true;
   const resultado=conferirPosicao(notas.keys(),pressionadas);
@@ -4616,6 +4690,9 @@ function montarLicao({app,fonte,vozes,dados,agora,limites,posicionar,pausar,fisi
   // mesma posição ainda exigem um novo ataque, inclusive na volta do trecho.
   if(n==null&&!pendente)return true;
   pendente=false;
+  // Quem envia as notas confirma o avanço, inclusive quando chega uma
+  // mensagem atrasada logo depois de trocar de posição.
+  if(copia){indicar('');return true}
   if(indice+1<lista.length)ir(indice+1);else concluir();
   indicar(completa?'✓ Muito bem':indice===0?'✓ Nova volta':'✓ Acertou','ok');efeito();
   return true;
@@ -4624,17 +4701,23 @@ function montarLicao({app,fonte,vozes,dados,agora,limites,posicionar,pausar,fisi
   todos=roteiroDeAula(fonte(),vozes,parte.value,semPedal.checked);
   const selecao=escolherTrecho(todos,trecho.value,agora(),limites());
   if(!selecao.length){$('erroAula').hidden=false;return}
-  id=dados();lista=selecao;voltas=0;aberta=true;completa=false;
+  id=dados();lista=selecao;voltas=0;aberta=true;completa=false;escolha=opcoes();
   linha.hidden=false;botao.setAttribute('aria-pressed','true');$('teclado').classList.add('estudando');
   guia.close();pausar();som();indicar('');placar.dataset.g='';
   ir(0);
  }
  function sair(){
+  if(copia){assumir();return}
   aberta=false;pendente=false;completa=false;app?.guardar?.(chave,null);ultimaGravada='';linha.hidden=true;botao.setAttribute('aria-pressed','false');
   $('dicaAula').hidden=true;$('teclado').classList.remove('estudando');
   $('metaNota').replaceChildren();indicar('');repintar();
+  document.dispatchEvent(new Event('pm:aula'));
  }
  function sincronizar(t,rodando){
+  if(copia){
+   if(rodando||copia.id!==dados()){assumir(false);return ativa()}
+   return true;
+  }
   if(!aberta)return false;
   if(id!==dados()||rodando){sair();return false}
   if(!interno&&!completa&&Math.abs(t*1000-atual().t)>100){
@@ -4644,18 +4727,19 @@ function montarLicao({app,fonte,vozes,dados,agora,limites,posicionar,pausar,fisi
   }
   cabecalho();return true;
  }
- $('fecharDedos').onclick=()=>guia.close();
+ $('fecharDedos').onclick=()=>{if(escolha&&aberta)repetir.checked=escolha.repetir;guia.close()};
  $('sairAula').onclick=sair;
  $('anteriorAula').onclick=()=>{ir(completa?lista.length-1:Math.max(0,indice-1));indicar('')};
  $('reiniciarAula').onclick=()=>{ir(0);indicar('')};
- $('loopAula').onclick=()=>{repetir.checked=!repetir.checked;if(completa&&repetir.checked)ir(0);cabecalho()};
+ $('loopAula').onclick=()=>{escolha.repetir=!escolha.repetir;repetir.checked=escolha.repetir;if(completa&&escolha.repetir)ir(0);cabecalho()};
  $('proximoTrecho').onclick=()=>{
   const i=lista.at(-1).i+1;
   if(i>=todos.length)return;
   lista=todos.slice(i,i+lista.length);voltas=0;ir(0);indicar('');
  };
  botao.onclick=editar;treinar.onclick=iniciar;
- return {aberta:()=>aberta,atual,alvo,editar,sair,restaurar,sincronizar,avaliar,orientacao,soltar(){if(aberta&&pendente&&!guia.open&&!$('teclado').hidden)avaliar(null)}};
+ return {aberta:ativa,atual,alvo,editar,sair,restaurar,sincronizar,avaliar,orientacao,estado,acompanhar,
+  acompanhando:()=>!!copia,soltar(){if(ativa()&&pendente&&!guia.open&&!$('teclado').hidden)avaliar(null)}};
 }
 
 
@@ -7468,6 +7552,7 @@ var codigoQrAula=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDe
  const abrir=$('abrirEspelho'),caixa=$('espelhoMidi'),estado=$('estadoEspelho'),entrada=$('codigoEspelho');
  const gerar=$('gerarEspelho'),oferta=$('ofertaEspelho'),botao=$('aceitarEspelho');
  const destino=$('destinoEspelho'),origem=$('origemEspelho'),papeis=$('papelEspelho'),acoes=$('acoesEspelho');
+ const licao=app.pratica.licao,seguir=$('seguirTreino');
  const servidor='wss://tesouro.agnos.com.br/escola/berklee-2026-09-26?teclado=1';
  const formatar=c=>c.slice(0,4)+(c.length>4?' '+c.slice(4):'');
  let sessao=null,envia=!teclado.movel,link='';
@@ -7481,6 +7566,7 @@ var codigoQrAula=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDe
  }
  function atualizar(){
   const s=sessao,vinculado=!!s?.ativo;
+  $('seguirEspelho').hidden=!vinculado||envia||!s.direto||!!app.grupo;
   papeis.hidden=vinculado;acoes.hidden=!vinculado;
   origem.hidden=vinculado||!envia;destino.hidden=vinculado||envia;
   oferta.hidden=vinculado||!link;gerar.hidden=!oferta.hidden;
@@ -7491,7 +7577,10 @@ var codigoQrAula=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDe
   abrir.setAttribute('aria-label',vinculado?texto+' teclas · Gerenciar conexão':'Parear outro aparelho');
   if(vinculado){
    const caminho=s.direto?'Conexão direta':'Conexão pelo servidor';
-   aviso(caminho+'. '+(envia?'Toque no teclado conectado ou nas teclas da tela.':'As notas do outro aparelho aparecem e tocam aqui.'));
+   const msg=envia?'Toque no teclado conectado ou nas teclas da tela.':
+    licao.acompanhando()?'As posições e os dedos acompanham o notebook.':
+    s.incompativel?'Abra a mesma edição nos dois aparelhos para acompanhar as posições.':'As notas do outro aparelho aparecem e tocam aqui.';
+   aviso(caminho+'. '+msg);
    abrir.title=caminho+' · '+texto+' teclas';
   }else abrir.title='Tocar em outro aparelho';
  }
@@ -7499,8 +7588,10 @@ var codigoQrAula=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDe
   const s=sessao;sessao=null;
   if(s){
    teclado.vincular(null,false);
+   if(!envia)licao.acompanhar(null);
    s.canal?.close();s.rtc?.close();s.ws.close();
   }
+  seguir.checked=true;
   link='';$('senhaEspelho').textContent='';$('copiarEspelho').textContent='Copiar link';
   $('qrEspelho').width=1;
   atualizar();aviso(msg);
@@ -7548,9 +7639,57 @@ var codigoQrAula=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDe
  function alternar(s,direto){
   if(s!==sessao||direto===s.direto)return;
   s.direto=direto;
-  if(!envia)calibrar(s);
+  if(envia&&direto&&s.seguindo)enviarAula(s);
+  if(!envia){
+   calibrar(s);
+   if(direto)pedirAula();
+   else{licao.acompanhar(null);s.incompativel=false}
+  }
   atualizar();
  }
+ // A posição da aula só circula no canal direto dos dois aparelhos.
+ // A fila das teclas e o canal WSS continuam independentes do treino.
+ function mensagemDeAula(s,pacote){
+  if(s!==sessao||!s.ativo||!s.direto||s.canal?.readyState!=='open')return;
+  try{s.canal.send(JSON.stringify({...pacote,obra:cfg.id}))}catch{alternar(s,false)}
+ }
+ function pedirAula(){
+  const s=sessao;
+  if(envia||!s?.ativo||!s.direto||document.hidden)return;
+  const ativa=seguir.checked&&!$('teclado').hidden&&!app.grupo;
+  if(!ativa){licao.acompanhar(null);s.incompativel=false}
+  mensagemDeAula(s,{tipo:'acompanhar',ativa});
+  atualizar();
+ }
+ function enviarAula(s){
+  if(s.agendada||!s.seguindo)return;
+  s.agendada=true;
+  // O ataque que provocou o avanço sai primeiro.
+  queueMicrotask(()=>{
+   s.agendada=false;
+   if(s===sessao&&s.seguindo)mensagemDeAula(s,{tipo:'aula',estado:licao.estado()});
+  });
+ }
+ function lerAula(s,m){
+  if(s!==sessao||!s.ativo||s.canal?.readyState!=='open')return;
+  if(envia){
+   if(m.tipo!=='acompanhar'||typeof m.ativa!=='boolean')return;
+   s.seguindo=m.ativa&&m.obra===cfg.id&&!app.grupo;
+   if(s.seguindo)enviarAula(s);
+   else if(m.ativa)mensagemDeAula(s,{tipo:'aula',estado:null});
+   return;
+  }
+  if(!s.direto||m.tipo!=='aula'||!seguir.checked||document.hidden||$('teclado').hidden||app.grupo||$('guiaDedos').open)return;
+  if(!licao.acompanhando()&&app.estado().play)return;
+  const antes=licao.acompanhando(),diferente=s.incompativel;
+  s.incompativel=m.obra!==cfg.id||!licao.acompanhar(m.estado);
+  if(s.incompativel)licao.acompanhar(null);
+  if(antes!==licao.acompanhando()||diferente!==s.incompativel)atualizar();
+ }
+ document.addEventListener('pm:aula',()=>{if(envia&&sessao?.direto)enviarAula(sessao)});
+ document.addEventListener('pm:treino-local',()=>{if(!envia){seguir.checked=false;pedirAula()}});
+ for(const evento of ['pm:aba','pm:edicao'])document.addEventListener(evento,pedirAula);
+ seguir.onchange=pedirAula;
  function notaValida(m){
   if(!m||m.length!==3)return false;
   const [status,n,v]=m;
@@ -7595,6 +7734,7 @@ var codigoQrAula=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDe
   canal.onmessage=e=>{
    if(s!==sessao||typeof e.data!=='string'||e.data.length>360)return;
    let m;try{m=JSON.parse(e.data)}catch{return}
+   if(m?.tipo==='aula'||m?.tipo==='acompanhar'){lerAula(s,m);return}
    ler(s,m);
   };
  }
@@ -7687,7 +7827,7 @@ var codigoQrAula=(()=>{var F=Object.defineProperty;var V=Object.getOwnPropertyDe
  };
  const retornar=()=>{
   const s=sessao;if(!s?.ativo)return;
-  if(!envia){teclado.receber(null);if(!document.hidden)calibrar(s)}
+  if(!envia){teclado.receber(null);if(!document.hidden){calibrar(s);pedirAula()}}
  };
  document.addEventListener('visibilitychange',retornar);
  document.addEventListener('resume',retornar);
