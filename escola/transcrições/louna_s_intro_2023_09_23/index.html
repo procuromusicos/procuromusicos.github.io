@@ -719,7 +719,25 @@ html[data-tema=claro] .picture:has(#pautaVideo:not([hidden])):before{background:
  #telaTeclado .controleTela{gap:4px}
  #telaTeclado .controleTela button,#telaTeclado .controleTela select{font-size:12px;padding-inline:3px}
 }
-
+/* Partitura completa na aba. A linha atual acompanha o player. */
+#folhas{position:relative;display:flex;flex-direction:column;gap:8px;flex:1 1 0;min-height:0;width:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;container-type:inline-size}
+#folhas[hidden],#gradeCompassos[hidden]{display:none}
+#folhas button{display:block;position:relative;flex:none;width:100%;padding:0;overflow:hidden;background:#191b1c;border:2px solid transparent;border-radius:8px;cursor:crosshair}
+html[data-tema=claro] #folhas button{background:#fff}
+#folhas button:hover{border-color:var(--vlinha)}
+#folhas button.atual{border-color:var(--ac)}
+#folhas button:focus-visible{outline-offset:-4px}
+#folhas img{display:block;width:100%;height:100%;pointer-events:none}
+html[data-tema=escuro] #folhas img{filter:invert(.9) hue-rotate(180deg)}
+#folhas .agulhaFolha{position:absolute;inset:3% auto 3% 0;width:3px;border-radius:3px;background:var(--ac);pointer-events:none;transform:translateX(-1px);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 15%,transparent)}
+#partitura>#folhas{flex:1 1 0}
+#partitura #verCompassos{font-size:13px;padding:6px 10px}
+#partitura #verCompassos[aria-expanded=true]{border-color:var(--ac);color:var(--ac)}
+@media(max-width:800px) and (orientation:portrait),(max-width:620px){
+ #painel #partitura:not(:has(#formMarca:not([hidden]))){flex:1 0 clamp(150px,27dvh,330px);max-height:none}
+ #partitura #folhas{gap:4px}
+ #partitura #verCompassos{font-size:12px;padding:4px 7px}
+}
 </style>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
@@ -771,10 +789,11 @@ html[data-tema=claro] .picture:has(#pautaVideo:not([hidden])):before{background:
 
 <section id="partitura" role="tabpanel" aria-labelledby="tab-partitura">
  <div class="cab">
-   <div><button id="ant" aria-label="Linha anterior">‹</button><select id="compasso" aria-label="Ir ao compasso"></select><button id="prox" aria-label="Próxima linha">›</button></div>
+   <div><button id="ant" aria-label="Linha anterior">‹</button><select id="compasso" aria-label="Ir ao compasso"></select><button id="prox" aria-label="Próxima linha">›</button> <button id="verCompassos" type="button" aria-expanded="false" aria-controls="gradeCompassos">Compassos</button></div>
    <a class="link" target="_blank" rel="noopener" href="partitura.pdf">PDF ↗</a>
  </div>
- <div id="gradeCompassos" role="group" aria-label="Saltar para o compasso"></div>
+ <div id="folhas" role="group" aria-label="Partitura completa. Toque em uma nota para ir ao trecho"></div>
+ <div id="gradeCompassos" role="group" aria-label="Saltar para o compasso" hidden></div>
  <div class="cab legenda"><span id="trecho"></span><span id="pag"></span></div>
  <section id="painelMarcas" data-privado aria-label="Revisão por nota">
  <div class="linhaMarcas">
@@ -2741,6 +2760,53 @@ function criarTeclado({cfg,irPara,arrastar,tocando,alternar,tempoAtual,dados,map
  return {desenhar};
 }
 ;
+// A aba mostra todas as linhas da edição aberta e acompanha o player.
+// Quem rola a partitura com a mão fica livre por alguns segundos.
+function criarFolhas({org,mudou}){
+ const area=$('folhas'),aba=$(org?'reader':'partitura'),agulha=$(org?'needle':'agulha');
+ const calmo=globalThis.matchMedia?.('(prefers-reduced-motion:reduce)');
+ let montadas=null,itens=[],ativa=-1,livreAte=0,anterior=0,aberta=false;
+ for(const tipo of ['wheel','touchmove','pointerdown'])area.addEventListener(tipo,()=>{livreAte=performance.now()+4000},{passive:true});
+ const risco=document.createElement('i');risco.className='agulhaFolha';risco.setAttribute('aria-hidden','true');
+ function montar(lista){
+  montadas=lista;ativa=-1;
+  itens=lista.map((li,i)=>{
+   const img=new Image(),bt=document.createElement('button');
+   const largura=org?li.largura:li.w,altura=org?li.altura:li.h;
+   img.loading='lazy';img.decoding='async';img.width=largura;img.height=altura;
+   img.alt=org?'Compassos '+(li.primeiro+1)+' a '+(li.ultimo+1):'Compassos '+rotuloBarra(li.de)+' a '+rotuloBarra(li.ate);
+   img.src=org?asset(D.pasta+li.img):recursoDaEdicao(li.imagem);
+   bt.type='button';bt.tabIndex=-1;bt.style.aspectRatio=largura+'/'+altura;bt.append(img);
+   if(org)marcarRuido(bt,li);
+   bt.onclick=e=>{if(org)selectAt(e,img,i);else posicionar(e,i);mudou()};
+   return bt;
+  });
+  area.replaceChildren(...itens);area.scrollTop=0;
+ }
+ function acompanhar(suave){
+  const bt=itens[ativa];if(!bt||!area.clientHeight)return;
+  const sobra=area.clientHeight-bt.offsetHeight;
+  area.scrollTo({top:Math.max(0,bt.offsetTop-Math.max(0,sobra*.3)),behavior:suave&&!calmo?.matches?'smooth':'auto'});
+ }
+ function desenhar(t){
+  if(aba.hidden||area.hidden||!area.clientHeight){aberta=false;return}
+  const lista=org?D?.sistemas:linhas,i=org?linha:visual;
+  if(!lista?.length)return;
+  const nova=montadas!==lista;
+  if(nova)montar(lista);
+  const salto=Math.abs(t-anterior)>1.5;anterior=t;
+  if(i!==ativa&&itens[i]){
+   const velha=itens[ativa];
+   if(velha){velha.classList.remove('atual');velha.tabIndex=-1;velha.removeAttribute('aria-current')}
+   ativa=i;itens[i].classList.add('atual');itens[i].tabIndex=0;itens[i].setAttribute('aria-current','true');itens[i].append(risco);
+   if(nova||!aberta||salto||performance.now()>livreAte)acompanhar(aberta&&!nova);
+  }else if(!aberta)acompanhar(false);
+  aberta=true;
+  if(risco.style.left!==agulha.style.left)risco.style.left=agulha.style.left;
+  if(risco.hidden!==agulha.hidden)risco.hidden=agulha.hidden;
+ }
+ return {desenhar,ajustar:()=>acompanhar(false)};
+}
 // A tela ampliada recebe a mesma superfície e os mesmos controles do player.
 // Nenhum temporizador ou segundo transporte é criado para as animações.
 ;(()=>{
@@ -2761,6 +2827,7 @@ function criarTeclado({cfg,irPara,arrastar,tocando,alternar,tempoAtual,dados,map
  const dados=()=>org?ed.replace(/-68$/,''):pianoEletrico&&edicao==='revisada'&&somPiano==='editor'?'editor':app.edAtual();
  const guia=criarPautaMovel({app,irPara,tempoAtual});
  const instrumento=criarTeclado({cfg,irPara,arrastar:t=>app.saltar(t),tocando:reproduzindo,alternar:()=>$('play').click(),tempoAtual,dados,mapa,indice,nomeBarra,hora,dur});
+ const folhas=criarFolhas({org,mudou});
  const ancora=document.createComment('teclado');
  let ultimoControle='';
  function ajustarControles(t){
@@ -2785,6 +2852,7 @@ function criarTeclado({cfg,irPara,arrastar,tocando,alternar,tempoAtual,dados,map
  function pintar(t=tempoAtual(),forcar=false){
   if(!Number.isFinite(t)||!mapa()?.length)return;
   guia.desenhar(t,forcar);
+  folhas.desenhar(t);
   if(!tab.hidden)instrumento.desenhar(t,forcar);
   if(janela.open)ajustarControles(t);
  }
@@ -2869,7 +2937,13 @@ function criarTeclado({cfg,irPara,arrastar,tocando,alternar,tempoAtual,dados,map
  if(typeof ResizeObserver!=='undefined'){
   const observador=new ResizeObserver(redimensionar);
   for(const k of ['queda',org?'staff':'papel'])observador.observe($(k));
+  new ResizeObserver(()=>{pintar(tempoAtual(),true);folhas.ajustar()}).observe($('folhas'));
  }else window.addEventListener('resize',redimensionar);
+ $('verCompassos').onclick=()=>{
+  const grade=$('gradeCompassos'),abrir=grade.hidden;
+  grade.hidden=!abrir;$('folhas').hidden=abrir;$('verCompassos').setAttribute('aria-expanded',String(abrir));
+  if(abrir)atualizarGrade();else pintar(tempoAtual(),true);
+ };
  app.faixa=guia;
  app.desenhar=pintar;
  abrirVista();
