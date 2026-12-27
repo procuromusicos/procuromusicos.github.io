@@ -413,6 +413,9 @@ button.pessoa:hover{background:var(--fill)}
 
 
 #sala [hidden],#medidoresVoz [hidden],#imagemChamada[hidden]{display:none!important}
+#sala #retornoFisico{padding:5px 0 8px;border-block:1px solid var(--vlinha);margin:3px 0 5px}
+#retornoFisico label.configSala{cursor:pointer;font-weight:600;margin:4px 0;color:var(--fg);line-height:1.35}
+#retornoFisico input{flex:none}
 #sala .mistura{margin-top:12px;padding:9px 12px;border:1px solid var(--vlinha);border-radius:12px;background:var(--vpainel);color:var(--fg)}
 .mistura>div{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;align-items:center;min-height:34px;gap:4px;text-align:center;font-size:13px}
 .mistura>div>*:first-child{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -555,6 +558,11 @@ html.semImagemAula #player :is(.picture,#filme){visibility:hidden}
 #teclado #faixaPratica #abrirEspelho{flex:none;display:flex;align-items:center;gap:6px}
 #abrirEspelho svg{display:block;flex:none;height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 #teclado #faixaPratica #abrirEspelho[data-pareado=true]{color:var(--acerto);border-color:currentColor}
+#teclado #faixaPratica #ligarMidi[hidden]~#abrirEspelho[data-pareado=true]{order:-1}
+@container(min-width:405px){
+ #teclado #faixaPratica #ligarMidi[hidden]~#abrirEspelho[data-pareado=true] #rotuloEspelho{display:inline}
+}
+#teclado #faixaPratica #ligarMidi[data-externo=true] .luzMidi{box-shadow:0 0 0 3px var(--vpainel),0 0 0 4px var(--musico)}
 @container(max-width:595px){
  #teclado #rotuloEspelho{display:none}
  #teclado #faixaPratica #abrirEspelho{min-width:34px;justify-content:center;padding-inline:6px}
@@ -1204,6 +1212,18 @@ html[data-tema=escuro] #folhas img{filter:invert(.9) hue-rotate(180deg)}
  #teclado #metaNota .notaAlvo:only-child:has(.indicacaoDedo) i{order:1;margin-inline-start:3px}
  #teclado #metaNota .notaAlvo:only-child .indicacaoDedo{display:inline;font:500 14px/1.25 system-ui,sans-serif;color:var(--fg);white-space:normal}
 }
+/* No monitor largo a instrução e a resposta precisam ser legíveis de longe. */
+@container (min-width:1100px){
+ #teclado.estudando #metaNota .notaAlvo:only-child,
+ #teclado.estudando #euNota{font-size:clamp(19px,1.5cqw,24px)}
+ #teclado.estudando #metaNota .notaAlvo:only-child .indicacaoDedo,
+ #teclado.estudando #resultadoToque{font-size:clamp(16px,1.2cqw,19px)}
+ #teclado.estudando #metaNota .notaAlvo:only-child i{min-width:30px;font-size:14px;line-height:24px}
+ #teclado.estudando .placar .minha{max-width:265px}
+ #teclado.estudando .placar .minha>span,#teclado.estudando #rotuloAlvo,
+ #teclado #contaAula,#teclado #voltasAula{font-size:16px}
+ #teclado #progressoAula{height:8px}
+}
 
 #teclado #historicoMidi{
  margin:auto;inset:0;padding:20px;width:min(540px,95vw);max-width:95vw;max-height:calc(100dvh - 24px);
@@ -1709,6 +1729,10 @@ html.temPautaMidi.opcoesPautaMidi #console .editions{display:grid}
   <section class="mistura" id="mixPessoal" data-privado>
    <div class="cabMixPessoa"><strong>Neste aparelho</strong><span>Ver</span><span>Ouvir</span></div>
    <div><span>Meu MIDI</span><label><input type="checkbox" aria-label="Ver Meu MIDI" id="verMeuMidi" checked></label><label><input type="checkbox" aria-label="Ouvir Meu MIDI" id="ouvirMeuMidi" checked></label></div>
+   <section id="retornoFisico" hidden>
+    <label class="configSala"><input type="checkbox" id="somProprio" autocomplete="off" aria-describedby="explicaRetorno"> Meu teclado já tem som próprio</label>
+    <p id="explicaRetorno">Marque se o teclado ou outro programa já toca cada nota. A tela e o tablet continuam com som.</p>
+   </section>
    <div><span>Vídeo da aula</span><label><input type="checkbox" aria-label="Ver Vídeo da aula" id="verAula" checked></label><label><input type="checkbox" aria-label="Ouvir Vídeo da aula" id="ouvirAula" checked></label></div>
    <p id="mixLocal">O som do teclado é automático. Se o navegador pedir um gesto, toque na página.</p>
   </section>
@@ -3744,7 +3768,7 @@ function criarTeclado({cfg,pratica,irPara,arrastar,tocando,alternar,tempoAtual,d
   for(const k of brancas)tecla(k);
   for(const k of pretas)tecla(k);
   g.fillStyle=escuro?'#ffda68':'#ae560f';g.fillRect(0,ataque-1.5,w,2.1);
-  if(aula)desenharPosicao(g,posicao,teclas,ataque,w,escuro,pratica.aoVivo);
+  if(aula)desenharPosicao(g,posicao,teclas,ataque,w,escuro,pratica.aoVivo,nome);
   for(const n of pratica.colega){
    const k=porNota.get(n);if(!k)continue;
    const largura=Math.max(3,k.largura*.84);
@@ -4456,7 +4480,10 @@ function montarLicao({app,fonte,vozes,dados,agora,limites,posicionar,pausar,fisi
   if(guia.open)return true;
   const resultado=conferirPosicao(notas.keys(),pressionadas);
   if(!resultado.certa){
-   pendente=resultado.certas===notas.size;
+   // Recalcule também um erro parcial ao soltar. Uma tecla que já saiu
+   // não deve continuar no aviso, nem contar como parte do acorde.
+   pendente=pressionadas.size>0;
+   if(!pendente){indicar('');return true}
    const faltam=[...notas.keys()].filter(k=>!pressionadas.has(k));
    const msg=resultado.sobram?'Solte '+[...pressionadas].filter(k=>!notas.has(k)).map(nome).join(' · '):faltam.length===1?'Falta '+nome(faltam[0]):resultado.certas+' de '+notas.size+' juntas';
    indicar(msg,resultado.sobram?'fora':'cedo');
@@ -4521,14 +4548,15 @@ function janelaDasMaos(notas,w,extensao){
  if(fim>extensao[1]){inicio-=fim-extensao[1];fim=extensao[1]}
  return [Math.max(inicio,extensao[0]),fim];
 }
-function desenharPosicao(g,posicao,teclas,altura,w,escuro,tocadas){
+function desenharPosicao(g,posicao,teclas,altura,w,escuro,tocadas,nome){
  g.save();g.textAlign='center';g.textBaseline='middle';
  if(!posicao){
   g.font='bold 17px system-ui,sans-serif';g.fillStyle=escuro?'#70e9bd':'#005f44';
   g.fillText('✓  Trecho completo',w/2,altura/2);g.restore();return;
  }
  const marcadores=[...posicao.notas.values()].map(a=>({...a,x:teclas.mapa.get(a.n)?.centro})).filter(a=>Number.isFinite(a.x)).sort((a,b)=>a.x-b.x);
- const raio=Math.min(17,Math.max(9,altura*.19),w/(2.35*Math.max(marcadores.length,1)));
+ const solo=marcadores.length===1;
+ const raio=Math.min(solo?Math.max(17,Math.min(25,w*.019)):17,Math.max(9,altura*.19),w/(2.35*Math.max(marcadores.length,1)));
  const gap=2*raio+3;
  let anterior=-raio;
  for(const a of marcadores){a.cx=Math.max(a.x,raio+2,anterior+gap);anterior=a.cx}
@@ -4542,8 +4570,16 @@ function desenharPosicao(g,posicao,teclas,altura,w,escuro,tocadas){
   g.lineCap='round';g.lineWidth=2;g.strokeStyle=cor;g.beginPath();g.moveTo(a.cx,cy+raio-1);g.lineTo(a.x,altura-4);g.stroke();
   g.fillStyle=cor;g.beginPath();g.arc(a.cx,cy,raio,0,Math.PI*2);g.fill();
   if(tocadas.has(a.n)){g.lineWidth=3;g.strokeStyle='#ff759b';g.stroke()}
-  g.fillStyle='#15121b';g.font='bold '+Math.min(16,raio*1.1)+'px system-ui,sans-serif';
+  g.fillStyle='#15121b';g.font='bold '+Math.min(solo?24:16,raio*1.1)+'px system-ui,sans-serif';
   g.fillText(String(a.dedo||a.mao),a.cx,cy+.25);
+  // Ao olhar para a tecla, não é preciso voltar ao topo para achar a oitava.
+  // Com várias notas, o nome continua na linha de cada mão, sem se sobrepor.
+  if(solo&&nome&&cy-raio>=22&&w>=88){
+   const corpo=Math.min(24,Math.round((cy-raio)*.58),Math.max(14,Math.round(w*.019)));
+   const x=Math.max(41,Math.min(w-41,a.cx));
+   g.font='700 '+corpo+'px system-ui,sans-serif';g.fillStyle=escuro?'#ffda68':'#834000';
+   g.fillText(nome(a.n),x,cy-raio-corpo*.78,78);
+  }
  }
  g.restore();
 }
@@ -4882,7 +4918,12 @@ function sintetizadorLocal(contexto,avisar){
   let pico=0;for(const a of x)pico=Math.max(pico,Math.abs(a));
   return {estado:ctx.state,preparado:!!reserva,pico,vozes:sons.size,base_ms:ctx.baseLatency*1000,saida_ms:ctx.outputLatency*1000};
  }
- return {ativar,preparar,parar,tocar,ajustar,roda,diagnostico,calar(){pendentes.clear();for(const k of sons.keys())parar(k);rodas.clear()}};
+ function calarEntrada(prefixo){
+  for(const k of pendentes.keys())if(k.startsWith(prefixo))pendentes.delete(k);
+  for(const k of sons.keys())if(k.startsWith(prefixo))parar(k);
+  for(const k of rodas.keys())if(k.startsWith(prefixo))rodas.delete(k);
+ }
+ return {ativar,preparar,parar,tocar,ajustar,roda,diagnostico,calarEntrada,calar:()=>calarEntrada('')};
 }
 
 // Agrupa eventos que chegaram juntos, sem aguardar o próximo quadro do vídeo.
@@ -4959,6 +5000,32 @@ function montarPratica({app,bancos,vozes,dados,tempoAtual,ritmo,irPara,rodando,r
  const movel=!!(navigator.userAgentData?.mobile||/Android|iPad|iPhone|iPod/i.test(navigator.userAgent)||
   (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||window.matchMedia?.('(max-width:680px) and (pointer:coarse)').matches);
  const usarNavegador=()=>!localAtivo||movel||saidaReal==='Navegador';
+ // O atalho pode indicar que o próprio Keystation já está sendo sonorizado.
+ // O fragmento é descartado aqui. Recarregar ou trocar de porta reativa o site.
+ const proprio=$('somProprio'),opcaoFisica=$('retornoFisico');
+ const pedidoPC=/^#som-pc=(\d{13})$/.exec(location.hash);
+ if(pedidoPC)history.replaceState(history.state,'',location.pathname+location.search);
+ let instantePC=!movel&&location.origin==='https://procuromusicos.org'&&pedidoPC?Number(pedidoPC[1]):0;
+ if(proprio)proprio.checked=false;
+ const somExterno=()=>!!(porta&&!ajustes&&!movel&&proprio?.checked);
+ function indicarEntrada(){
+  conectar.hidden=recebeTeclado&&!porta&&!localAtivo&&!acesso;
+  if(opcaoFisica)opcaoFisica.hidden=movel||!porta||!!ajustes;
+  const externo=somExterno();
+  conectar.dataset.externo=String(externo);
+  if(porta){
+   const nome=porta.name||'Entrada MIDI';
+   mostrar($('rotuloMidi'),nome+(externo?' · Som próprio':''));
+   conectar.title=nome+(externo?' · Som pelo instrumento · Ajuste em Pessoas':'')+' · Desconectar';
+  }
+  const escopo=externo?'Som das teclas da tela':'Som das suas teclas';
+  timbre.title=escopo;timbre.setAttribute('aria-label',escopo);
+  if(externo)synth.calarEntrada('midi');
+  if($('explicaRetorno'))$('explicaRetorno').textContent=externo
+   ?'A tela e o tablet continuam com som. Se parar o instrumento, desmarque para voltar a ouvir as teclas pelo site.'
+   :'Marque se o teclado ou outro programa já toca cada nota. A tela e o tablet continuam com som.';
+ }
+ if(proprio)proprio.onchange=()=>{indicarEntrada();prepararSom();resposta.mostrar()};
  function ouvirAqui(ativo){
   audioAqui=!!ativo;
   if(!audioAqui)synth.calar();
@@ -5076,15 +5143,17 @@ function montarPratica({app,bancos,vozes,dados,tempoAtual,ritmo,irPara,rodando,r
   pintarEntrada();
  }
  const resposta=medirAtaques(()=>{
+  if(somExterno())return 'O teclado físico usa som próprio. Para ouvir pelo site, desmarque essa opção em Pessoas.';
   if(!audioAqui)return 'Retorno MIDI desativado neste aparelho.';
   if(!usarNavegador())return 'Saída pelo motor do notebook.';
+  if(+ganho.value===0)return 'Volume das teclas em zero. Aumente em Treino ou no controle do teclado.';
   const d=synth.diagnostico();
   if(d.estado!=='running')return falhaLocal&&!movel?'O Windows ainda não abriu o áudio.':'Toque nesta página para ativar o áudio.';
   const valor=d.saida_ms;
   return valor>0?'Saída informada pelo navegador · '+Math.round(valor)+' ms':'Áudio ativo. Este navegador não informa o tempo de saída.';
  });
  const entradas=entradasMusicais((k,n,v,quando)=>{
-  if(audioAqui&&(!k.startsWith('midi')||usarNavegador())){
+  if(audioAqui&&(!k.startsWith('midi')||(usarNavegador()&&!somExterno()))){
    try{synth.tocar(k,n,v)}catch{aviso('A saída do navegador está indisponível. As teclas continuam ativas.')}
   }
   const fisica=k.startsWith('midi')||k.startsWith('espelho');
@@ -5105,7 +5174,7 @@ function montarPratica({app,bancos,vozes,dados,tempoAtual,ritmo,irPara,rodando,r
   exemplos.clear();entradas.desligar('guia');
  }
  const midiGuia={
-  movel,
+  get movel(){return movel||(recebeTeclado&&!porta)},
   estado:()=>({entrada:localAtivo?'Keystation 49':porta?(porta.name||'MIDI ligado'):'',
    local:!!ajustes,pendente:aguardando||!!abrindoPorta,info:mensagem.hidden?'':mensagem.textContent,
    ativa:escolher.value,portas:[...escolher.options].map(o=>[o.value,o.textContent]),falha:!movel&&localAtivo&&falhaLocal}),
@@ -5150,6 +5219,8 @@ function montarPratica({app,bancos,vozes,dados,tempoAtual,ritmo,irPara,rodando,r
  }
  function desligar(){
   if(porta){resposta.interromper();porta.onmidimessage=null;porta.close?.().catch?.(()=>{});porta=null}
+  if(proprio)proprio.checked=false;
+  indicarEntrada();
   calar();conectar.setAttribute('aria-pressed','false');mostrar($('rotuloMidi'),'Ligar MIDI');
   $('portaBox').hidden=true;prepararSom();orientacao?.conexao();
  }
@@ -5162,10 +5233,13 @@ function montarPratica({app,bancos,vozes,dados,tempoAtual,ritmo,irPara,rodando,r
    await atual.open?.();
    if(!acesso||atual.id!==escolher.value||atual.state==='disconnected'){atual.close?.();return}
    porta=atual;
+   const atraso=Date.now()-instantePC;
+   if(proprio)proprio.checked=!!instantePC&&atraso>=0&&atraso<60000&&/^Keystation 49$/i.test(atual.name);
+   instantePC=0;
    try{localStorage.setItem('pm:reabrir-midi','sim')}catch{}
    porta.onmidimessage=e=>receber(e.data,e.timeStamp,atual.name||'MIDI');
    conectar.setAttribute('aria-pressed','true');mostrar($('rotuloMidi'),atual.name||'MIDI ligado');
-   conectar.title=(atual.name||'Entrada MIDI')+' · Desconectar';
+   indicarEntrada();
    $('portaBox').hidden=escolher.options.length<=1;prepararSom();aviso();
   }catch{aviso('A porta MIDI está ocupada. Feche o outro programa que está usando o teclado.')}
   finally{if(abrindoPorta===atual)abrindoPorta=null;orientacao.conexao()}
@@ -5200,7 +5274,19 @@ function montarPratica({app,bancos,vozes,dados,tempoAtual,ritmo,irPara,rodando,r
   monitorPar.ajustar(timbre.value,ganho.value/100);
   if(enviar&&ajustes)ajustes({timbre:timbre.value,ganho:ganho.value/100}).catch(()=>aviso('Não consegui ajustar o som do computador.'));
  }
- timbre.onchange=()=>som();ganho.oninput=()=>som(false);ganho.onchange=()=>som();
+ // Guarde apenas ajustes manuais da página. O fader MIDI e o outro
+ // aparelho não devem alterar a preferência para a próxima visita.
+ if(location.protocol==='https:')try{
+  const salvo=localStorage.getItem('pm:teclado:volume');
+  if(salvo!==null&&/^(?:[1-9]\d?|100)$/.test(salvo))ganho.value=salvo;
+ }catch{}
+ timbre.onchange=()=>som();ganho.oninput=()=>som(false);ganho.onchange=()=>{
+  som();
+  if(!ajustes&&location.protocol==='https:')try{
+   if(+ganho.value>0)localStorage.setItem('pm:teclado:volume',ganho.value);
+   else localStorage.removeItem('pm:teclado:volume');
+  }catch{}
+ };
  saida.onchange=async()=>{
   synth.calar();if(saida.value==='Navegador')synth.ativar();
   try{await ajustes({saida:saida.value})}catch{aviso('Não consegui mudar a saída.')}
@@ -5258,6 +5344,7 @@ function montarPratica({app,bancos,vozes,dados,tempoAtual,ritmo,irPara,rodando,r
  }
  function local(fn){
   ajustes=fn;localAtivo=true;lerRetorno=true;
+  indicarEntrada();
   mostrar($('rotuloMidi'),'Keystation 49');conectar.setAttribute('aria-pressed','true');conectar.title='Keystation 49 · Ajustar treino e saída';
   $('saidaBox').hidden=movel;$('teclado').classList.add('comEspelho');
   prepararSom();
@@ -5326,7 +5413,7 @@ function montarPratica({app,bancos,vozes,dados,tempoAtual,ritmo,irPara,rodando,r
   vincular(destino,ouvir){
    transmitir=destino;recebeTeclado=ouvir;
    if(!ouvir)pararEspelho();
-   prepararSom();
+   indicarEntrada();prepararSom();
   },
   receber(m,t){
    if(!recebeTeclado)return;
