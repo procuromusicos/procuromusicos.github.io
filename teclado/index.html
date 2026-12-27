@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Teclado · Procuro Músicos</title>
+<style>body{margin:12vh auto;max-width:34rem;background:#111314;color:#faf8f2;font:18px/1.5 system-ui;padding:1rem}a{color:#ffda68}</style>
+<h1>Teclado</h1>
+<p><a id="aula" href="/escola/transcri%C3%A7%C3%B5es/berklee_organ_final_2026_09_26/?vista=teclado">Abrir aula de órgão</a></p>
+<script>
+ const destino=new URL(document.getElementById('aula').href);
+ const movel=navigator.userAgentData?.mobile||/Android|iPad|iPhone|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(/^#midi=\d{8}$/.test(location.hash))destino.hash=location.hash;
+ else if(location.hash==='#receber'||(movel&&location.hash!=='#tocar'))destino.hash='receber';
+ location.replace(destino.href);
+</script>
+</html>
