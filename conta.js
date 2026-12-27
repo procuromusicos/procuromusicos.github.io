@@ -53,6 +53,7 @@
   return v
  }
  function exibir(){
+  for(const item of document.querySelectorAll('[data-caderno]'))item.hidden=!atual
   const btn=document.querySelector('[data-conta]')
   if(btn){btn.textContent=atual?atual.nome:'Entrar';btn.hidden=false}
   window.dispatchEvent(new CustomEvent('conta-pm',{detail:{nome:atual?.nome||''}}))

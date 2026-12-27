@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="robots" content="noindex,nofollow,noarchive">
+ <meta name="referrer" content="no-referrer">
+ <meta name="theme-color" content="#111415">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://tesouro.agnos.com.br; object-src 'none'; base-uri 'none'; form-action 'none';">
+ <title>Caderno da equipe · Procuro Músicos</title>
+ <link rel="stylesheet" href="./caderno.css">
+ <script src="/conta.js" defer></script>
+ <script src="./caderno.js" defer></script>
+</head>
+<body>
+ <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ref" viewBox="0 0 24 24"><path d="M8 12a5 5 0 0 1 8-1m-8 4-1 1a4.5 4.5 0 0 1-6-6l4-4a5 5 0 0 1 7 0m4 3 1-1a4.5 4.5 0 0 1 6 6l-4 4a5 5 0 0 1-7 0" transform="translate(1.5 2) scale(.87)"/></symbol>
+  <symbol id="anot" viewBox="0 0 24 24"><path d="M5 3h14v13l-5 5H5ZM14 21v-5h5M9 8h6m-6 4h4"/></symbol>
+  <symbol id="art" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16"/></symbol>
+  <symbol id="tudo" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/></symbol>
+  <symbol id="arq" viewBox="0 0 24 24"><path d="M3 4h18v5H3Zm2 5v11h14V9m-9 4h4"/></symbol>
+  <symbol id="lupa" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="trava" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5Zm7 4v3"/></symbol>
+ </svg>
+ <header><a class="marca" href="/"><span aria-hidden="true">♫</span> procuromusicos.org</a><span class="caminho">/</span><a href="/escola/">Escola</a>
+  <a class="acesso" href="/entrar/" data-conta>Entrar</a></header>
+ <main>
+  <section id="portaria" aria-labelledby="tituloLogin">
+   <div class="privado"><svg aria-hidden="true"><use href="#trava"/></svg> Espaço privado</div>
+   <h1 id="tituloLogin">Caderno da equipe</h1>
+   <p id="estadoLogin" role="status">Verificando o acesso…</p>
+   <button class="destaque" id="login" hidden>Entrar com a conta da equipe</button>
+   <button id="tentar" hidden>Tentar de novo</button>
+   <noscript>Ative o JavaScript para entrar com sua conta.</noscript>
+  </section>
+  <section id="acervo" hidden>
+   <div class="topo">
+    <div><div class="privado"><svg aria-hidden="true"><use href="#trava"/></svg> Só a equipe</div><h1>Caderno</h1></div>
+    <div class="ferramentas">
+     <label class="busca"><svg aria-hidden="true"><use href="#lupa"/></svg><input type="search" autocomplete="off" id="busca" maxlength="180" aria-label="Buscar em todo o caderno" placeholder="Buscar no caderno"></label>
+     <button id="novo" class="destaque">+ Novo</button>
+    </div>
+   </div>
+   <div class="area">
+    <aside>
+     <nav id="tipos" aria-label="Coleções"></nav>
+     <div id="tags" hidden><h2>Etiquetas</h2><div id="listaTags"></div></div>
+    </aside>
+    <section class="colecao" aria-labelledby="nomeLista">
+     <div class="cabeca"><h2 id="nomeLista">Todas as páginas</h2><span id="total"></span><button id="atualizar" class="simples">↻ Atualizar</button></div>
+     <button class="etiqueta" id="limparFiltro" hidden></button>
+     <div id="aviso" role="status" hidden></div>
+     <div id="lista"></div>
+    </section>
+   </div>
+  </section>
+ </main>
+ <dialog id="pagina" aria-labelledby="tituloDialogo">
+  <form id="edicao" autocomplete="off">
+   <div class="cabeca topoDialogo"><h2 id="tituloDialogo">Nova página</h2><button type="button" class="simples fechar" aria-label="Fechar página" id="fechar">×</button></div>
+   <div class="miolo">
+    <div class="flex"><label>Tipo<select id="tipo"><option value="referencia">Referência</option><option value="nota">Nota</option><option value="pauta">Pauta do blog</option></select></label>
+     <label id="revisoes" hidden>Histórico<select id="versao"></select></label></div>
+    <fieldset id="campos">
+     <label>Título<input id="titulo" maxlength="165" placeholder="Dê um nome a esta página" required></label>
+     <div id="editorial" hidden><div class="flex">
+      <label>Etapa<select id="etapa"></select></label>
+      <label>Responsável<select id="responsavel"></select></label>
+      <label>Data prevista<input type="date" id="dia"></label></div>
+      <p class="dica">Mudar a etapa só atualiza o planejamento. A publicação é manual.</p></div>
+     <label>Link da fonte<input type="url" id="url" maxlength="2000" placeholder="https://" autocapitalize="off" spellcheck="false"></label>
+     <a id="abrirFonte" target="_blank" rel="noreferrer noopener" hidden>Abrir fonte ↗</a>
+     <label>Anotações<textarea id="corpo" rows="7" maxlength="32000" placeholder="Ideias, trechos, perguntas, esboço do post…"></textarea></label>
+     <p class="dica">Escreva em Markdown. Use [[Título]] para vincular uma página que já existe.</p>
+     <label>Etiquetas<input id="etiquetas" maxlength="900" placeholder="Separe por vírgulas"></label>
+     <details id="relacoes"><summary id="contagemVinculos">Vincular páginas</summary>
+      <input type="search" id="procurar" placeholder="Filtrar por título" aria-label="Filtrar vínculos por título"><div id="opcoes"></div></details>
+    </fieldset>
+    <div class="ligacoes" id="ligacoes"></div>
+    <p class="dica" id="credito"></p>
+    <div id="erro" role="alert" hidden></div>
+    <button type="button" id="duplicar" hidden>Salvar minhas alterações em uma cópia</button>
+   </div>
+   <div class="rodape">
+    <button type="button" id="arquivar" class="simples">Arquivar</button>
+    <button type="button" id="gerarPauta" class="simples">Criar pauta</button>
+    <button type="button" id="baixar" title="Baixar arquivo Markdown">Baixar .md</button>
+    <button type="submit" class="destaque" id="salvar">Salvar</button>
+   </div>
+  </form>
+ </dialog>
+</body>
+</html>
