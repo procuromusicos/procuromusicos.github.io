@@ -5044,6 +5044,9 @@ function sintetizadorLocal(contexto,avisar){
   }
   return curvas.get(tm);
  }
+ // O WebAudio usa float. A reserva é menor que meio passo de PCM24.
+ // Só existe com o treino ativo, em primeiro plano e com o retorno ligado.
+ const nivelReserva=()=>volume>0?1e-8:0;
  function preparar(on){
   preparado=!!on;
   if(!on){
@@ -5054,9 +5057,11 @@ function sintetizadorLocal(contexto,avisar){
   if(!ativar()||!ctx.createConstantSource||!bus)return;
   onda(forma);
   if(reserva)return;
-  // Mantém a rota aberta em estudo. O nível de -160 dBFS fica abaixo de um
-  // passo de PCM de 24 bits. Sem oscilador melodioso, temporizador ou microfone.
-  reserva=ctx.createConstantSource();reserva.offset.value=1e-8;reserva.connect(bus);reserva.start();
+  // A soma de 1 com este valor na curva do WaveShaper arredonda para 1
+  // em float32. Depois de 30 s de zeros o Chrome solta a saída no P30T.
+  // Mantenha o caminho direto, sem atravessar o saturador ou o medidor.
+  reserva=ctx.createConstantSource();reserva.offset.value=nivelReserva();
+  reserva.connect(ctx.destination);reserva.start();
  }
  function ativar(){
   try{
@@ -5112,7 +5117,7 @@ function sintetizadorLocal(contexto,avisar){
  }
  function ajustar(tm,valor){
   forma=tm;volume=valor;
-  if(reserva)onda(tm);
+  if(reserva){onda(tm);reserva.offset.value=nivelReserva()}
   if(bus)bus.gain.setTargetAtTime(valor,ctx.currentTime,.01);
  }
  function roda(canal,cents){
@@ -5194,7 +5199,7 @@ function montarPratica({app,bancos,vozes,dados,tempoAtual,ritmo,irPara,rodando,r
  }
  function prepararSom(){
   const agora=manter.checked&&!document.hidden&&!$('teclado').hidden&&!!(localAtivo||porta||recebeTeclado||transmitir);
-  synth.preparar(agora&&audioAqui&&usarNavegador());
+  synth.preparar(agora&&audioAqui&&usarNavegador()&&(!somExterno()||recebeTeclado));
   telaDeEstudo(agora);
  }
  try{manter.checked=localStorage.getItem('pm:treino:pronto')!=='nao'}catch{}
